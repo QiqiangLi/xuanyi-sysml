@@ -1,0 +1,259 @@
+{
+  "repository": "https://github.com/airbus/apollo-11-sysml-v2",
+  "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+  "commit_date": "2026-10-16T09:38:04+02:00",
+  "acquired": "2026-11-15",
+  "method": "official git clone; source text inspected; no repository program executed",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 8,
+      "sha256": "50be220f44c8a03a97b92b50debecbbdb2876205aa5d0eec4b69c93a17c64b48"
+    },
+    {
+      "path": ".meta.json",
+      "bytes": 4894,
+      "sha256": "1468c076931f6a78c532e5d19dae3bc140d85bfedb1c3fec1b5efee7248a8b17"
+    },
+    {
+      "path": ".project",
+      "bytes": 446,
+      "sha256": "5988354bc26e6b7dd52a2936c44cc698e27a3619a9b7cd30065cf5d7254a39a3"
+    },
+    {
+      "path": ".project.json",
+      "bytes": 77,
+      "sha256": "95ece449e8f31183afadd15559aa017d9670431f1350bdce05620a5d7fba0ff0"
+    },
+    {
+      "path": "Apollo11Model.sysml",
+      "bytes": 353,
+      "sha256": "adfbd1cae4793e372b8a2b01dfd2f7515769832af6edb4a1a015b5883ea49082"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 955,
+      "sha256": "839401922c4e28a57752dd9ede0d999950d0784f45ad02ba04913faec71e582f"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "bytes": 1632,
+      "sha256": "e3a6847fdd400825e503ea3f3661a045b5014b7b53ef404ed7532b61430276f0"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2269,
+      "sha256": "a23db7a752e714d76570b32a36671c5e185d7e8c259b585dfe46f8e27b64624c"
+    },
+    {
+      "path": "dependencies.md",
+      "bytes": 14767,
+      "sha256": "14e48bb73b4a07759233cd8aec5f587140e66029e414fc21ff60d2a4aa469074"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 16460,
+      "sha256": "08637930db5f4095dbacf68e76436a574885860d3db3858d80cc150577b1b3b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 22693,
+      "sha256": "d92f576488479daf91e1afeeba9df9a1955653b069b2832d482d1faf5c4f43b9"
+    },
+    {
+      "path": ".vscode/.gitignore",
+      "bytes": 16,
+      "sha256": "8869b7811901cc7eabef15de5d902ed6db5788b2ecfc9d5adfb51fbf00063aa1"
+    },
+    {
+      "path": "Analysis/AnalysisPackage.sysml",
+      "bytes": 6453,
+      "sha256": "7ca986bf0e41365a9b5d3780659f367d4fcf1dba71bf6a6f758e9909210d5afa"
+    },
+    {
+      "path": "Analysis/CalculationsPackage.sysml",
+      "bytes": 5010,
+      "sha256": "52c55eb26642307b0d493c6baa9152dd53bb5284b6494d055ee4981fe38fa4e1"
+    },
+    {
+      "path": "CoSMA/CoSMAPackage.sysml",
+      "bytes": 3079,
+      "sha256": "7eb66853b27352bde64d588568ab1c12bfcb43c826badf8cf5ad990f0f54b2fe"
+    },
+    {
+      "path": "CoSMA/CoSMAQuantitiesAndUnitsPackage.sysml",
+      "bytes": 3268,
+      "sha256": "01b2c694f043b5427d3ab5889613225f07a09ca1682453d301b3bfb7e04d8f40"
+    },
+    {
+      "path": "CoSMA/CoSMAViewsPackage.sysml",
+      "bytes": 457,
+      "sha256": "7be69bcc20e2598c0e6da8819442dc7fafba16ab6a8336733ef7dbfe0081cc4f"
+    },
+    {
+      "path": "Execution/Apollo11MissionExecutionPackage.sysml",
+      "bytes": 18425,
+      "sha256": "b7ba617d33d9650c53fcf0187df339fd2068a5cabce47f0a30f2bdc1e4c1a755"
+    },
+    {
+      "path": "Function/FunctionsPackage.sysml",
+      "bytes": 25090,
+      "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+    },
+    {
+      "path": "Function/FunctionSpecificationPackage.sysml",
+      "bytes": 15213,
+      "sha256": "92200098e1ad3f1a0b638c96824d0c9386636817be7373b62ed1899b90064094"
+    },
+    {
+      "path": "Logical/LogicalComponentsPackage.sysml",
+      "bytes": 5282,
+      "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+    },
+    {
+      "path": "Operation/OperationsPackage.sysml",
+      "bytes": 6936,
+      "sha256": "770eb2518922a645e4571519cfce55ea67205a57736ca1bdf7db0b108c4a921c"
+    },
+    {
+      "path": "Program/ProgramPackage.sysml",
+      "bytes": 5812,
+      "sha256": "d7a380c9e849a35e4f3cfb2efc55222bdf5c90bfbaedc7cb69b3e62ac8206323"
+    },
+    {
+      "path": "Purpose/CapabilitiesPackage.sysml",
+      "bytes": 8828,
+      "sha256": "3750895954dc83aa376eccccfc97cc3ca50cb0d8da0fe6f5b50ed21325bde2cd"
+    },
+    {
+      "path": "Purpose/ContextPackage.sysml",
+      "bytes": 3763,
+      "sha256": "ffa732df7c7eaddcfc26e9914776e751551e9e19595829ac6c2688ef1f6ff7c2"
+    },
+    {
+      "path": "Purpose/MissionPackage.sysml",
+      "bytes": 14460,
+      "sha256": "3e992e00399be490872052823c73d9bcce7b0f558cad47d691fe3017ed3e5634"
+    },
+    {
+      "path": "Purpose/MissionPhasesPackage.sysml",
+      "bytes": 5575,
+      "sha256": "c34eeebf9e026180638babcd537534879b891ab8f27e66d1e4fe243241dea92d"
+    },
+    {
+      "path": "Purpose/MissionSpecificationPackage.sysml",
+      "bytes": 8510,
+      "sha256": "63553e60ce142d03e833a447e99ddb2cf8edf2748201011cbb3e47a28a42e739"
+    },
+    {
+      "path": "Purpose/StakeholderPackage.sysml",
+      "bytes": 7792,
+      "sha256": "1d88ac56d7c95d75696f93ce012058df65988536bcdb45fb9eb606cb33a2dbe7"
+    },
+    {
+      "path": "Requirements/FunctionalRequirementsPackage.sysml",
+      "bytes": 47549,
+      "sha256": "f6d201175f2528a49b96fd3ffc48b6e0d1b6a1854d70cd71796d09200f690dc0"
+    },
+    {
+      "path": "Requirements/MissionRequirementsPackage.sysml",
+      "bytes": 35951,
+      "sha256": "477cc210fd8504e73810f301ddaa22f2ae440b305da55000d2c7118299dd749a"
+    },
+    {
+      "path": "Requirements/StakeholderNeedsPackage.sysml",
+      "bytes": 8306,
+      "sha256": "62dc589b8ab3b7ebfd8a72743f52f0df549bba42d2d68831569f880d33cd5b35"
+    },
+    {
+      "path": "Requirements/TechnicalRequirementsPackage.sysml",
+      "bytes": 58902,
+      "sha256": "10c833f6500e150aead940766a6df6ccfca3f54f2b7cd28f82790242e2d60dff"
+    },
+    {
+      "path": "scripts/analyze_dependencies.py",
+      "bytes": 13505,
+      "sha256": "5c278f04ee6397dd4bfca32976144642733f956028cc286ac79f9be3ac1b5a09"
+    },
+    {
+      "path": "scripts/dependencies_template.md",
+      "bytes": 743,
+      "sha256": "09de243cdc92bb027c769944490fb63ae697fa5814b9309b3377e78276cbbf69"
+    },
+    {
+      "path": "scripts/file_combiner.py",
+      "bytes": 3226,
+      "sha256": "76dc1dabd067c7549d93205656bf0dd4ea7517cd97dcf6204593b0b9f7a5561a"
+    },
+    {
+      "path": "Technical/AstronautsPackage.sysml",
+      "bytes": 13065,
+      "sha256": "786bbd6e4f60e09634ce1e828e35fcd8bcb2df40f2b6a6f397ab6ce0a1b72d82"
+    },
+    {
+      "path": "Technical/SystemPackage.sysml",
+      "bytes": 1032,
+      "sha256": "2168d323211481672bea4de62217b9785def08cd0abbba2347ee9d9c65651ef2"
+    },
+    {
+      "path": "Technical/SystemSpecificationPackage.sysml",
+      "bytes": 14567,
+      "sha256": "6393f124235e7a90a241510e5335d666fb53be9ca169c3b974715f1581d5889e"
+    },
+    {
+      "path": "Technical/TechnicalComponentsPackage.sysml",
+      "bytes": 10717,
+      "sha256": "6a21ea098aa6c65c6273a6b2cdb1c4998795dd7dc79be4d1d6ed8a37ef610c76"
+    },
+    {
+      "path": "Technical/TechnicalIndividualsPackage.sysml",
+      "bytes": 13813,
+      "sha256": "35067718b16bd43d88b814f320d7f78cf3d650766e96f3ca523c828145c85686"
+    },
+    {
+      "path": "Technical/TechnicalPortsPackage.sysml",
+      "bytes": 4722,
+      "sha256": "df614ec7b69523442d3dbaf2d68f1c44b0cef15e5b7a7929bfc9699cde742aea"
+    },
+    {
+      "path": ".github/workflows/sysmlv2validation.yml",
+      "bytes": 21709,
+      "sha256": "ee309bfc9b944af9307de043256debcbee1709fcbcd4169ac10cc3883af761a2"
+    }
+  ],
+  "license": "MPL-2.0; AIRBUS copyright notices retained; COTS components excluded from repository grant; no endorsement or trademark permission",
+  "license_distribution_caution": "Distributing covered source/modifications requires MPL source availability and notices. This audit does not determine the legal status of trained weights or every derivative dataset. Preserve source/license attribution and distinguish synthetic text.",
+  "limitations": [
+    "Model is a contemporary research reconstruction, not historical Apollo source material or telemetry.",
+    "README explicitly calls cost, power and failure-rate inputs postulated; analyses are illustrative.",
+    "No parser, simulation or historical numerical validation performed.",
+    "CITATION.cff has placeholder metadata and an unrelated URL; cite commit permalink instead."
+  ],
+  "known_defects": [
+    {
+      "file": "Analysis/CalculationsPackage.sysml",
+      "lines": [
+        104,
+        109,
+        123,
+        134
+      ],
+      "finding": "calculateDeltaV declares four inputs isp,g0,m0,mf; both visible calls supply three positional arguments. Do not treat these calls as validated results."
+    },
+    {
+      "file": "Analysis/CalculationsPackage.sysml",
+      "lines": [
+        50,
+        53,
+        59,
+        61
+      ],
+      "finding": "mu_Earth and mu_Moon declared as force although formulas use gravitational parameter; quantity contract needs review."
+    },
+    {
+      "file": "Analysis/AnalysisPackage.sysml",
+      "finding": "SystemMassAnalysis passes array-valued stage masses into scalar step calculation; not verified aggregate analysis."
+    }
+  ],
+  "independence": "Separate repository/domain from the five previous sources, but common SysML idioms remain. CoSMA recursive mass summation is structurally equivalent to prior MassRollup and excluded from new coverage. Whole Apollo repository is one family; no claim of pretraining independence."
+}

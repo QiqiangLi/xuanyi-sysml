@@ -1,0 +1,182 @@
+{
+  "_18_0_1_ae502ce_1419700636905_273169_45252": {
+    "name": "Xmtr Amplifier States",
+    "xmi_type": "uml:StateMachine",
+    "xml": "<ownedBehavior xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:StateMachine\" ns0:id=\"_18_0_1_ae502ce_1419700636905_273169_45252\" name=\"Xmtr Amplifier States\">\n\t\t\t\t\t\t\t\t\t\t<region ns0:type=\"uml:Region\" ns0:id=\"_18_0_1_ae502ce_1419700636905_755708_45253\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t\t<subvertex ns0:type=\"uml:Pseudostate\" ns0:id=\"_18_0_1_ae502ce_1419700637155_392118_45284\" visibility=\"public\" />\n\t\t\t\t\t\t\t\t\t\t\t<subvertex ns0:type=\"uml:State\" ns0:id=\"_18_0_1_ae502ce_1419700650945_35812_45308\" name=\"transmitting\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t\t\t<doActivity ns0:type=\"uml:Activity\" ns0:id=\"_18_0_1_ae502ce_1418962623942_730300_44990\" name=\"Amplify\" />\n\t\t\t\t\t\t\t\t\t\t\t\t<region ns0:type=\"uml:Region\" ns0:id=\"_18_0_1_ae502ce_1419700650945_236823_45309\" visibility=\"public\" />\n\t\t\t\t\t\t\t\t\t\t\t</subvertex>\n\t\t\t\t\t\t\t\t\t\t\t<subvertex ns0:type=\"uml:State\" ns0:id=\"_18_0_1_ae502ce_1419700663347_931267_45331\" name=\"not transmitting\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t\t\t<region ns0:type=\"uml:Region\" ns0:id=\"_18_0_1_ae502ce_1419700663347_733151_45332\" visibility=\"public\" />\n\t\t\t\t\t\t\t\t\t\t\t</subvertex>\n\t\t\t\t\t\t\t\t\t\t\t<transition ns0:type=\"uml:Transition\" ns0:id=\"_18_0_1_ae502ce_1419700688151_916349_45351\" visibility=\"public\" source=\"_18_0_1_ae502ce_1419700637155_392118_45284\" target=\"_18_0_1_ae502ce_1419700663347_931267_45331\" />\n\t\t\t\t\t\t\t\t\t\t\t<transition ns0:type=\"uml:Transition\" ns0:id=\"_18_0_1_ae502ce_1419700698634_364228_45354\" visibility=\"public\" source=\"_18_0_1_ae502ce_1419700663347_931267_45331\" target=\"_18_0_1_ae502ce_1419700650945_35812_45308\">\n\t\t\t\t\t\t\t\t\t\t\t\t<trigger ns0:type=\"uml:Trigger\" ns0:id=\"_18_0_1_ae502ce_1419701086225_903898_45403\" visibility=\"public\" event=\"_18_0_1_ae502ce_1419701086225_568974_45404\" />\n\t\t\t\t\t\t\t\t\t\t\t</transition>\n\t\t\t\t\t\t\t\t\t\t\t<transition ns0:type=\"uml:Transition\" ns0:id=\"_18_0_1_ae502ce_1419700701723_441225_45357\" visibility=\"public\" source=\"_18_0_1_ae502ce_1419700650945_35812_45308\" target=\"_18_0_1_ae502ce_1419700663347_931267_45331\">\n\t\t\t\t\t\t\t\t\t\t\t\t<trigger ns0:type=\"uml:Trigger\" ns0:id=\"_18_0_1_ae502ce_1419701089704_347326_45407\" visibility=\"public\" event=\"_18_0_1_ae502ce_1419701089704_492064_45408\" />\n\t\t\t\t\t\t\t\t\t\t\t</transition>\n\t\t\t\t\t\t\t\t\t\t</region>\n\t\t\t\t\t\t\t\t\t</ownedBehavior>\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419701086225_568974_45404": {
+    "name": null,
+    "xmi_type": "uml:SignalEvent",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:SignalEvent\" ns0:id=\"_18_0_1_ae502ce_1419701086225_568974_45404\" signal=\"_18_0_1_ae502ce_1419701058051_398267_45401\" />\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419701089704_492064_45408": {
+    "name": null,
+    "xmi_type": "uml:SignalEvent",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:SignalEvent\" ns0:id=\"_18_0_1_ae502ce_1419701089704_492064_45408\" signal=\"_18_0_1_ae502ce_1419701077005_788904_45402\" />\n\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419701058051_398267_45401": {
+    "name": "Transmit On",
+    "xmi_type": "uml:Signal",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Signal\" ns0:id=\"_18_0_1_ae502ce_1419701058051_398267_45401\" name=\"Transmit On\" />\n\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419701077005_788904_45402": {
+    "name": "Transmit Off",
+    "xmi_type": "uml:Signal",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Signal\" ns0:id=\"_18_0_1_ae502ce_1419701077005_788904_45402\" name=\"Transmit Off\" />\n\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1418675315852_429413_44503": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1418675315852_429413_44503\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1418675315852_564918_44504\" role=\"_18_0_1_ae502ce_1409410781508_568140_13962\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1418675315852_803762_44505\" role=\"_18_0_1_ae502ce_1418675215748_127618_44446\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1418675327570_927474_44524": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1418675327570_927474_44524\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1418675327570_624273_44525\" role=\"_18_0_1_ae502ce_1418675215748_127618_44446\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1418675327570_306724_44526\" role=\"_18_0_1_ae502ce_1421624467065_735175_49394\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1421625392741_226227_49906": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1421625392741_226227_49906\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421625392741_567679_49907\" role=\"_18_0_1_ae502ce_1421624467065_735175_49394\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421625392741_21637_49908\" role=\"_18_0_1_ae502ce_1421624410375_811134_49278\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1421626536104_765503_50481": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1421626536104_765503_50481\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421626536104_188704_50482\" role=\"_18_0_1_ae502ce_1409410781508_568140_13962\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421626536104_719750_50483\" role=\"_18_0_1_ae502ce_1421626424950_582018_50372\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1421626556946_728071_50508": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1421626556946_728071_50508\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421626556946_973184_50509\" role=\"_18_0_1_ae502ce_1421626424950_582018_50372\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421626556946_339613_50510\" role=\"_18_0_1_ae502ce_1421624437605_407025_49328\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t"
+  },
+  "_17_0_5_ae502ce_1404334679076_891833_12970": {
+    "name": "primary",
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_17_0_5_ae502ce_1404334679076_891833_12970\" name=\"primary\" visibility=\"public\" aggregation=\"composite\" type=\"_17_0_5_ae502ce_1404334624530_420429_12888\" association=\"_17_0_5_ae502ce_1404334679076_180354_12969\" />\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_17_0_5_ae502ce_1404334697298_306278_12998": {
+    "name": "backup",
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_17_0_5_ae502ce_1404334697298_306278_12998\" name=\"backup\" visibility=\"public\" aggregation=\"composite\" type=\"_17_0_5_ae502ce_1404334624530_420429_12888\" association=\"_17_0_5_ae502ce_1404334697298_170916_12997\">\n\t\t\t\t\t\t\t\t\t\t<lowerValue ns0:type=\"uml:LiteralInteger\" ns0:id=\"_18_0_1_ae502ce_1421627251267_12888_50617\" />\n\t\t\t\t\t\t\t\t\t\t</ownedAttribute>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409442940714_252396_13543": {
+    "name": null,
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_0_1_ae502ce_1409442940714_252396_13543\" visibility=\"public\" aggregation=\"composite\" type=\"_18_0_1_ae502ce_1409411752440_389904_14245\" association=\"_18_0_1_ae502ce_1409442940714_679282_13542\" />\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409446345793_603365_14609": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1409446345793_603365_14609\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409446345793_90920_14610\" role=\"_17_0_5_ae502ce_1404334679076_891833_12970\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409446345793_612809_14611\" role=\"_18_0_1_ae502ce_1409442940714_252396_13543\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409446349023_23366_14630": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1409446349023_23366_14630\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409446349023_31930_14631\" role=\"_18_0_1_ae502ce_1409442940714_252396_13543\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409446349023_872391_14632\" role=\"_17_0_5_ae502ce_1404334697298_306278_12998\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409411752440_389904_14245": {
+    "name": "Data Storage",
+    "xmi_type": "uml:Class",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Class\" ns0:id=\"_18_0_1_ae502ce_1409411752440_389904_14245\" name=\"Data Storage\">\n\t\t\t\t\t\t\t\t\t<ownedAttribute ns0:type=\"uml:Property\" ns0:id=\"_18_5_2_ae502ce_1505472069043_988456_53605\" name=\"write rate\" visibility=\"public\" aggregation=\"composite\" />\n\t\t\t\t\t\t\t\t\t<ownedAttribute ns0:type=\"uml:Property\" ns0:id=\"_18_5_2_ae502ce_1505472136134_628273_53607\" name=\"storage capacity\" visibility=\"public\" aggregation=\"composite\" />\n\t\t\t\t\t\t\t\t</packagedElement>\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_5_2_ae502ce_1505472069043_988456_53605": {
+    "name": "write rate",
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_5_2_ae502ce_1505472069043_988456_53605\" name=\"write rate\" visibility=\"public\" aggregation=\"composite\" />\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_5_2_ae502ce_1505472136134_628273_53607": {
+    "name": "storage capacity",
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_5_2_ae502ce_1505472136134_628273_53607\" name=\"storage capacity\" visibility=\"public\" aggregation=\"composite\" />\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_1_ae502ce_1423410078231_794289_53922": {
+    "name": "PWR IF-a",
+    "xmi_type": "uml:Class",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Class\" ns0:id=\"_18_1_ae502ce_1423410078231_794289_53922\" name=\"PWR IF-a\">\n\t\t\t\t\t\t\t\t\t<ownedAttribute ns0:type=\"uml:Port\" ns0:id=\"_18_1_ae502ce_1423410138591_517303_53948\" name=\"p1\" visibility=\"public\" aggregation=\"composite\" />\n\t\t\t\t\t\t\t\t\t<ownedAttribute ns0:type=\"uml:Port\" ns0:id=\"_18_1_ae502ce_1423410143712_822180_53950\" name=\"p2\" visibility=\"public\" aggregation=\"composite\" />\n\t\t\t\t\t\t\t\t</packagedElement>\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_1_ae502ce_1423410047402_279743_53867": {
+    "name": "p1",
+    "xmi_type": "uml:Port",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Port\" ns0:id=\"_18_1_ae502ce_1423410047402_279743_53867\" name=\"p1\" visibility=\"public\" aggregation=\"composite\" type=\"_18_1_ae502ce_1423410078231_794289_53922\" />\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_1_ae502ce_1423410057904_197_53894": {
+    "name": "p2",
+    "xmi_type": "uml:Port",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Port\" ns0:id=\"_18_1_ae502ce_1423410057904_197_53894\" name=\"p2\" visibility=\"public\" aggregation=\"composite\" isConjugated=\"true\" type=\"_18_1_ae502ce_1423410078231_794289_53922\" />\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_1_ae502ce_1423410235448_69922_54064": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_1_ae502ce_1423410235448_69922_54064\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_1_ae502ce_1423410235448_205745_54065\" partWithPort=\"_18_1_ae502ce_1423410047402_279743_53867\" role=\"_18_1_ae502ce_1423410143712_822180_53950\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_1_ae502ce_1423410235448_43932_54066\" partWithPort=\"_18_1_ae502ce_1423410057904_197_53894\" role=\"_18_1_ae502ce_1423410143712_822180_53950\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_1_ae502ce_1423410265119_610586_54113": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_1_ae502ce_1423410265119_610586_54113\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_1_ae502ce_1423410265119_111605_54114\" partWithPort=\"_18_1_ae502ce_1423410047402_279743_53867\" role=\"_18_1_ae502ce_1423410138591_517303_53948\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_1_ae502ce_1423410265119_535715_54115\" partWithPort=\"_18_1_ae502ce_1423410057904_197_53894\" role=\"_18_1_ae502ce_1423410138591_517303_53948\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409016829588_2944_20280": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1409016829588_2944_20280\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409016829588_898782_20281\" role=\"_17_0_5_ae502ce_1404334436592_89330_12559\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409016829588_486812_20282\" role=\"_18_0_1_1a82048c_1407753346503_505348_13987\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409016876185_629255_20289": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1409016876185_629255_20289\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409016876185_687938_20290\" role=\"_17_0_5_ae502ce_1404334436592_89330_12559\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409016876185_709215_20291\" role=\"_17_0_5_ae502ce_1404334433831_636390_12533\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1409016930910_11571_20327": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1409016930910_11571_20327\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409016930910_840307_20328\" role=\"_17_0_5_ae502ce_1404334433831_636390_12533\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1409016930910_252470_20329\" role=\"_18_0_1_ae502ce_1409014218995_910605_19070\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_17_0_5_ae502ce_1404342338152_809194_15298": {
+    "name": "ammonia",
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_17_0_5_ae502ce_1404342338152_809194_15298\" name=\"ammonia\" visibility=\"public\" aggregation=\"shared\" type=\"_17_0_5_ae502ce_1404341747083_818147_15160\" association=\"_17_0_5_ae502ce_1404342338152_15288_15297\" />\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1421631815556_514794_53369": {
+    "name": "Thermal Blanket",
+    "xmi_type": "uml:Class",
+    "xml": "<packagedElement xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Class\" ns0:id=\"_18_0_1_ae502ce_1421631815556_514794_53369\" name=\"Thermal Blanket\" />\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1421631913603_524143_53468": {
+    "name": null,
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_0_1_ae502ce_1421631913603_524143_53468\" visibility=\"public\" aggregation=\"composite\" type=\"_18_0_1_ae502ce_1421631815556_514794_53369\" association=\"_18_0_1_ae502ce_1421631913603_779704_53467\">\n\t\t\t\t\t\t\t\t\t\t<lowerValue ns0:type=\"uml:LiteralInteger\" ns0:id=\"_18_0_1_ae502ce_1421631920069_901004_53499\" />\n\t\t\t\t\t\t\t\t\t\t<upperValue ns0:type=\"uml:LiteralUnlimitedNatural\" ns0:id=\"_18_0_1_ae502ce_1421631920069_153288_53500\" value=\"*\" />\n\t\t\t\t\t\t\t\t\t</ownedAttribute>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1421632079706_827045_53641": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1421632079706_827045_53641\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421632079706_412580_53642\" role=\"_18_0_1_1a82048c_1407753346503_505348_13987\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1421632079706_723113_53643\" role=\"_18_0_1_ae502ce_1421631913603_524143_53468\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1416156164480_814738_46725": {
+    "name": null,
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_0_1_ae502ce_1416156164480_814738_46725\" visibility=\"public\" aggregation=\"shared\" type=\"_18_0_1_ae502ce_1409341070268_181509_20534\" association=\"_18_0_1_ae502ce_1416156164480_738249_46724\">\n\t\t\t\t\t\t\t\t\t\t<lowerValue ns0:type=\"uml:LiteralInteger\" ns0:id=\"_18_0_1_ae502ce_1416756636240_739999_46717\" />\n\t\t\t\t\t\t\t\t\t\t</ownedAttribute>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1416156177432_159942_46751": {
+    "name": null,
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_0_1_ae502ce_1416156177432_159942_46751\" visibility=\"public\" aggregation=\"shared\" type=\"_18_0_1_ae502ce_1409341051936_169858_20493\" association=\"_18_0_1_ae502ce_1416156177432_662905_46750\">\n\t\t\t\t\t\t\t\t\t\t<lowerValue ns0:type=\"uml:LiteralInteger\" ns0:id=\"_18_0_1_ae502ce_1416251932093_569070_51890\" />\n\t\t\t\t\t\t\t\t\t\t</ownedAttribute>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419871989469_715923_46787": {
+    "name": null,
+    "xmi_type": "uml:Property",
+    "xml": "<ownedAttribute xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Property\" ns0:id=\"_18_0_1_ae502ce_1419871989469_715923_46787\" visibility=\"public\" aggregation=\"shared\" type=\"_18_0_1_ae502ce_1419871900670_189005_46680\" association=\"_18_0_1_ae502ce_1419871989469_365358_46786\">\n\t\t\t\t\t\t\t\t\t\t<lowerValue ns0:type=\"uml:LiteralInteger\" ns0:id=\"_18_0_1_ae502ce_1419872004906_371780_46819\" />\n\t\t\t\t\t\t\t\t\t\t</ownedAttribute>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419872097125_62335_46902": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1419872097125_62335_46902\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1419872097125_141339_46903\" role=\"_18_0_1_ae502ce_1416156164480_814738_46725\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1419872097125_452824_46904\" role=\"_18_0_1_ae502ce_1419871989469_715923_46787\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1419872101726_558868_46923": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1419872101726_558868_46923\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1419872101726_274295_46924\" role=\"_18_0_1_ae502ce_1419871989469_715923_46787\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1419872101726_515780_46925\" role=\"_18_0_1_ae502ce_1421624437605_407025_49328\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  },
+  "_18_0_1_ae502ce_1420037792575_42145_53689": {
+    "name": null,
+    "xmi_type": "uml:Connector",
+    "xml": "<ownedConnector xmlns:ns0=\"http://www.omg.org/spec/XMI/20131001\" ns0:type=\"uml:Connector\" ns0:id=\"_18_0_1_ae502ce_1420037792575_42145_53689\" visibility=\"public\">\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1420037792575_482847_53690\" role=\"_18_0_1_ae502ce_1416156177432_159942_46751\" />\n\t\t\t\t\t\t\t\t\t\t<end ns0:type=\"uml:ConnectorEnd\" ns0:id=\"_18_0_1_ae502ce_1420037792575_766192_53691\" role=\"_18_0_1_ae502ce_1421624437605_407025_49328\" />\n\t\t\t\t\t\t\t\t\t</ownedConnector>\n\t\t\t\t\t\t\t\t\t"
+  }
+}

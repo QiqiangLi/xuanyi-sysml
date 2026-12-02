@@ -1,0 +1,82 @@
+{
+  "status": "verified_candidate_no_samples_no_split_assigned",
+  "suggested_family_id": "official_medical_device_cause_effect",
+  "repository": "Systems-Modeling/SysML-v2-Release",
+  "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+  "license": "EPL-2.0",
+  "license_local": "LICENSE",
+  "files": [
+    {
+      "path": "sysml/src/examples/Cause and Effect Examples/MedicalDeviceFailure.sysml",
+      "lines": 25,
+      "bytes": 491,
+      "sha256": "3e1e7a586016266015c25b2695b0c892b56adb2a7fc7cf0832dc6d5bccb895e7",
+      "git_blob_sha1": "75626e65f41505d90ad93ca4b2007cf7b79582cc",
+      "tree_verified": true
+    },
+    {
+      "path": "sysml.library/Domain Libraries/Cause and Effect/CauseAndEffect.sysml",
+      "lines": 81,
+      "bytes": 2441,
+      "sha256": "a2d39ed3e61477fde0273473a2c46d8eeb93ed81fcfdaeac5d48b9f942ac5403",
+      "git_blob_sha1": "6a104d9a5b3a59d986033739b9616785e21421e6",
+      "tree_verified": true
+    },
+    {
+      "path": "sysml.library/Domain Libraries/Cause and Effect/CausationConnections.sysml",
+      "lines": 83,
+      "bytes": 2650,
+      "sha256": "ad96c5282470e30d859582560225a75091b7c8058c0b949608e9dd07c130b661",
+      "git_blob_sha1": "23086e3888d1102f34fb07f9522289bfa0d7fc8a",
+      "tree_verified": true
+    }
+  ],
+  "facts": [
+    {
+      "file": "sysml/src/examples/Cause and Effect Examples/MedicalDeviceFailure.sysml",
+      "lines": [
+        4,
+        14
+      ],
+      "statement": "medicalDevice包含battery，后者声明depleted与cannotBeCharged事件；设备声明deviceFails；patient引用下声明therapyDelayed。"
+    },
+    {
+      "file": "sysml/src/examples/Cause and Effect Examples/MedicalDeviceFailure.sysml",
+      "lines": [
+        16,
+        22
+      ],
+      "statement": "multicausation连接以两个battery事件为cause端、deviceFails为effect端；另有deviceFails到patient.therapyDelayed的causation。"
+    },
+    {
+      "file": "sysml.library/Domain Libraries/Cause and Effect/CauseAndEffect.sysml",
+      "symbol": "CausationMetadata",
+      "statement": "isNecessary默认false；isSufficient默认false；probability为Real[0..1]可选属性，医疗示例未提供数值。不能把默认false说成已证伪必要性/充分性，需遵循库注释为缺少相应强保证。"
+    },
+    {
+      "file": "sysml.library/Domain Libraries/Cause and Effect/CausationConnections.sysml",
+      "symbol": "Multicausation",
+      "statement": "至少一个cause和一个effect；两集合不相交；因果顺序约束规定所有cause先于effect。该次连接的参与端不等于对所有现实失效的唯一穷尽机制。"
+    }
+  ],
+  "quantities": {
+    "domain_case_files": 1,
+    "domain_case_lines": 25,
+    "event_occurrence_declarations": 4,
+    "causal_connections": 2,
+    "multicausation_cause_ends": 2,
+    "multicausation_effect_ends": 1,
+    "explicit_case_probability_values": 0,
+    "supporting_library_files": 2
+  },
+  "limitations": [
+    "未提供概率、失效率、时间延迟、实际患者或设备实例证据、故障日志、诊断/修复流程。",
+    "battery事件名称不等于已有状态机、传感器或恢复控制。",
+    "因果图声明不等于实证因果证明；不从therapyDelayed反推唯一已确定原因。",
+    "官方同仓库的新案例族，不是仓库域隔离。",
+    "未加载SysML解析器验证，不声称工具编译成功；核验为文本及固定blob一致性。"
+  ],
+  "recommended_scope": "可作为独立dev候选，与相机/手电/旧五族/ATM/Apollo对象及具体目标不同；宜聚焦因果端及观测证据、必要/充分/概率元数据边界，不套并发请求/远程接口模板。该模型很小，仅适合少量高差异验证题，不应单独决定全任务停止轮次。",
+  "family_boundary": "MedicalDeviceFailure及其改写整体为同族；CauseAndEffectExample是通用库演示不是额外医疗案例；库文件只作语义证据，不算独立题族。",
+  "verified_at_utc": "2026-11-15T23:12:05.246182+00:00"
+}

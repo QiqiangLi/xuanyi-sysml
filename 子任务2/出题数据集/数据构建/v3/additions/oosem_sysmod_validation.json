@@ -1,0 +1,9 @@
+{
+  "training": 32,
+  "development": 4,
+  "read_edge_errors": [],
+  "duplicate_prompts": 0,
+  "exact_old_test_matches": 0,
+  "method_name_leaks": [],
+  "status": "candidate_pending_independent_semantic_review"
+}

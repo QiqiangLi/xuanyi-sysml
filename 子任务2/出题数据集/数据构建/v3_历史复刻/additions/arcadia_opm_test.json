@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "V3-ADD-ARCADIA-TEST-001",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-ARCADIA-TEST-001",
+    "prompt": "以下是给定的模型材料事实：Spacecraft承担ExecuteDescentBurn，GroundSupportSystem承担MonitorDescent，Crew承担ManuallyPilotLander。三项功能都读取VehicleStatus，分别输出descentStatus、monitoredStatus和pilotedStatus；监测说明涉及高度速度，人工驾驶说明涉及避障。材料没有指挥权转移和遥测交换绑定。\n本次任务：为降落期间自动推力、地面监测与人工避障建立逻辑协同方案并定位接口与权限缺口，不仅按时间排序。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "Spacecraft承担ExecuteDescentBurn，GroundSupportSystem承担MonitorDescent，Crew承担ManuallyPilotLander。三项功能都读取VehicleStatus，分别输出descentStatus、monitoredStatus和pilotedStatus；监测说明涉及高度速度，人工驾驶说明涉及避障。材料没有指挥权转移和遥测交换绑定。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 181,
+          "symbol": "ExecuteDescentBurn",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 187,
+          "symbol": "MonitorDescent",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 193,
+          "symbol": "ManuallyPilotLander",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 23,
+          "symbol": "Spacecraft",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 45,
+          "symbol": "GroundSupportSystem",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 69,
+          "symbol": "Crew",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        }
+      ],
+      "method_basis": {
+        "url": "https://mbse-capella.org/arcadia",
+        "local": "出题数据集/方法与语义支持/ARCADIA_web.json",
+        "basis": "需求分析、功能分解、逻辑分配、架构交换与确认；本题限于适用层次，不强制所有阶段。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "Arcadia"
+    ],
+    "references": {
+      "Arcadia": {
+        "reasoning": "从降落需要形成三方功能分配和交换、权限确认的架构方案。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "界定受控下降、地面态势监视和末段避障三种功能需要，区分决策与执行。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "降落功能需求"
+          },
+          {
+            "id": "W2",
+            "内容": "按模型将三类功能对应Spacecraft、GroundSupportSystem和Crew，记录可能共享的状态信息和责任边界。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "降落功能需求"
+            ],
+            "产出": "降落逻辑分配"
+          },
+          {
+            "id": "W3",
+            "内容": "提出监测信息、人工指令和执行反馈需要协商的交换及指挥权转移问题，不把同类型输入当成已有连线。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "降落逻辑分配"
+            ],
+            "产出": "降落协同接口问题"
+          },
+          {
+            "id": "W4",
+            "内容": "对照降落需求拟定正常下降与人工避障场景的架构确认工作，检查功能分配和接口遗漏，不预设权限已解决。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "降落功能需求",
+              "降落逻辑分配",
+              "降落协同接口问题"
+            ],
+            "产出": "降落架构确认计划"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "降落功能需求"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "降落逻辑分配"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "降落功能需求"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "降落逻辑分配"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "降落协同接口问题"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "ExecuteDescentBurn",
+            "MonitorDescent",
+            "ManuallyPilotLander",
+            "Spacecraft",
+            "GroundSupportSystem",
+            "Crew"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-002",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-ARCADIA-TEST-002",
+    "prompt": "以下是给定的模型材料事实：Crew执行ConnectSpacecraft和TransferCrewAndMaterials，后者读取currentStatus及samples并输出postTransferVehicle；Spacecraft执行DiscardAscentStage，输入currentStatus输出finalVehicle。材料没有转移完成到抛弃许可的绑定。\n本次任务：检查对接、人员物料转移和抛弃上升级的逻辑责任交接，提出避免提前抛弃所需确认的接口需求，不能补写已有联锁。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "Crew执行ConnectSpacecraft和TransferCrewAndMaterials，后者读取currentStatus及samples并输出postTransferVehicle；Spacecraft执行DiscardAscentStage，输入currentStatus输出finalVehicle。材料没有转移完成到抛弃许可的绑定。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 261,
+          "symbol": "ConnectSpacecraft",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 267,
+          "symbol": "TransferCrewAndMaterials",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 274,
+          "symbol": "DiscardAscentStage",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 69,
+          "symbol": "Crew",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 23,
+          "symbol": "Spacecraft",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        }
+      ],
+      "method_basis": {
+        "url": "https://mbse-capella.org/arcadia",
+        "local": "出题数据集/方法与语义支持/ARCADIA_web.json",
+        "basis": "需求分析、功能分解、逻辑分配、架构交换与确认；本题限于适用层次，不强制所有阶段。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "Arcadia"
+    ],
+    "references": {
+      "Arcadia": {
+        "reasoning": "重点为功能分配、人机职责交接和架构接口确认。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "界定连接、转移与抛弃的各自目标，把人员物料保留要求作为交接需确认的需求。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "对接后交接需求"
+          },
+          {
+            "id": "W2",
+            "内容": "建立Crew对接转移职责和Spacecraft抛弃职责的逻辑分配，区分已声明功能与未声明许可交换。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "对接后交接需求"
+            ],
+            "产出": "对接后职责分配"
+          },
+          {
+            "id": "W3",
+            "内容": "结合postTransferVehicle等端口提出抛弃前应确认的交接信息和接收责任，不凭端口名称认定安全联锁存在。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "对接后职责分配"
+            ],
+            "产出": "转移抛弃接口需求"
+          },
+          {
+            "id": "W4",
+            "内容": "按交接需求审查职责与接口是否支持人员物料已转移的确认，列出缺证时不能放行的评审问题而不宣称程序已实施。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "对接后交接需求",
+              "对接后职责分配",
+              "转移抛弃接口需求"
+            ],
+            "产出": "对接后架构审查"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "对接后交接需求"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "对接后职责分配"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "对接后交接需求"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "对接后职责分配"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "转移抛弃接口需求"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "ConnectSpacecraft",
+            "TransferCrewAndMaterials",
+            "DiscardAscentStage",
+            "Crew",
+            "Spacecraft"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-003",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-ARCADIA-TEST-003",
+    "prompt": "以下是给定的模型材料事实：ProvideTranslunarInjectionThrust及ControlTranslunarInjectionBurn分配给LaunchSystem；ExecuteTransearthBurn分配给Spacecraft。前两项细化ExecuteTLIBurn，后者细化ExecuteTEIBurn。材料没有给出两阶段硬件组件或燃料容量。\n本次任务：为两段转移服务建立需求到功能再到逻辑组件的责任追踪，说明为什么相似推力词语不能合并成一个未经论证的共同执行者。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "ProvideTranslunarInjectionThrust及ControlTranslunarInjectionBurn分配给LaunchSystem；ExecuteTransearthBurn分配给Spacecraft。前两项细化ExecuteTLIBurn，后者细化ExecuteTEIBurn。材料没有给出两阶段硬件组件或燃料容量。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 80,
+          "symbol": "ProvideTranslunarInjectionThrust",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 86,
+          "symbol": "ControlTranslunarInjectionBurn",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 280,
+          "symbol": "ExecuteTransearthBurn",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 13,
+          "symbol": "LaunchSystem",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 23,
+          "symbol": "Spacecraft",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        }
+      ],
+      "method_basis": {
+        "url": "https://mbse-capella.org/arcadia",
+        "local": "出题数据集/方法与语义支持/ARCADIA_web.json",
+        "basis": "需求分析、功能分解、逻辑分配、架构交换与确认；本题限于适用层次，不强制所有阶段。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "Arcadia"
+    ],
+    "references": {
+      "Arcadia": {
+        "reasoning": "功能相似但阶段需要及逻辑分配不同，适合需求/架构分层与追踪。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "分别界定地球轨道离开与月球轨道离开的服务目标，保留任务阶段差异。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "转移服务需求对照"
+          },
+          {
+            "id": "W2",
+            "内容": "把地月注入推力和控制分配到LaunchSystem，把返地推力分配到Spacecraft，建立功能与运营目标追踪。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "转移服务需求对照"
+            ],
+            "产出": "转移逻辑责任追踪"
+          },
+          {
+            "id": "W3",
+            "内容": "对照两阶段职责标记不能从功能名称推出的共用硬件、容量与状态接口问题，不把不同组件强行合并。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "转移逻辑责任追踪"
+            ],
+            "产出": "转移架构假设边界"
+          },
+          {
+            "id": "W4",
+            "内容": "结合服务目标和责任追踪制定各阶段输入状态、输出状态及接口确认计划，区分逻辑分配已知与实现选择未知。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "转移服务需求对照",
+              "转移逻辑责任追踪",
+              "转移架构假设边界"
+            ],
+            "产出": "转移架构确认项"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "转移服务需求对照"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "转移逻辑责任追踪"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "转移服务需求对照"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "转移逻辑责任追踪"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "转移架构假设边界"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "ProvideTranslunarInjectionThrust",
+            "ControlTranslunarInjectionBurn",
+            "ExecuteTransearthBurn",
+            "LaunchSystem",
+            "Spacecraft"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-004",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-ARCADIA-TEST-004",
+    "prompt": "以下是给定的模型材料事实：PerformLunarMission输入MissionPlan及CrewStatus；Crew执行ManageCrewSchedules，其输入currentStatus和输出restedStatus均为CrewStatus，说明涉及工作、睡眠与用餐。材料没有MissionPlan如何影响作息安排的端口或约束。\n本次任务：围绕任务执行与人员可持续工作的需求，规划作息服务的逻辑责任及任务计划接口缺口，不自行设定工时或睡眠标准。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "PerformLunarMission输入MissionPlan及CrewStatus；Crew执行ManageCrewSchedules，其输入currentStatus和输出restedStatus均为CrewStatus，说明涉及工作、睡眠与用餐。材料没有MissionPlan如何影响作息安排的端口或约束。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 339,
+          "symbol": "PerformLunarMission",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 142,
+          "symbol": "ManageCrewSchedules",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Logical/LogicalComponentsPackage.sysml",
+          "line": 69,
+          "symbol": "Crew",
+          "sha256": "a8eb4d3e7bd1d4cc66b38020e2c2ae629c0bce07113f13f3f918d6a850735805"
+        }
+      ],
+      "method_basis": {
+        "url": "https://mbse-capella.org/arcadia",
+        "local": "出题数据集/方法与语义支持/ARCADIA_web.json",
+        "basis": "需求分析、功能分解、逻辑分配、架构交换与确认；本题限于适用层次，不强制所有阶段。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "Arcadia"
+    ],
+    "references": {
+      "Arcadia": {
+        "reasoning": "任务需求向支撑服务的功能分配和接口追踪符合Arcadia，不只是生理状态建模。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "明确任务计划与工作睡眠用餐安排需要协同，但材料未给具体作息标准。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "作息支撑服务需求"
+          },
+          {
+            "id": "W2",
+            "内容": "将作息功能映射到Crew，核对顶层任务输入与作息功能现有CrewStatus输入之间的追踪断点。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "作息支撑服务需求"
+            ],
+            "产出": "作息职责与追踪断点"
+          },
+          {
+            "id": "W3",
+            "内容": "针对断点提出任务计划信息进入作息安排的候选接口及负责协商者，保持新增接口为待定设计。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "作息职责与追踪断点"
+            ],
+            "产出": "任务作息接口候选"
+          },
+          {
+            "id": "W4",
+            "内容": "用服务需求审查候选接口能否支持计划变化和人员状态变化的协调，列出需确认标准而不捏造阈值。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "作息支撑服务需求",
+              "作息职责与追踪断点",
+              "任务作息接口候选"
+            ],
+            "产出": "作息架构确认场景"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "作息支撑服务需求"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "作息职责与追踪断点"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "作息支撑服务需求"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "作息职责与追踪断点"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "任务作息接口候选"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "PerformLunarMission",
+            "ManageCrewSchedules",
+            "Crew"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-001",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-OPM-TEST-001",
+    "prompt": "以下是给定的模型材料事实：RetrieveVehicleAndCrew输出recoveredCrew:CrewStatus及recoveredVehicle:VehicleStatus；ExecuteQuarantine读取crew:CrewStatus且没有输出端口；SecureReturnedSamples读取samples并输出finalSamples，类型均LunarSamples。材料没有隔离完成状态或样品检测结果。\n本次任务：规划三个过程作用于哪些对象及其身份和状态边界，特别避免把隔离无输出解释成乘员被消耗，或把finalSamples当成已检测合格。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "RetrieveVehicleAndCrew输出recoveredCrew:CrewStatus及recoveredVehicle:VehicleStatus；ExecuteQuarantine读取crew:CrewStatus且没有输出端口；SecureReturnedSamples读取samples并输出finalSamples，类型均LunarSamples。材料没有隔离完成状态或样品检测结果。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 316,
+          "symbol": "RetrieveVehicleAndCrew",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 323,
+          "symbol": "ExecuteQuarantine",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 328,
+          "symbol": "SecureReturnedSamples",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        }
+      ],
+      "method_basis": {
+        "url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+        "local": "出题数据集/方法与语义支持/O1_web.json",
+        "basis": "第3.6节和附录：对象、过程、状态及使能/变换关系；不是看到状态一词就选OPM。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "OPM"
+    ],
+    "references": {
+      "OPM": {
+        "reasoning": "对象角色、身份持续及过程影响的辨析适合OPM。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "区分乘员状态、飞行器状态和月球样品对象，列出现有输入输出及隔离功能无输出的事实。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "回收后对象角色"
+          },
+          {
+            "id": "W2",
+            "内容": "表达回收过程产生可交付的回收状态表示，关联原对象身份而不推断人员或舱体被新造。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "回收后对象角色"
+            ],
+            "产出": "回收对象状态关系"
+          },
+          {
+            "id": "W3",
+            "内容": "分别表达隔离对乘员和保全对样品的过程影响，把隔离后态和样品合格判据列未知，不从无输出推出消耗。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "回收后对象角色",
+              "回收对象状态关系"
+            ],
+            "产出": "隔离保全过程关系"
+          },
+          {
+            "id": "W4",
+            "内容": "核查各过程对象角色与命名前后态是否越过证据边界，形成身份及状态确认清单。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "回收后对象角色",
+              "回收对象状态关系",
+              "隔离保全过程关系"
+            ],
+            "产出": "回收后语义检查"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "回收后对象角色"
+          },
+          {
+            "from": "W1",
+            "to": "W3",
+            "产出": "回收后对象角色"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "回收对象状态关系"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "回收后对象角色"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "回收对象状态关系"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "隔离保全过程关系"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "RetrieveVehicleAndCrew",
+            "ExecuteQuarantine",
+            "SecureReturnedSamples"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-002",
+    "profile": "new-authored-v3",
+    "case_family": "SYSML_V2_RELEASE_SERVER_SEQUENCE",
+    "split_group": "V3-ADD-OPM-TEST-002",
+    "prompt": "材料声明Publish消息有topic以及ref publication，Deliver消息也有ref publication；Subscribe包含topic和subscriber引用，交互中服务器接收订阅和发布后发出投递消息。材料没有规定消息与publication的生命周期或多消费者投递方式。\n题设新增：拟设计一次发布向两个消费者分别投递同一发布内容的概念模型。要区分两次投递的消息对象与被它们引用的发布内容对象，并说明读取引用是否会消耗内容、何种对象由投递过程产生；不能只凭同名ref认定已有实例绑定。请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不实现消息服务器，不生成SysML代码或声称已验证。",
+    "source": {
+      "url": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceModel.sysml",
+      "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+      "license": "EPL-2.0",
+      "facts": "材料声明Publish消息有topic以及ref publication，Deliver消息也有ref publication；Subscribe包含topic和subscriber引用，交互中服务器接收订阅和发布后发出投递消息。材料没有规定消息与publication的生命周期或多消费者投递方式。",
+      "authored_task": true,
+      "scenario_boundary": "两个消费者及同一内容投递为本题新增委托，不是源码已存在的实例连接。",
+      "evidence": [
+        {
+          "file": "source_evidence\\official_release_9546486f\\sysml\\src\\examples\\Interaction Sequencing Examples\\ServerSequenceModel.sysml",
+          "sha256": "32d2847af1ee7eae4e1eba8431673e54e469cd893f9b9a7d8fcb56cdb404ff88",
+          "symbols": [
+            "Publish",
+            "Deliver",
+            "Subscribe"
+          ],
+          "lines": [
+            6,
+            11,
+            13,
+            16,
+            17
+          ]
+        }
+      ],
+      "method_basis": {
+        "url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+        "local": "出题数据集/方法与语义支持/O1_web.json",
+        "basis": "第3.6节和附录：对象、过程、状态及使能/变换关系；不是看到状态一词就选OPM。"
+      },
+      "family_id": "SYSML_V2_RELEASE_SERVER_SEQUENCE"
+    },
+    "accept_methods": [
+      "OPM"
+    ],
+    "references": {
+      "OPM": {
+        "reasoning": "任务核心是消息/内容对象身份、过程生成与非消耗使用关系，OPM可明确表达这些对象过程语义，而非仅设计通信架构。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "区分发布内容、发布消息、两次投递消息及消费者对象，登记类型引用不等于实例绑定，明确同一内容供两消费者使用是题设目标。",
+            "读取": [
+              "题面模型事实与新增目标"
+            ],
+            "产出": "发布投递对象角色表"
+          },
+          {
+            "id": "W2",
+            "内容": "规划发布、投递及消费者读取过程的作用关系：分别形成两个消息载体并引用同一内容，读取作为使用关系而非内容消耗，实例引用关系需显式设计。",
+            "读取": [
+              "题面模型事实与新增目标",
+              "发布投递对象角色表"
+            ],
+            "产出": "消息创建与内容使用关系"
+          },
+          {
+            "id": "W3",
+            "内容": "核对两条投递关系是否保持发布内容身份并独立到达相应消费者，列出消息销毁与内容保留规则待确认，避免由消息结束推断共享内容消失。",
+            "读取": [
+              "题面模型事实与新增目标",
+              "发布投递对象角色表",
+              "消息创建与内容使用关系"
+            ],
+            "产出": "共享内容存续核对方案"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "发布投递对象角色表"
+          },
+          {
+            "from": "W1",
+            "to": "W3",
+            "产出": "发布投递对象角色表"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "消息创建与内容使用关系"
+          }
+        ],
+        "evidence": {
+          "url": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceModel.sysml",
+          "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+          "license": "EPL-2.0",
+          "facts": "材料声明Publish消息有topic以及ref publication，Deliver消息也有ref publication；Subscribe包含topic和subscriber引用，交互中服务器接收订阅和发布后发出投递消息。材料没有规定消息与publication的生命周期或多消费者投递方式。",
+          "authored_task": true,
+          "scenario_boundary": "两个消费者及同一内容投递为本题新增委托，不是源码已存在的实例连接。",
+          "evidence": [
+            {
+              "file": "source_evidence\\official_release_9546486f\\sysml\\src\\examples\\Interaction Sequencing Examples\\ServerSequenceModel.sysml",
+              "sha256": "32d2847af1ee7eae4e1eba8431673e54e469cd893f9b9a7d8fcb56cdb404ff88",
+              "symbols": [
+                "Publish",
+                "Deliver",
+                "Subscribe"
+              ],
+              "lines": [
+                6,
+                11,
+                13,
+                16,
+                17
+              ]
+            }
+          ],
+          "method_basis": {
+            "url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+            "local": "出题数据集/方法与语义支持/O1_web.json",
+            "basis": "第3.6节和附录：对象、过程、状态及使能/变换关系；不是看到状态一词就选OPM。"
+          }
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-003",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-OPM-TEST-003",
+    "prompt": "以下是给定的模型材料事实：ExecuteDescentBurn输入currentStatus输出descentStatus，说明管理下降发动机点火；MonitorDescent输入currentStatus输出monitoredStatus，说明跟踪降落高度和速度遥测。类型都为VehicleStatus，但没有说明监测会改变飞行轨迹。\n本次任务：区分推力作用改变物理飞行状态和监测形成状态信息的概念语义，不设计闭环控制或分配组件。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "ExecuteDescentBurn输入currentStatus输出descentStatus，说明管理下降发动机点火；MonitorDescent输入currentStatus输出monitoredStatus，说明跟踪降落高度和速度遥测。类型都为VehicleStatus，但没有说明监测会改变飞行轨迹。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 181,
+          "symbol": "ExecuteDescentBurn",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 187,
+          "symbol": "MonitorDescent",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        }
+      ],
+      "method_basis": {
+        "url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+        "local": "出题数据集/方法与语义支持/O1_web.json",
+        "basis": "第3.6节和附录：对象、过程、状态及使能/变换关系；不是看到状态一词就选OPM。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "OPM"
+    ],
+    "references": {
+      "OPM": {
+        "reasoning": "两个过程对物理对象与信息对象的不同影响是OPM关系辨析问题。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "区分飞行器物理状态与对它的遥测信息表示，记录VehicleStatus类型本身没有作此区分。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "下降对象层次界定"
+          },
+          {
+            "id": "W2",
+            "内容": "将推力过程描述为对飞行器状态的影响，将监测过程描述为观察或信息结果形成候选，不让监测承担无证据的动力作用。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "下降对象层次界定"
+            ],
+            "产出": "下降两过程角色"
+          },
+          {
+            "id": "W3",
+            "内容": "为descentStatus和monitoredStatus建立不同的前后语义及身份关联，保留遥测精度与物理状态变化幅度未知。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "下降对象层次界定",
+              "下降两过程角色"
+            ],
+            "产出": "下降输出语义表"
+          },
+          {
+            "id": "W4",
+            "内容": "检查两个过程角色与输出解释是否混淆观察和改变，形成概念模型修订问题，不引入未给的控制目标。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "下降对象层次界定",
+              "下降两过程角色",
+              "下降输出语义表"
+            ],
+            "产出": "下降语义一致性检查"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "下降对象层次界定"
+          },
+          {
+            "from": "W1",
+            "to": "W3",
+            "产出": "下降对象层次界定"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "下降两过程角色"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "下降对象层次界定"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "下降两过程角色"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "下降输出语义表"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "ExecuteDescentBurn",
+            "MonitorDescent"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-004",
+    "profile": "new-authored-v3",
+    "case_family": "AIRBUS_APOLLO11",
+    "split_group": "V3-ADD-OPM-TEST-004",
+    "prompt": "以下是给定的模型材料事实：TransferCrewAndMaterials读取currentStatus与samples，输出postTransferVehicle，说明把乘员和已收集样品从上升级移到主飞行器；DiscardAscentStage读取currentStatus输出finalVehicle，说明抛弃上升级。材料没有样品转移后的独立输出端口或身份标识。\n本次任务：规划转移与抛弃过程中样品、飞行器及组合关系的对象存续，防止将样品无独立输出误解为在转移中消耗，不讨论逻辑组件职责。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+    "source": {
+      "url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+      "license": "MPL-2.0; AIRBUS 2026 source attribution retained",
+      "family_id": "AIRBUS_APOLLO11",
+      "facts": "TransferCrewAndMaterials读取currentStatus与samples，输出postTransferVehicle，说明把乘员和已收集样品从上升级移到主飞行器；DiscardAscentStage读取currentStatus输出finalVehicle，说明抛弃上升级。材料没有样品转移后的独立输出端口或身份标识。",
+      "evidence": [
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 267,
+          "symbol": "TransferCrewAndMaterials",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        },
+        {
+          "file": "Function/FunctionsPackage.sysml",
+          "line": 274,
+          "symbol": "DiscardAscentStage",
+          "sha256": "ceb424d8af4dbd1bddcad2061d5dab6b2620c21c637d0a9d42a7e44301f4914d"
+        }
+      ],
+      "method_basis": {
+        "url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+        "local": "出题数据集/方法与语义支持/O1_web.json",
+        "basis": "第3.6节和附录：对象、过程、状态及使能/变换关系；不是看到状态一词就选OPM。"
+      },
+      "authored_task": true,
+      "same_source_allowed_for_feasibility": true
+    },
+    "accept_methods": [
+      "OPM"
+    ],
+    "references": {
+      "OPM": {
+        "reasoning": "对象存续、位置/包含关系变化及过程影响而非职责分配是OPM适用依据。",
+        "atomic_works": [
+          {
+            "id": "W1",
+            "内容": "识别样品、乘员、上升级和主飞行器的角色，区分显式端口与文字描述的对象关系。",
+            "读取": [
+              "题面给定模型事实与任务要求"
+            ],
+            "产出": "转移对象角色表"
+          },
+          {
+            "id": "W2",
+            "内容": "表达转移过程改变样品和乘员的所属或位置关系，样品没有独立输出不足以说明其被消耗。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "转移对象角色表"
+            ],
+            "产出": "转移关系变化草案"
+          },
+          {
+            "id": "W3",
+            "内容": "表达抛弃过程改变飞行器组合关系，标记需确认转移后样品身份和位置才能区分保留物与抛弃部分。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "转移对象角色表",
+              "转移关系变化草案"
+            ],
+            "产出": "抛弃对象边界草案"
+          },
+          {
+            "id": "W4",
+            "内容": "联合核查两过程的对象存续与包含关系，列出缺失身份及状态证据，不声称转移或抛弃已经成功。",
+            "读取": [
+              "题面给定模型事实与任务要求",
+              "转移对象角色表",
+              "转移关系变化草案",
+              "抛弃对象边界草案"
+            ],
+            "产出": "转移抛弃概念核查"
+          }
+        ],
+        "dependencies": [
+          {
+            "from": "W1",
+            "to": "W2",
+            "产出": "转移对象角色表"
+          },
+          {
+            "from": "W1",
+            "to": "W3",
+            "产出": "转移对象角色表"
+          },
+          {
+            "from": "W2",
+            "to": "W3",
+            "产出": "转移关系变化草案"
+          },
+          {
+            "from": "W1",
+            "to": "W4",
+            "产出": "转移对象角色表"
+          },
+          {
+            "from": "W2",
+            "to": "W4",
+            "产出": "转移关系变化草案"
+          },
+          {
+            "from": "W3",
+            "to": "W4",
+            "产出": "抛弃对象边界草案"
+          }
+        ],
+        "evidence": {
+          "source_url": "https://github.com/airbus/apollo-11-sysml-v2/tree/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "commit": "0e8a7d6790cfa7e15b991eb745e9a38f9bed0474",
+          "symbols": [
+            "TransferCrewAndMaterials",
+            "DiscardAscentStage"
+          ]
+        }
+      }
+    },
+    "notes": "参考方法为有依据的示例而非专家证明的唯一方法；历史V2标签命中口径与独立适用性指标须分开。"
+  }
+]

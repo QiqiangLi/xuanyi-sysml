@@ -1,0 +1,6 @@
+{
+  "status": "not_eligible_pending_license_clarification",
+  "repository": "GfSE/MBSE_AG_vacuum-cleaner-robot-example",
+  "commit": "bc51f2c6d337ef0fcee7136b469885b18920b145",
+  "reason": "Repository cloned read-only for discovery; no root LICENSE or explicit licensing statement in inspected README. Do not use as licensed training/test source without clarification. No scripts executed, no samples created."
+}

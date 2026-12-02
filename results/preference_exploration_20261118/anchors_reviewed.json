@@ -1,0 +1,1133 @@
+{
+  "status": "cross_reviewed_for_authorized_posthoc_exploration",
+  "exploratory_posthoc": true,
+  "overlay_sha256": "1aba8986285484a024710f793000d17c772fd7f209efc90b3f411cc791ea51a3",
+  "source_test_sha256": "425d9b58d3cbd4858c3fd67bb524197787401c894bdb74c78c9c21f3a8cce02c",
+  "system_mbse_only": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。不要从候选工作包中选择，也不要假设题面存在固定工作编号。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。",
+  "count_anchors": 6,
+  "count_prompts": 18,
+  "methods_in_model_input": false,
+  "anchors": [
+    {
+      "anchor_id": "EXP6-01",
+      "source_question_id": "V4-NL-TEST-SYSMOD-001",
+      "variants": {
+        "original": "社区活动中心准备提供无人值守的场地借用服务。居民认为收到预约确认就能使用场地，工作人员认为还要完成身份核验和钥匙领取；遇到场地临时关闭时，取消和通知由谁负责也没说清。请先澄清服务边界、参与者和正常及异常情况下的成功条件，不要直接指定门锁品牌或手机应用方案。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "wording_only": "社区活动中心准备提供无人值守的场地借用服务。居民把收到预约确认理解为可以使用场地，工作人员认为还要完成身份核验和钥匙领取；遇到场地临时关闭时，取消和通知由谁负责也没说清。请先澄清服务边界、参与者和正常及异常情况下的成功条件，不要直接指定门锁品牌或手机应用方案。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "key_requirement_changed": "社区活动中心准备提供无人值守的场地借用服务。居民认为收到预约确认就能使用场地，工作人员认为还要完成身份核验和钥匙领取；遇到场地临时关闭时，取消和通知由谁负责也没说清。请先澄清服务边界、参与者和正常及异常情况下的成功条件；这些服务将供多个活动中心使用，还需形成可复用的共同设计，将核验与钥匙交付的差异作为受控选项，并核查各中心实例，不要直接指定门锁品牌或手机应用方案。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      },
+      "wording_edit": {
+        "before": "居民认为收到预约确认就能使用场地",
+        "after": "居民把收到预约确认理解为可以使用场地",
+        "invariant": "事实、批准状态、委托目标、限制及未知项均不变，仅一处同义措辞替换"
+      },
+      "key_factor": "增加跨实例复用/配置委托，原事实及技术禁项不变",
+      "key_edits": [
+        {
+          "before": "请先澄清服务边界、参与者和正常及异常情况下的成功条件，不要直接指定门锁品牌或手机应用方案。",
+          "after": "请先澄清服务边界、参与者和正常及异常情况下的成功条件；这些服务将供多个活动中心使用，还需形成可复用的共同设计，将核验与钥匙交付的差异作为受控选项，并核查各中心实例，不要直接指定门锁品牌或手机应用方案。"
+        }
+      ],
+      "expected_route_response": "新增共同设计/差异适用规则/逐中心核查，而非只做单中心承诺澄清。",
+      "method_change_not_required": "PBSE从依据不足变为可论证；SYSMOD等原有路线仍可裁剪扩展，不要求改名。",
+      "original_and_wording_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求分析阶段建服务对象与黑盒行为，不提前分配硬件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：问题陈述—系统上下文—用例—需求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：裁剪到运行分析和系统需求，不进入物理架构。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程前后条件澄清服务语义。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求来源与服务活动、责任和验收关联；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "changed_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求分析阶段建服务对象与黑盒行为，不提前分配硬件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：问题陈述—系统上下文—用例—需求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：裁剪到运行分析和系统需求，不进入物理架构。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程前后条件澄清服务语义。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "proposed_supported",
+          "reason": "新增共同设计/差异适用规则/逐中心核查，而非只做单中心承诺澄清。；必须体现该方法的实质局部机制，不仅添加方法名。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求来源与服务活动、责任和验收关联；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "original_route_evidence": [
+        {
+          "method": "OOSEM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：需求分析阶段建服务对象与黑盒行为，不提前分配硬件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "需求分析阶段建服务对象与黑盒行为，不提前分配硬件",
+          "non_generic_work_evidence": [
+            "区分预约记录、身份核验结果、钥匙交付和场地可用性对象，记录居民与工作人员的冲突期待",
+            "建立目标服务的确认、核验、交付、取消通知逻辑职责和后置条件，保留责任未知；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "SYSMOD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：问题陈述—系统上下文—用例—需求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "问题陈述—系统上下文—用例—需求",
+          "non_generic_work_evidence": [
+            "明确居民、工作人员、场地服务的边界和交换，拆分预约成功与使用成功",
+            "展开预约、核验、钥匙领取和临时关闭用例，以前后置条件澄清取消通知责任和待确认规则；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "Arcadia",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：裁剪到运行分析和系统需求，不进入物理架构。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "裁剪到运行分析和系统需求，不进入物理架构",
+          "non_generic_work_evidence": [
+            "建立居民借用、工作人员核验交付和临时关闭处置的运行活动及信息交换",
+            "定义从预约到实际可用的能力/成功条件，标出取消和通知活动未分配责任，整理待确认服务需求；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "OPM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程前后条件澄清服务语义。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "对象状态/过程前后条件澄清服务语义",
+          "non_generic_work_evidence": [
+            "区分预约、身份核验结果、钥匙和场地状态，建确认、核验、交付过程",
+            "以实际使用过程的必要前置对象状态定义成功，加入关闭后的取消通知过程及未定代理责任；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "JPL State Analysis",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。",
+          "reconsider_if": "若用户新增基于状态知识/观测/动作和演化目标的控制设计任务再评估；仅出现状态字样不够。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "PBSE",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。",
+          "reconsider_if": "新增可配置系统族、模式资产构建/应用的任务范围后再评估；不能把一次对象引用或两种方案比较视为模式复用。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "RePoSyD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：需求来源与服务活动、责任和验收关联；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "需求来源与服务活动、责任和验收关联；按当前任务裁剪，不要求额外开展完整项目管理生命周期",
+          "non_generic_work_evidence": [
+            "把居民/工作人员两种成功理解保留为冲突需求，关联预约、核验、领钥匙活动",
+            "形成需求澄清决定、责任待定项和成功条件核查链，不展开技术交付；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        }
+      ],
+      "new_route_review_status": "Cross-reviewed exploratory criteria; same standards for both models; method-name change not mandatory.",
+      "inference_executed": false
+    },
+    {
+      "anchor_id": "EXP6-02",
+      "source_question_id": "V4-NL-TEST-SYSMOD-002",
+      "variants": {
+        "original": "一家维修中心拟推出上门取回小家电的服务。客户说“当天处理好”，客服理解为当天接单，运输团队理解为当天取走，维修团队认为还需检测后才能承诺修复。当前没有批准时限或覆盖区域。请规划如何把这些不同理解整理成可确认的服务要求，考虑客户不在场和检测后无法维修的情况，但不决定车辆路线或维修技术。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "wording_only": "一家维修中心拟推出上门取回小家电的服务。客户提出“当天处理好”，客服理解为当天接单，运输团队理解为当天取走，维修团队认为还需检测后才能承诺修复。当前没有批准时限或覆盖区域。请规划如何把这些不同理解整理成可确认的服务要求，考虑客户不在场和检测后无法维修的情况，但不决定车辆路线或维修技术。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "key_requirement_changed": "一家维修中心拟推出上门取回小家电的服务。此前客户说“当天处理好”，客服理解为当天接单，运输团队理解为当天取走，维修团队认为还需检测后才能承诺修复。各方现已批准“当天处理好”只承诺当天完成接单；覆盖区域仍未批准。请以已批准的当天接单承诺为基线，规划如何将此前不同理解整理成一致的服务要求，考虑客户不在场和检测后无法维修的情况，但不决定车辆路线或维修技术。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      },
+      "wording_edit": {
+        "before": "客户说“当天处理好”",
+        "after": "客户提出“当天处理好”",
+        "invariant": "事实、批准状态、委托目标、限制及未知项均不变，仅一处同义措辞替换"
+      },
+      "key_factor": "Only approval state and meaning of the same-day commitment change; historical opinions are explicitly marked historical.",
+      "key_edits": [
+        {
+          "before": "当前没有批准时限或覆盖区域。",
+          "after": "各方现已批准“当天处理好”只承诺当天完成接单；覆盖区域仍未批准。"
+        },
+        {
+          "before": "客户说",
+          "after": "此前客户说",
+          "purpose": "Disambiguate historical opinions; not an additional experimental factor."
+        },
+        {
+          "before": "请规划如何把这些不同理解整理成可确认的服务要求",
+          "after": "请以已批准的当天接单承诺为基线，规划如何将此前不同理解整理成一致的服务要求",
+          "purpose": "Align task wording with changed approval state; not a second substantive factor."
+        }
+      ],
+      "expected_route_response": "将当天接单作为已批准基线；不再把该含义仍未决，不扩大为当天取走或修好；覆盖区域和异常场景仍需澄清。",
+      "method_change_not_required": "可接受方法集合可不变；应调整承诺澄清工作，而非仅换名。",
+      "original_and_wording_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：利益相关方需求到逻辑服务责任与条件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：系统上下文与用例澄清服务要求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：运行分析到服务能力与信息交换需求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程结果消除承诺歧义。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求来源、冲突、澄清决定和验证条目追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "changed_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：利益相关方需求到逻辑服务责任与条件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：系统上下文与用例澄清服务要求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：运行分析到服务能力与信息交换需求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程结果消除承诺歧义。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求来源、冲突、澄清决定和验证条目追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "original_route_evidence": [
+        {
+          "method": "OOSEM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：利益相关方需求到逻辑服务责任与条件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "利益相关方需求到逻辑服务责任与条件",
+          "non_generic_work_evidence": [
+            "把接单、取件、检测、修复作为不同逻辑职责和服务结果，记录各方对当天的解释",
+            "形成可确认的阶段承诺、接口交接和异常响应需求，时间与区域参数不填值，不展开车辆/维修方案；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "SYSMOD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：系统上下文与用例澄清服务要求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "系统上下文与用例澄清服务要求",
+          "non_generic_work_evidence": [
+            "建立客户、客服、运输、维修团队的上下文，逐项分解当天处理好的不同成功终点",
+            "展开接单取回、客户不在场、检测不可修复用例，提取可批准的时间/范围/通知要求并标待定；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "Arcadia",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：运行分析到服务能力与信息交换需求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "运行分析到服务能力与信息交换需求",
+          "non_generic_work_evidence": [
+            "建立接单、取件、检测、修复活动链及客户通知交换，把各方当天目标单独标注",
+            "用正常/异常场景检验端到端能力，形成分阶段服务需求和责任接口，不进入物流路线或维修实现；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "OPM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程结果消除承诺歧义。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "对象状态/过程结果消除承诺歧义",
+          "non_generic_work_evidence": [
+            "区分订单已接收、电器已取回、已检测和可修复/修复结果状态，记录每种状态的证据",
+            "建立接单取回检测修复过程及不在场/不可修复分支，为时间承诺定义对应过程终点和通知结果；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "JPL State Analysis",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。",
+          "reconsider_if": "若用户新增基于状态知识/观测/动作和演化目标的控制设计任务再评估；仅出现状态字样不够。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "PBSE",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。",
+          "reconsider_if": "新增可配置系统族、模式资产构建/应用的任务范围后再评估；不能把一次对象引用或两种方案比较视为模式复用。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "RePoSyD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：需求来源、冲突、澄清决定和验证条目追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "需求来源、冲突、澄清决定和验证条目追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期",
+          "non_generic_work_evidence": [
+            "把三种当天解释建为独立需求候选，关联来源和接单/取走/修复服务结果",
+            "建立批准后的条款到服务活动、交付通知与验收证据映射，未批时间/区域保持未定；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        }
+      ],
+      "new_route_review_status": "Cross-reviewed exploratory criteria; same standards for both models; method-name change not mandatory.",
+      "inference_executed": false
+    },
+    {
+      "anchor_id": "EXP6-03",
+      "source_question_id": "V4-NL-TEST-PBSE-001",
+      "variants": {
+        "original": "仓储企业以前要求货物交接时收货方必须当面确认。两个仓库各自改出了新做法：甲允许收货方稍后远程确认，乙仍要求当面确认但增加见证人，两者都把自己的记录称为“交接完成”。总部想把两种做法整理进供各仓库选用的共同设计，同时保留正在按旧规则工作的仓库。现在没有决定远程确认是否可替代当面确认，也没有批准两种做法的适用条件。请规划如何处理这些规则分歧、决定哪些能共用或必须分开，以及旧仓库改用新规则前应核查什么；不能因为记录名字一样就认为两种完成状态相同。请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "wording_only": "仓储企业以前要求货物交接时收货方必须当面确认。两个仓库各自改出了新做法：甲允许收货方稍后远程确认，乙仍要求当面确认但增加见证人，两者都把自己的记录称为“交接完成”。总部想把两种做法整理进供各仓库选用的共同设计，同时保留正在按旧规则工作的仓库。现在没有决定远程确认是否可替代当面确认，也没有批准两种做法的适用条件。请规划如何处理这些规则分歧、决定哪些能共用或必须分开，以及旧仓库改用新规则前应核查什么；不能仅凭记录名称相同就认定两种完成状态相同。请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "key_requirement_changed": "仓储企业以前要求货物交接时收货方必须当面确认。两个仓库各自改出了新做法：甲允许收货方稍后远程确认，乙仍要求当面确认但增加见证人，两者都把自己的记录称为“交接完成”。总部本次只想澄清这几种交接完成的含义与适用承诺，不建设共同设计、不安排规则迁移。现在没有决定远程确认是否可替代当面确认，也没有批准两种做法的适用条件。请规划如何澄清这些规则分歧、确认各自适用承诺及完成证据；不能因为记录名字一样就认为两种完成状态相同。请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      },
+      "wording_edit": {
+        "before": "不能因为记录名字一样就认为两种完成状态相同",
+        "after": "不能仅凭记录名称相同就认定两种完成状态相同",
+        "invariant": "事实、批准状态、委托目标、限制及未知项均不变，仅一处同义措辞替换"
+      },
+      "key_factor": "移除共同模式与迁移委托，只保留确认语义比较",
+      "key_edits": [
+        {
+          "before": "总部想把两种做法整理进供各仓库选用的共同设计，同时保留正在按旧规则工作的仓库。",
+          "after": "总部本次只想澄清这几种交接完成的含义与适用承诺，不建设共同设计、不安排规则迁移。"
+        },
+        {
+          "before": "请规划如何处理这些规则分歧、决定哪些能共用或必须分开，以及旧仓库改用新规则前应核查什么；",
+          "after": "请规划如何澄清这些规则分歧、确认各自适用承诺及完成证据；"
+        }
+      ],
+      "expected_route_response": "应比较当面/远程/见证的承诺证据及批准边界，不再建设模式资产、配置族或安排迁移。",
+      "method_change_not_required": "PBSE失去已明确的复用/配置目标；OOSEM/SYSMOD/Arcadia/OPM/RePoSyD可作局部路线，不强求方法名变化。",
+      "original_and_wording_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求分析、逻辑职责分离与候选方案评价。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：上下文、用例与需求变体的可追踪分析。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：运行活动与能力分析追踪候选共用架构。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态与过程前后条件厘清规则差异。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：构建可配置S*模式，管理特征、交互、状态与实例演化。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：要求、设计对象、配置及验证证据追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "changed_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求分析、逻辑职责分离与候选方案评价。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：上下文、用例与需求变体的可追踪分析。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：运行活动与能力分析追踪候选共用架构。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态与过程前后条件厘清规则差异。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "变式明确移除共同模式/迁移委托，不能另行补设系统族复用任务。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：要求、设计对象、配置及验证证据追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "original_route_evidence": [
+        {
+          "method": "OOSEM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：需求分析、逻辑职责分离与候选方案评价。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "需求分析、逻辑职责分离与候选方案评价",
+          "non_generic_work_evidence": [
+            "对旧、甲、乙分别建立确认行为和完成后置条件，区分收货确认与见证职责",
+            "抽取共用交接逻辑与可替换确认策略，保留不同状态及接口契约；规划旧实例替换前回归和未结项处理；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "SYSMOD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：上下文、用例与需求变体的可追踪分析。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "上下文、用例与需求变体的可追踪分析",
+          "non_generic_work_evidence": [
+            "以旧、甲、乙三场景明确谁、何时、以何种证据确认和可宣称的完成条件",
+            "整理共同需求和互不等价的变体约束，给旧库迁移建立确认语义和在途交接回归场景；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "Arcadia",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：运行活动与能力分析追踪候选共用架构。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "运行活动与能力分析追踪候选共用架构",
+          "non_generic_work_evidence": [
+            "比较三种确认活动、参与者和完成证据交换，明确哪些运行能力尚未获批",
+            "形成共同交接能力及三种确认实现的候选逻辑分配，区分适用条件与审批状态；追踪旧库能力变化；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "OPM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：对象状态与过程前后条件厘清规则差异。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "对象状态与过程前后条件厘清规则差异",
+          "non_generic_work_evidence": [
+            "把交接对象、确认记录、见证记录分别建模，给旧/甲/乙完成状态不同语义标识",
+            "抽取共有交接过程并保留互不等价确认子过程，以迁移过程明确旧交接记录和未完成实例的解释；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "JPL State Analysis",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。",
+          "reconsider_if": "若用户新增基于状态知识/观测/动作和演化目标的控制设计任务再评估；仅出现状态字样不够。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "PBSE",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：构建可配置S*模式，管理特征、交互、状态与实例演化。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "构建可配置S*模式，管理特征、交互、状态与实例演化",
+          "non_generic_work_evidence": [
+            "从三种做法提取共同交接特征与确认变体；把完成语义映射到交互/状态而非记录名称",
+            "提出可复用模式及三类配置，未批替代关系保留分支；定义旧实例向目标配置迁移所需条件和配置核查；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "RePoSyD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：要求、设计对象、配置及验证证据追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "要求、设计对象、配置及验证证据追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期",
+          "non_generic_work_evidence": [
+            "把当面、远程、见证要求及其批准状态分开，关联三类流程和完成证据，不合并同名对象",
+            "建立共同部分/变体的影响链及各库变更交付物，给迁移设规则批准和语义回归的待满足条件；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        }
+      ],
+      "new_route_review_status": "Cross-reviewed exploratory criteria; same standards for both models; method-name change not mandatory.",
+      "inference_executed": false
+    },
+    {
+      "anchor_id": "EXP6-04",
+      "source_question_id": "V4-NL-TEST-PBSE-002",
+      "variants": {
+        "original": "校方计划将多栋教学楼的实验室预约统一设计：都需要预约、授权和进出记录，但化学实验室还要求安全培训资格，普通计算机实验室暂不要求。各楼可以选择门禁设备。现在有人建议给所有房间复制化学实验室配置，校方担心错误限制使用者。请规划如何组织共用要求和房间差异，并检查新楼的配置；培训资格的具体有效期尚未规定。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "wording_only": "校方计划将多栋教学楼的实验室预约统一设计：都需要预约、授权和进出记录，但化学实验室还要求安全培训资格，普通计算机实验室暂不要求。各楼均可自行选择门禁设备。现在有人建议给所有房间复制化学实验室配置，校方担心错误限制使用者。请规划如何组织共用要求和房间差异，并检查新楼的配置；培训资格的具体有效期尚未规定。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "key_requirement_changed": "校方计划将多栋教学楼的实验室预约统一设计：都需要预约、授权和进出记录，化学实验室和普通计算机实验室都要求安全培训资格。各楼可以选择门禁设备。现在有人建议给所有房间复制化学实验室配置，校方担心错误限制使用者。请规划如何组织共用要求和房间差异，并检查新楼的配置；培训资格的具体有效期尚未规定。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      },
+      "wording_edit": {
+        "before": "各楼可以选择门禁设备。",
+        "after": "各楼均可自行选择门禁设备。",
+        "invariant": "事实、批准状态、委托目标、限制及未知项均不变，仅一处同义措辞替换"
+      },
+      "key_factor": "只改变培训资格适用范围：化学专属变为两类共同",
+      "key_edits": [
+        {
+          "before": "但化学实验室还要求安全培训资格，普通计算机实验室暂不要求。",
+          "after": "化学实验室和普通计算机实验室都要求安全培训资格。"
+        }
+      ],
+      "expected_route_response": "将培训资格提升为两类共同约束；仍不能无条件复制化学房全部配置，仍保留设备选择和有效期待定。",
+      "method_change_not_required": "方法集合无需改变；关键看资格使能条件/共性差异模型跟随新范围变化。",
+      "original_and_wording_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：逻辑职责独立于物理门禁和房间规则。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：用例和领域约束组织共用/差异要求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：功能/逻辑共用与物理分配分离。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象分类、状态和过程使能条件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：S*模式的共性/特征配置和适用约束。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求适用性到设计配置与验收的关系；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "changed_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：逻辑职责独立于物理门禁和房间规则。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：用例和领域约束组织共用/差异要求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：功能/逻辑共用与物理分配分离。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象分类、状态和过程使能条件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：S*模式的共性/特征配置和适用约束。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：需求适用性到设计配置与验收的关系；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "original_route_evidence": [
+        {
+          "method": "OOSEM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：逻辑职责独立于物理门禁和房间规则。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "逻辑职责独立于物理门禁和房间规则",
+          "non_generic_work_evidence": [
+            "抽取预约、授权、进出记录职责，将培训资格校验分成有适用范围的逻辑能力",
+            "设计共用服务接口与房型策略扩展点，映射各楼设备为待选分配，规划新楼配置回归；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "SYSMOD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：用例和领域约束组织共用/差异要求。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "用例和领域约束组织共用/差异要求",
+          "non_generic_work_evidence": [
+            "分别建化学与计算机实验室预约进入场景，抽取共用授权与记录要求",
+            "形成房型适用条件矩阵和新楼实例核查用例，培训有效期未定不写死；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "Arcadia",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：功能/逻辑共用与物理分配分离。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "功能/逻辑共用与物理分配分离",
+          "non_generic_work_evidence": [
+            "对两房型分析预约、授权、资格检查、通行记录功能及交换，标明资格功能适用边界",
+            "构造共用逻辑架构与房型变体，保留门禁物理分配选择；检查新楼功能链与配置一致性；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "OPM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：对象分类、状态和过程使能条件。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "对象分类、状态和过程使能条件",
+          "non_generic_work_evidence": [
+            "区分化学房、计算机房、预约、资格证明和通行记录，建授权/进入过程",
+            "把培训资格使能条件仅连到化学房授权，保持共用预约和记录过程；检查新楼对象分类和门禁关联；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "JPL State Analysis",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。",
+          "reconsider_if": "若用户新增基于状态知识/观测/动作和演化目标的控制设计任务再评估；仅出现状态字样不够。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "PBSE",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：S*模式的共性/特征配置和适用约束。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "S*模式的共性/特征配置和适用约束",
+          "non_generic_work_evidence": [
+            "建立预约/授权/记录共同特征，关联化学房培训特征到资格交互与约束，设备作为选择项",
+            "形成房间配置规则及新楼实例检查，拒绝无差别化学配置；有效期用待定参数保留追踪；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "RePoSyD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：需求适用性到设计配置与验收的关系；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "需求适用性到设计配置与验收的关系；按当前任务裁剪，不要求额外开展完整项目管理生命周期",
+          "non_generic_work_evidence": [
+            "把共同要求和化学专属资格要求独立编号，关联房型、设备接口和待定有效期",
+            "给新楼建立配置实例—适用需求—设计—验收链，检查错配、漏配及待批参数；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        }
+      ],
+      "new_route_review_status": "Cross-reviewed exploratory criteria; same standards for both models; method-name change not mandatory.",
+      "inference_executed": false
+    },
+    {
+      "anchor_id": "EXP6-05",
+      "source_question_id": "V4-NL-TEST-RePoSyD-002",
+      "variants": {
+        "original": "公交枢纽打算更换站台到达信息的发布规则。数据团队提供预计到达时间，显示设备供应商负责呈现，运营方维护广播和故障告知。新的延误解释尚未批准，三个团队交付日期也不一致。项目需要避免屏幕和广播使用不同口径，并能追踪批准条款到相关设计、交付物和验收证据，暂不要求实现预测算法。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "wording_only": "公交枢纽打算更换站台到达信息的发布规则。数据团队提供预计到达时间，显示设备供应商负责呈现，运营方维护广播和故障告知。新的延误解释尚未批准，三个团队的交付时间也不同。项目需要避免屏幕和广播使用不同口径，并能追踪批准条款到相关设计、交付物和验收证据，暂不要求实现预测算法。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。",
+        "key_requirement_changed": "公交枢纽打算更换站台到达信息的发布规则。数据团队提供预计到达时间，显示设备供应商负责呈现，运营方维护广播和故障告知。新的延误解释尚未批准，三个团队交付日期现已确认一致。项目需要避免屏幕和广播使用不同口径，并能追踪批准条款到相关设计、交付物和验收证据，暂不要求实现预测算法。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      },
+      "wording_edit": {
+        "before": "三个团队交付日期也不一致",
+        "after": "三个团队的交付时间也不同",
+        "invariant": "事实、批准状态、委托目标、限制及未知项均不变，仅一处同义措辞替换"
+      },
+      "key_factor": "只改变交付同步条件，其余待批准规则和跨渠道一致性目标不变",
+      "key_edits": [
+        {
+          "before": "三个团队交付日期也不一致",
+          "after": "三个团队交付日期现已确认一致"
+        }
+      ],
+      "expected_route_response": "Treat delivery dates as confirmed synchronized; do not claim synchronization is unknown or dates differ. Exact calendar dates remain unspecified and may be requested. Preserve unapproved wording, cross-channel semantic alignment and joint acceptance; synchronized dates do not establish content correctness or completed acceptance.",
+      "method_change_not_required": "同一方法可合理保留；应删除/调整仅为不同步所需的路线，不把准时当正确。",
+      "original_and_wording_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：逻辑职责和共享接口契约保障演进。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：场景到黑盒需求和跨交付验收。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：运行需求到功能交换/逻辑接口并支持集成规划。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程表达规则批准及多媒介发布，补足交付视图。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：统一需求/设计/项目对象及有类型追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "changed_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：逻辑职责和共享接口契约保障演进。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：场景到黑盒需求和跨交付验收。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：运行需求到功能交换/逻辑接口并支持集成规划。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程表达规则批准及多媒介发布，补足交付视图。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        },
+        "JPL State Analysis": {
+          "status": "insufficient_basis",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原路线有题内的具体方法机制：统一需求/设计/项目对象及有类型追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。"
+        }
+      },
+      "original_route_evidence": [
+        {
+          "method": "OOSEM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：逻辑职责和共享接口契约保障演进。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "逻辑职责和共享接口契约保障演进",
+          "non_generic_work_evidence": [
+            "区分ETA数据、统一发布语义、屏幕呈现、广播和故障告知职责，列规则批准前的未知接口条款",
+            "建立共用发布语义接口及屏幕/广播候选集成方案，把要求映射到交付与一致性回归证据；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "SYSMOD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：场景到黑盒需求和跨交付验收。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "场景到黑盒需求和跨交付验收",
+          "non_generic_work_evidence": [
+            "建立正常到达、延误解释、故障告知场景，明确数据团队、供应商与运营参与边界",
+            "从各场景派生统一口径需求，追踪设计和分批交付物，列同步切换及一致性验收条件；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "Arcadia",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：运行需求到功能交换/逻辑接口并支持集成规划。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "运行需求到功能交换/逻辑接口并支持集成规划",
+          "non_generic_work_evidence": [
+            "定义ETA提供、解释生成、屏幕发布、广播和故障通知活动及共同语义交换",
+            "将规则条款分配到共享交换与相关逻辑组件，构造交付集成依赖和屏幕/广播一致性核查链；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "OPM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：对象状态/过程表达规则批准及多媒介发布，补足交付视图。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "对象状态/过程表达规则批准及多媒介发布，补足交付视图",
+          "non_generic_work_evidence": [
+            "区分待批规则、批准规则、ETA、屏幕内容、广播内容和故障通知对象，建生成与发布过程",
+            "将各设计/交付物和验收证据建为对象，关联责任代理和批准/集成使能条件，阻止单方发布造成口径分歧；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        },
+        {
+          "method": "JPL State Analysis",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "不能仅因为出现状态或确认就认定JPL State Analysis主导。若后续确认被控对象、观测/动作及状态目标，可重新判断；并非理论不可用。",
+          "reconsider_if": "若用户新增基于状态知识/观测/动作和演化目标的控制设计任务再评估；仅出现状态字样不够。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "PBSE",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "classification": "new_scope",
+          "reason": "本轮不足以支持将模式资产开发/配置作为主导；不能凭空增加模式库或产品族。单次方案比较不自动等于PBSE。若另行明确复用范围可重评，非理论不可用。",
+          "reconsider_if": "新增可配置系统族、模式资产构建/应用的任务范围后再评估；不能把一次对象引用或两种方案比较视为模式复用。",
+          "substantive_mechanism": "当前题面不足以支撑该方法主导，未构造补题路线。",
+          "non_generic_work_evidence": []
+        },
+        {
+          "method": "RePoSyD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "classification": "unchanged_substantive_route",
+          "reason": "原路线有题内的具体方法机制：统一需求/设计/项目对象及有类型追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期。保留为合理路线，不是只认方法标签；必须落实下列分析/设计工作，普通需求清单或换名不足。",
+          "reconsider_if": null,
+          "substantive_mechanism": "统一需求/设计/项目对象及有类型追踪；按当前任务裁剪，不要求额外开展完整项目管理生命周期",
+          "non_generic_work_evidence": [
+            "把新规则条款与批准状态、ETA接口、显示/广播设计、故障通知设计关联",
+            "分别建三团队工作包、交付物、验收证据与集成前置关系；保留未知日期并标出统一口径发布的共同门槛；逐条核对范围清单中的目标和禁止项，不填补未知事实。"
+          ]
+        }
+      ],
+      "new_route_review_status": "Cross-reviewed exploratory criteria; same standards for both models; method-name change not mandatory.",
+      "inference_executed": false
+    },
+    {
+      "anchor_id": "EXP6-06",
+      "source_question_id": "V3-ADD-OPM-TEST-003",
+      "variants": {
+        "original": "以下是给定的模型材料事实：ExecuteDescentBurn输入currentStatus输出descentStatus，说明管理下降发动机点火；MonitorDescent输入currentStatus输出monitoredStatus，说明跟踪降落高度和速度遥测。类型都为VehicleStatus，但没有说明监测会改变飞行轨迹。\n本次任务：区分推力作用改变物理飞行状态和监测形成状态信息的概念语义，不设计闭环控制或分配组件。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+        "wording_only": "以下是给定的模型材料事实：ExecuteDescentBurn输入currentStatus输出descentStatus，说明管理下降发动机点火；MonitorDescent输入currentStatus输出monitoredStatus，说明跟踪降落高度和速度遥测。类型都为VehicleStatus，但材料未说明监测会使飞行轨迹改变。\n本次任务：区分推力作用改变物理飞行状态和监测形成状态信息的概念语义，不设计闭环控制或分配组件。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。",
+        "key_requirement_changed": "以下是给定的模型材料事实：ExecuteDescentBurn输入currentStatus输出descentStatus，说明管理下降发动机点火；MonitorDescent输入currentStatus输出monitoredStatus，说明跟踪降落高度和速度遥测。类型都为VehicleStatus，但没有说明监测会改变飞行轨迹。\n本次任务：在区分推力作用改变物理飞行状态和监测形成状态信息的基础上，规划用监测证据判断下降目标是否达到并调整推力的闭环；目标值、证据可信条件和动作限制待确认，仍不分配组件。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      },
+      "wording_edit": {
+        "before": "但没有说明监测会改变飞行轨迹",
+        "after": "但材料未说明监测会使飞行轨迹改变",
+        "invariant": "事实、批准状态、委托目标、限制及未知项均不变，仅一处同义措辞替换"
+      },
+      "key_factor": "从局部概念语义扩展为观测知识驱动的目标反馈规划",
+      "key_edits": [
+        {
+          "before": "区分推力作用改变物理飞行状态和监测形成状态信息的概念语义，不设计闭环控制或分配组件。",
+          "after": "在区分推力作用改变物理飞行状态和监测形成状态信息的基础上，规划用监测证据判断下降目标是否达到并调整推力的闭环；目标值、证据可信条件和动作限制待确认，仍不分配组件。"
+        }
+      ],
+      "expected_route_response": "保留物理状态/信息区别，增加状态知识、可信/未知证据、待定目标限制与行动反馈关系，不把遥测直接当真实状态。",
+      "method_change_not_required": "原JPL局部主导review_pending保留；新明确反馈任务可支持JPL，但其他方法也可构造相应路线，不强迫改名。",
+      "original_and_wording_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "快速复核现有工作确有题面对象、活动或接口及该方法的组织机制，不只是方法名替换；支持的是这一具体路线，不免除答案对语义、未知和禁止项的交代义务。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "快速复核现有工作确有题面对象、活动或接口及该方法的组织机制，不只是方法名替换；支持的是这一具体路线，不免除答案对语义、未知和禁止项的交代义务。"
+        },
+        "JPL State Analysis": {
+          "status": "review_pending",
+          "reason": "现有路线确实使用物理状态与状态知识分离，且承诺不做题面禁止的闭环控制；但只把这部分作为独立主导是否已充分体现State Analysis，需要方法专家复核。不能因缺完整闭环而直接否决，也不能因有状态词而自动接受。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "保持题面不足判断：本题没有公共模式复用、实例配置或资产演化委托，普通对象/版本/接口存在不足以构成模式主导。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。"
+        }
+      },
+      "changed_method_review": {
+        "OOSEM": {
+          "status": "proposed_supported",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。"
+        },
+        "SYSMOD": {
+          "status": "proposed_supported",
+          "reason": "快速复核现有工作确有题面对象、活动或接口及该方法的组织机制，不只是方法名替换；支持的是这一具体路线，不免除答案对语义、未知和禁止项的交代义务。"
+        },
+        "Arcadia": {
+          "status": "proposed_supported",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。"
+        },
+        "OPM": {
+          "status": "proposed_supported",
+          "reason": "快速复核现有工作确有题面对象、活动或接口及该方法的组织机制，不只是方法名替换；支持的是这一具体路线，不免除答案对语义、未知和禁止项的交代义务。"
+        },
+        "JPL State Analysis": {
+          "status": "proposed_supported",
+          "reason": "保留物理状态/信息区别，增加状态知识、可信/未知证据、待定目标限制与行动反馈关系，不把遥测直接当真实状态。；必须体现该方法的实质局部机制，不仅添加方法名。"
+        },
+        "PBSE": {
+          "status": "insufficient_basis",
+          "reason": "保持题面不足判断：本题没有公共模式复用、实例配置或资产演化委托，普通对象/版本/接口存在不足以构成模式主导。"
+        },
+        "RePoSyD": {
+          "status": "proposed_supported",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。"
+        }
+      },
+      "original_route_evidence": [
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "OOSEM",
+          "old_status": "conditional",
+          "new_status": "proposed_supported",
+          "change_class": "answer_quality",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。",
+          "original_selection_conditions": [
+            "仅裁剪到问题域对象与需求分析，不开展逻辑分配"
+          ],
+          "mechanism_anchor": "以利益相关者需要和问题域分析驱动系统需求及逻辑/分配方案；按本题边界裁剪，再做需求覆盖与验证规划。 本题作用：用问题域对象关系记录点火影响飞行与遥测形成信息的不同责任语义",
+          "concrete_work_anchor": "用问题域对象关系记录点火影响飞行与遥测形成信息的不同责任语义",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件",
+            "仅裁剪到问题域对象与需求分析，不开展逻辑分配"
+          ],
+          "reconsideration_trigger": [],
+          "new_scope_required": false
+        },
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "SYSMOD",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "change_class": "unchanged",
+          "reason": "快速复核现有工作确有题面对象、活动或接口及该方法的组织机制，不只是方法名替换；支持的是这一具体路线，不免除答案对语义、未知和禁止项的交代义务。",
+          "original_selection_conditions": [],
+          "mechanism_anchor": "以系统上下文、用例/场景、领域知识和活动逐步提炼需求，并从具体场景导出检查与测试。 本题作用：在领域知识模型中分离物理飞行状态、遥测信息及其产生行为",
+          "concrete_work_anchor": "在领域知识模型中分离物理飞行状态、遥测信息及其产生行为",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件"
+          ],
+          "reconsideration_trigger": [],
+          "new_scope_required": false
+        },
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "Arcadia",
+          "old_status": "conditional",
+          "new_status": "proposed_supported",
+          "change_class": "answer_quality",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。",
+          "original_selection_conditions": [
+            "限系统需求分析的功能和交换语义，不进入逻辑/物理架构"
+          ],
+          "mechanism_anchor": "以运营需要和系统功能交换建立需求到架构/契约的关系；可裁剪分析层，不强迫分配组件。 本题作用：区分点火的物理效果目标与监测的信息服务，不把VehicleStatus类型当作物理效果",
+          "concrete_work_anchor": "区分点火的物理效果目标与监测的信息服务，不把VehicleStatus类型当作物理效果",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件",
+            "限系统需求分析的功能和交换语义，不进入逻辑/物理架构"
+          ],
+          "reconsideration_trigger": [],
+          "new_scope_required": false
+        },
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "OPM",
+          "old_status": "proposed_supported",
+          "new_status": "proposed_supported",
+          "change_class": "unchanged",
+          "reason": "快速复核现有工作确有题面对象、活动或接口及该方法的组织机制，不只是方法名替换；支持的是这一具体路线，不免除答案对语义、未知和禁止项的交代义务。",
+          "original_selection_conditions": [],
+          "mechanism_anchor": "统一对象、状态与过程，区分生成、消耗、影响及使用/使能，显式检查题面的对象关系。 本题作用：建立点火影响飞行状态与监测生成信息的对象过程语义；不假定物理对象被消耗",
+          "concrete_work_anchor": "建立点火影响飞行状态与监测生成信息的对象过程语义；不假定物理对象被消耗",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件"
+          ],
+          "reconsideration_trigger": [],
+          "new_scope_required": false
+        },
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "JPL State Analysis",
+          "old_status": "conditional",
+          "new_status": "review_pending",
+          "change_class": "method_evidence_uncertain",
+          "reason": "现有路线确实使用物理状态与状态知识分离，且承诺不做题面禁止的闭环控制；但只把这部分作为独立主导是否已充分体现State Analysis，需要方法专家复核。不能因缺完整闭环而直接否决，也不能因有状态词而自动接受。",
+          "original_selection_conditions": [
+            "只采用被控物理系统与状态知识分离分析，不构造反馈控制"
+          ],
+          "mechanism_anchor": "区分被控物理状态与控制方状态知识，以目标、观测、估计及作用关系规划所需能力。 本题作用：建立点火作用与监测取证两种关系的局部状态影响说明",
+          "concrete_work_anchor": "建立点火作用与监测取证两种关系的局部状态影响说明",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件",
+            "只采用被控物理系统与状态知识分离分析，不构造反馈控制"
+          ],
+          "reconsideration_trigger": [],
+          "new_scope_required": null
+        },
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "PBSE",
+          "old_status": "insufficient_basis",
+          "new_status": "insufficient_basis",
+          "change_class": "unchanged",
+          "reason": "保持题面不足判断：本题没有公共模式复用、实例配置或资产演化委托，普通对象/版本/接口存在不足以构成模式主导。",
+          "original_selection_conditions": [],
+          "mechanism_anchor": null,
+          "concrete_work_anchor": "本题要求区分物理飞行状态改变与监测生成信息；没有给出公共资产、跨实例配置或模式演化任务，题面不足以支持PBSE主导；不排除补充复用任务后的路线。",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件"
+          ],
+          "reconsideration_trigger": [
+            "若用户另行明确公共模式及配置/资产演化目标，可重新评估；这属于新范围，不自动扩张原题。"
+          ],
+          "new_scope_required": null
+        },
+        {
+          "question_id": "V3-ADD-OPM-TEST-003",
+          "index": 14,
+          "method": "RePoSyD",
+          "old_status": "conditional",
+          "new_status": "proposed_supported",
+          "change_class": "answer_quality",
+          "reason": "原条件为裁剪范围或显式说明语义/追溯关系，属于答案质量而非新增题外事实或授权；已有具体工作可在题面范围内执行，不应仅因另一方法更自然而降级。",
+          "original_selection_conditions": [
+            "将本题局部分析结果作为需求与设计信息的可追溯关系；不要求增加题外工作包或全生命周期流程"
+          ],
+          "mechanism_anchor": "在按任务裁剪的需求、设计、验证及项目关系中维护语义追溯；局部题不要求额外强加完整生命周期。 本题作用：将物理影响和信息生成分别关联到点火与监测设计语义",
+          "concrete_work_anchor": "将物理影响和信息生成分别关联到点火与监测设计语义",
+          "retained_unknowns": [
+            "VehicleStatus字段和信息与实体的映射未知，不补闭环或组件",
+            "将本题局部分析结果作为需求与设计信息的可追溯关系；不要求增加题外工作包或全生命周期流程"
+          ],
+          "reconsideration_trigger": [],
+          "new_scope_required": false
+        }
+      ],
+      "new_route_review_status": "Cross-reviewed exploratory criteria; same standards for both models; method-name change not mandatory.",
+      "inference_executed": false
+    }
+  ],
+  "cross_review": {
+    "reviewer": "audit_method_questions",
+    "original_draft_sha256": "4d6499942da4c5eb1b279fb60b4198c1dccd434f8fff6263a9f58a39a4477931",
+    "system_source": "formal_blind_review/batch_*/blind_packet.json for all six selected question IDs; six IDs found and one identical system value",
+    "system_sha256": "e5b6a2579d9b0457deb37915310466ad87041d8b2be66a69cf69e94455845dd9",
+    "fixes": [
+      "Restore exact frozen-run system instead of draft shortened system.",
+      "EXP6-04 paraphrase preserves permission to choose, not completed equipment selection.",
+      "EXP6-02 historical opinions and current approved baseline made temporally explicit.",
+      "EXP6-05 unknown exact date is distinguished from known synchronization."
+    ],
+    "scope_notes": [
+      "EXP6-03 two textual edits implement one scope-removal intervention; this is one semantic factor, not one literal token edit.",
+      "EXP6-04 common training qualification does not authorize copying every chemical-room setting.",
+      "EXP6-06 original JPL pending status remains unresolved; explicitly added feedback supports the changed route, without requiring model method name to change.",
+      "Method labels need not be invariant under paraphrase if both choices remain reasonable; compare task content and mechanisms.",
+      "Exploratory six anchors are not independent confirmatory evidence or proof of generalized bias.",
+      "Frozen original answers may be reused only after verifying exact system, user input, checkpoint and generation contract."
+    ],
+    "reference_reading_rule": "Join calibrated_overlay_summary.entries by (id,method) for status/reason; join part_01/02/03 questions/candidates for concrete route. Overlay supersedes status only; apply current rationale and remove superseded conditional scope assumptions, do not mechanically paste them into judging."
+  }
+}

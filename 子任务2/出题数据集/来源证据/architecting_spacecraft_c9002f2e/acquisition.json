@@ -1,0 +1,9 @@
+{
+  "url": "https://raw.githubusercontent.com/actiontofu/architecting-spacecraft/c9002f2e331a329097a34265baa8e1347a22244e/architecting-spacecraft.mdzip",
+  "commit": "c9002f2e331a329097a34265baa8e1347a22244e",
+  "sha256": "3869468fd8fc9af474e839dcc3c411d9a2088942d4f51ce85cf4bd14b40af1b3",
+  "format": "SysML v1 MagicDraw archive; extracted XML only, no program executed",
+  "source_family": "architecting_spacecraft_friedenthal_oster",
+  "partition": "train-only",
+  "license": "BSD-2-Clause, embedded authors Sanford Friedenthal & Christopher Oster 2017; source/license audit pending local read"
+}

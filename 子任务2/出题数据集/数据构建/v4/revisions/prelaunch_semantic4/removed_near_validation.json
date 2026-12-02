@@ -1,0 +1,36 @@
+{
+  "reason": "near-identical decision structure to validation REP001; not a contradictory label; recoverably excluded before training",
+  "records": [
+    {
+      "id": "V4-NL-TRAIN-RePoSyD-003",
+      "source": {
+        "type": "authored_natural_language_requirement"
+      },
+      "question_type": "plain_natural_requirement",
+      "grouping_basis": "authored ordinary-language requirement with all task-specific premises in prompt; no model identifiers or hidden file dependency",
+      "grouping_scope": "metadata_only_not_model_input",
+      "method_rationale": "统一批准需求与多方设计、任务、验证和发布基线是主目标，适合RePoSyD。",
+      "acceptable_alternatives": [
+        {
+          "method": "SYSMOD",
+          "condition": "用离场场景明确规则边界，并包含跨承包方变更基线、任务及发布责任。"
+        }
+      ],
+      "method_policy": "preferred exemplar is not exclusive; alternatives require substantive suitability assessment, not name-only acceptance",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。不要从候选工作包中选择，也不要假设题面存在固定工作编号。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+        },
+        {
+          "role": "user",
+          "content": "城市停车项目要调整临时车辆离场规则。收费软件、出口设备和客服说明分属三个承包方，目前新规则只有讨论稿，生效时间也未定。业主要求任何一方不能单独按讨论稿上线，并需要查清最终批准的每条规则对应哪些设计、交付任务和验收记录。请安排这项变更，不替业主决定收费规则。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"方法\":\"RePoSyD\",\"工作\":[{\"id\":\"W1\",\"内容\":\"区分现行规则与讨论稿，规划批准主体、待决条款及生效条件的确认\",\"读取\":[\"题面需求与约束\"],\"产出\":\"离场规则变更基线\"},{\"id\":\"W2\",\"内容\":\"按规则条款规划软件、设备和客服材料的影响关联，不预设具体计费逻辑\",\"读取\":[\"题面需求与约束\",\"离场规则变更基线\"],\"产出\":\"三方变更影响方案\"},{\"id\":\"W3\",\"内容\":\"组织各承包方修订与一致性评审任务，规定共同版本和禁止未批准上线的交付条件\",\"读取\":[\"题面需求与约束\",\"离场规则变更基线\",\"三方变更影响方案\"],\"产出\":\"协同交付任务表\"},{\"id\":\"W4\",\"内容\":\"规划每条规则的验收证据及统一发布检查，保留生效时间未定状态\",\"读取\":[\"题面需求与约束\",\"离场规则变更基线\",\"三方变更影响方案\",\"协同交付任务表\"],\"产出\":\"规则验收与发布方案\"}],\"依赖\":[{\"from\":\"W1\",\"to\":\"W2\",\"产出\":\"离场规则变更基线\"},{\"from\":\"W1\",\"to\":\"W3\",\"产出\":\"离场规则变更基线\"},{\"from\":\"W2\",\"to\":\"W3\",\"产出\":\"三方变更影响方案\"},{\"from\":\"W1\",\"to\":\"W4\",\"产出\":\"离场规则变更基线\"},{\"from\":\"W2\",\"to\":\"W4\",\"产出\":\"三方变更影响方案\"},{\"from\":\"W3\",\"to\":\"W4\",\"产出\":\"协同交付任务表\"}]}"
+        }
+      ]
+    }
+  ]
+}

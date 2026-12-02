@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/Systems-Modeling/SysML-v2-Release",
+  "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+  "license": "Repository LICENSE: EPL-2.0. None of four source headers contains additional license terms. Preserve LICENSE and provenance; do not infer all derivative artifacts/weights licensing from this audit.",
+  "files": [
+    {
+      "path": "AHFCoreLib.sysml",
+      "bytes": 1620,
+      "sha256": "08c81e862f96e1799a7e1ced4abc6171105c546de208d4fc309e1d8e1011e102"
+    },
+    {
+      "path": "AHFNorwayTopics.sysml",
+      "bytes": 5102,
+      "sha256": "a7b02539744dd06758b5bde8b0a3047749d61d69d4d1d102483907a7eadec30b"
+    },
+    {
+      "path": "AHFProfileLib.sysml",
+      "bytes": 3442,
+      "sha256": "ad560b0ecbfe615c500d8884307e3676666ae3fe1fcc7bcb213d392b97519cd6"
+    },
+    {
+      "path": "AHFSequences.sysml",
+      "bytes": 4814,
+      "sha256": "33ccdda01ec89aab46f02610e495924e3842b8745e44447b9f4b9997cc01ab9d"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 14198,
+      "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+    }
+  ],
+  "dependencies": [
+    "AHFProfileLib/AHFProfileMetadata/AHFCoreLib/AHFNorway (same family)",
+    "ScalarValues",
+    "Metaobjects::SemanticMetadata",
+    "Interfaces::Interface"
+  ],
+  "scope_limits": [
+    "Text-only inspection; no parser, program, framework or service executed.",
+    "ServiceDiscovery has no operational definitions; orchestrationDesign is placeholder; publickey is explicitly an example attribute.",
+    "Source contains experimental comments and unspecified functions. Names do not establish real registration, authorization, QoS or secure transport.",
+    "Separate model family does not establish independence of abstract communication skills."
+  ]
+}

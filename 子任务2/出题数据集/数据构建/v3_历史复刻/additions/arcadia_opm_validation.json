@@ -1,0 +1,9 @@
+{
+  "exact_existing_duplicate": [],
+  "dependency_or_leak_errors": [],
+  "new_counts": {
+    "train": 16,
+    "test": 8
+  },
+  "limits": "同Apollo来源，任务相近但目标不同；未证明语义独立，不是专家验收。"
+}

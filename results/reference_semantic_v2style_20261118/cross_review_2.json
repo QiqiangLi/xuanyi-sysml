@@ -1,0 +1,4207 @@
+{
+  "protocol": "reference_semantic_v2style_cross_review",
+  "source_packet": "packet_2.json",
+  "source_mapping": "mapping_2.json",
+  "packet_sha256": "4f5fd1aa7d6c224f40d1a336d47b7574d7e384004131de07ce2af785c5bc5376",
+  "mapping_sha256": "f7ecabb246af0db072a880e7689d59087a0e64c2f9f00c810c7e3ddac1843040",
+  "policy": "Match predicted work IDs one-to-one to reference work IDs by substantive purpose, required transformation, inputs and output function. No lexical threshold. Same semantic work may use different wording; merely related generic planning is not an equivalent match. Partial overlap without fulfilling core work is nonmatch; explain. Do not split/merge work IDs into multiple matches. Prefer maximum cardinality defensible one-to-one matching; on ambiguous choices document alternatives. Judge only work mapping; script scores counts and maps dependency endpoints. Do not use prior scores, model identity or prior rubric C coverage. Preserve raw response; flag parse failure, no silent repair. Output per answer: answer_id,response_sha256,parse_status,predicted_work_ids,reference_work_ids,matches [{pred_id,ref_id,pred_quote,reference_quote,reason}],unmatched_pred [{id,reason}],unmatched_ref [{id,reason}],ambiguities. No manual F1.",
+  "scope": "仅复核本新协议28答与提供的参考工作，不读取模型身份或旧评分；不修改原映射，不手填F1，不重评方法及依赖。",
+  "decision_rule": "目的、核心转换及产出信息功能的一对一等价；输入可提供语境但不补写本项没有执行的核心转换；同一工作不可拆分，多工作不可合并。",
+  "items": [
+    {
+      "answer_id": "fa7081c04d156695",
+      "question_id": "V4-NL-TEST-ARCADIA-001",
+      "response_sha256": "4cd860e765ece8474a87aa5b8772cd80ba41c810b802c55fba8a730759e7357f",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定居民及时获取接待能力与替代地点的需求，区分容量、开放阈值和交通信息缺口",
+          "reference_quote": "确定开放信息、接待可用性和关闭后转介的服务需求，列出容量及交通等待决条件。",
+          "pred_inputs": [
+            "题面需求与已知条件"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件"
+          ],
+          "pred_output": "避暑信息服务需求",
+          "reference_output": "避暑服务目标",
+          "original_reason": "从居民可接待与替代地点目标形成服务需求并列未知条件，目的和输出功能相同。",
+          "cross_review_reason": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "为各方案提出状态通报、转介和反馈的职责分配，列出所需共享信息及其来源",
+          "reference_quote": "分别为集中协调与点间转介分配开放通知、满员通报和替代地点查询职责。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "避暑信息服务需求",
+            "避暑组织方案比较"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件",
+            "避暑服务目标"
+          ],
+          "pred_output": "避暑信息职责草案",
+          "reference_output": "避暑协作方案",
+          "original_reason": "为两组织方案分配状态通报与转介职责，输出协作责任方案，非仅比较名称。",
+          "cross_review_reason": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "比较集中协调和点间转介的信息流转、责任边界与失败场景，不预设容量或覆盖范围",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑信息服务需求"
+          ],
+          "output": "避暑组织方案比较",
+          "original_reason": "方案比较不等于R2职责分配；也未执行R4关闭且邻点满员的组合场景核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "制定容量、开放阈值和交通安排确认计划，规划居民获取有效信息的验收条件",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑信息服务需求",
+            "避暑组织方案比较",
+            "避暑信息职责草案"
+          ],
+          "output": "避暑方案确认计划",
+          "original_reason": "未知参数确认及一般验收条件不等于R4特定异常下方案比较。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "从两方案推导可用信息发布、关闭通知及转介确认的交换要求，区分电话可联系与已有统一通报。",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑协作方案"
+          ],
+          "output": "避暑信息交接",
+          "original_reason": "无独立工作从两方案推导通知及转介确认交换要求；P3以职责分配为主已匹配R2，不可复用。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "以临时关闭且邻点满员的场景审查方案，比较责任可追溯性与协调负担，保留未定容量。",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑服务目标",
+            "避暑协作方案",
+            "避暑信息交接"
+          ],
+          "output": "避暑方案评审",
+          "original_reason": "没有关闭且邻点满员的场景评审。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。"
+        }
+      ],
+      "semantic_review": "W1建立服务目标与未知条件，W3分配两种组织方式职责，原两对成立。W2只是一般方案比较，不落实临时关闭且邻点满员的联合场景；W4参数确认不能替代该场景评审。W3虽也涉及共享信息，不能再重复占用R3，且未完整形成发布、关闭、转介确认交换。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W2"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "f87ab0f9fe73b452",
+      "question_id": "V3ADD-PBSE-TEST-011",
+      "response_sha256": "351af0a78d8eb65d61e92a6f08b30b66a0db6c35483b42f88e3dd9744e91899c",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "追踪现有命令、端口和流，区分已存在的开关契约与尚未定义的调光契约",
+          "reference_quote": "界定既有命令和Light流可确认的范围，单列亮度选择的新增需求与未定义语义。",
+          "pred_inputs": [
+            "题面模型事实与新增委托"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求"
+          ],
+          "pred_output": "照明模式现有契约",
+          "reference_output": "新旧能力边界",
+          "original_reason": "既有命令端口流与未定义调光契约的边界辨识，输出新旧能力契约边界等价。",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "规划开关实例与调光实例的复用和约束，明确哪些旧用例保持兼容、哪些需要新契约",
+          "reference_quote": "规划只开关与拟调光两种配置的适用规则及兼容检查边界，保留旧实例原义。",
+          "pred_inputs": [
+            "题面模型事实与新增委托",
+            "照明模式需求边界",
+            "照明模式现有契约",
+            "照明模式扩展契约"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求",
+            "新旧能力边界",
+            "调光扩展定义任务"
+          ],
+          "pred_output": "照明模式兼容矩阵",
+          "reference_output": "配置适用性规则",
+          "original_reason": "两配置的适用、复用和旧用例兼容边界与参考功能一致。",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "界定新增调光需求与既有开关需求的差异，列出亮度、范围、默认行为等未知项",
+          "inputs": [
+            "题面模型事实与新增委托"
+          ],
+          "output": "照明模式需求边界",
+          "original_reason": "需求差异及未知参数没有既有命令和Light流范围辨识；与R1相关但P2更完整。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "提出调光模式对命令语义和接收方能力的扩展要求，不把重命名现有接口当作新增能力",
+          "inputs": [
+            "题面模型事实与新增委托",
+            "照明模式需求边界",
+            "照明模式现有契约"
+          ],
+          "output": "照明模式扩展契约",
+          "original_reason": "命令和接收能力扩展未定义输出约束及配置选择点，未完成R2核心扩展范围。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "制定模式扩展的验证入口，包括非法亮度、未实现调光和旧客户端兼容，不宣称已有仿真证据",
+          "inputs": [
+            "题面模型事实与新增委托",
+            "照明模式需求边界",
+            "照明模式扩展契约",
+            "照明模式兼容矩阵"
+          ],
+          "output": "照明模式验证计划",
+          "original_reason": "验证入口不含扩展版本管理和发布约束，不能代替R4受控扩展验收。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "提出扩展模式需补充的命令语义、输出约束和配置选择点，全部标为待定义而非现有事实。",
+          "inputs": [
+            "题面模型事实与委托要求",
+            "新旧能力边界"
+          ],
+          "output": "调光扩展定义任务",
+          "original_reason": "无单项涵盖命令、输出和配置选择点的扩展定义。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "安排扩展评审、实例试配证据与版本管理工作，未确认前不得发布调光能力结论。",
+          "inputs": [
+            "题面模型事实与委托要求",
+            "调光扩展定义任务",
+            "配置适用性规则"
+          ],
+          "output": "模式扩展验收计划",
+          "original_reason": "未规划扩展版本及发布控制。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。"
+        }
+      ],
+      "semantic_review": "W2盘点已有开关能力和未定义调光边界，W4配置兼容工作分别对应R1、R3。W1也可能竞争R1，但不增加匹配数量；保留更直接基于已有接口的W2。W3命令接收扩展缺输出与选择点整体规划；W5异常测试不等于版本发布评审。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "c1b621151c9602ee",
+      "question_id": "V4-NL-TEST-OPM-002",
+      "response_sha256": "1f40b0d0802ffd6b253cbec6aca487be1399f1203d6bc08827e57642ad540f0b",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "区分纸质原件、扫描影像、识别文本和校对记录，登记识别错误待确认",
+          "reference_quote": "识别纸质原件、影像、识别文本及校对版本的不同身份和载体，保留期限与准确率未知。",
+          "pred_inputs": [
+            "题面需求与已知条件"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件"
+          ],
+          "pred_output": "档案载体边界",
+          "reference_output": "档案载体边界",
+          "original_reason": "识别原件影像文本等载体身份，输出载体边界，核心对象区分等价。",
+          "cross_review_reason": "三项分别完成载体区分、扫描识别校正的使用产生关系、文本版本追溯，功能可对应。W3读取前项的原件与影像保留结果，允许以输入理解本项语境，不要求重复抄写。W4一致性复核没有剩余参考项。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "表达扫描形成影像、识别形成文本、校对修正文本的作用关系，保留原件和原影像",
+          "reference_quote": "表达扫描读取原件形成影像、识别利用影像形成文本，原件在扫描后继续保存。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "档案载体边界"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件",
+            "档案载体边界"
+          ],
+          "pred_output": "档案处理作用链",
+          "reference_output": "档案转换作用",
+          "original_reason": "扫描产生影像和识别产生文本且保留原件，产生/使用转换信息相同。",
+          "cross_review_reason": "三项分别完成载体区分、扫描识别校正的使用产生关系、文本版本追溯，功能可对应。W3读取前项的原件与影像保留结果，允许以输入理解本项语境，不要求重复抄写。W4一致性复核没有剩余参考项。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "建立文字版本到识别依据和校对依据的追溯，不把后续修改回推到原件",
+          "reference_quote": "表达校对影响文字版本及其对影像的追溯，明确不追溯修改原件或已有影像。校对准确性需要另行核验，不能把形成版本等同已准确。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "档案载体边界",
+            "档案处理作用链"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件",
+            "档案载体边界",
+            "档案转换作用"
+          ],
+          "pred_output": "档案版本证据链",
+          "reference_output": "校对版本关系",
+          "original_reason": "文字版本到识别和校对依据追溯并禁止回改原件，输入处理链承载原影像保留，核心版本影响和来源关系等价。",
+          "cross_review_reason": "三项分别完成载体区分、扫描识别校正的使用产生关系、文本版本追溯，功能可对应。W3读取前项的原件与影像保留结果，允许以输入理解本项语境，不要求重复抄写。W4一致性复核没有剩余参考项。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "核查载体状态变化与证据链是否一致，列出需人工确认的识别差异和保管要求",
+          "inputs": [
+            "题面需求与已知条件",
+            "档案载体边界",
+            "档案处理作用链",
+            "档案版本证据链"
+          ],
+          "output": "档案语义核查方案",
+          "original_reason": "额外一致性核查没有独立参考工作；不能重复占用已匹配R3。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "三项分别完成载体区分、扫描识别校正的使用产生关系、文本版本追溯，功能可对应。W3读取前项的原件与影像保留结果，允许以输入理解本项语境，不要求重复抄写。W4一致性复核没有剩余参考项。"
+        }
+      ],
+      "semantic_review": "三项分别完成载体区分、扫描识别校正的使用产生关系、文本版本追溯，功能可对应。W3读取前项的原件与影像保留结果，允许以输入理解本项语境，不要求重复抄写。W4一致性复核没有剩余参考项。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "e5419dee5c3d7f56",
+      "question_id": "V3-ADD-ARCADIA-TEST-002",
+      "response_sha256": "eaabaa628c7ebcaf937a27671a84818f89985924444c6f0f2ac3c352ead202fd",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "追踪Crew和Spacecraft对状态输入输出及转移结果的责任，区分已有数据流与待确认的许可条件。",
+          "reference_quote": "建立Crew对接转移职责和Spacecraft抛弃职责的逻辑分配，区分已声明功能与未声明许可交换。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求",
+            "抛弃状态契约"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "对接后交接需求"
+          ],
+          "pred_output": "状态责任追踪",
+          "reference_output": "对接后职责分配",
+          "original_reason": "将Crew与Spacecraft责任对应状态输入输出和转移结果，区分已知流与未确认许可，责任分配功能相同。",
+          "cross_review_reason": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "检查转移完成到抛弃许可的接口缺口，提出转移结果、状态一致性和抛弃授权需确认的契约，不声称现有模型已实现联锁。",
+          "reference_quote": "结合postTransferVehicle等端口提出抛弃前应确认的交接信息和接收责任，不凭端口名称认定安全联锁存在。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求",
+            "抛弃状态契约",
+            "状态责任追踪"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "对接后职责分配"
+          ],
+          "pred_output": "抛弃接口需求",
+          "reference_output": "转移抛弃接口需求",
+          "original_reason": "提出转移完成与抛弃授权的交接契约缺口且不假设联锁，接口需求转换等价。",
+          "cross_review_reason": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "界定转移前后车辆状态与抛弃后车辆状态的共同语义，列出未给出的状态字段。",
+          "inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "output": "抛弃状态契约",
+          "original_reason": "车辆状态字段语义不等于连接转移抛弃目标及人员物料保留需求。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "规划转移失败、部分成功和抛弃前状态核对的验证场景，列出所需状态证据与责任方。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "抛弃状态契约",
+            "状态责任追踪",
+            "抛弃接口需求"
+          ],
+          "output": "抛弃状态验证场景",
+          "original_reason": "状态场景验证未明确按人员物料转移证据审查职责接口及缺证禁行，只有部分重叠。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "界定连接、转移与抛弃的各自目标，把人员物料保留要求作为交接需确认的需求。",
+          "inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "output": "对接后交接需求",
+          "original_reason": "缺各服务目标和保留需求界定。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "按交接需求审查职责与接口是否支持人员物料已转移的确认，列出缺证时不能放行的评审问题而不宣称程序已实施。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "对接后交接需求",
+            "对接后职责分配",
+            "转移抛弃接口需求"
+          ],
+          "output": "对接后架构审查",
+          "original_reason": "缺人员物料已转移确认及缺证不可放行审查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。"
+        }
+      ],
+      "semantic_review": "W2区别已知职责与欠缺许可，W3提出移交信息合同，原两对成立。前后状态语义不等于转移并保留人员物资的目标定义；失败场景证据检查也未形成无证据不得放行的架构确认条件，暂不增配。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "a4f04226ec6547e6",
+      "question_id": "HYB-OLD-T2-NEW-012",
+      "response_sha256": "d906260d32b775e15547d3adfee407f54016af948d10348a53d492544e89aa2c",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W4",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "建立功能到逻辑部件的分配关系映射，定义分配规则与约束",
+          "reference_quote": "规划收集逻辑部件边界与可承担职责，并设计功能分配记录；未定部件只能列为候选",
+          "pred_inputs": [
+            "无人机系统功能分解模型",
+            "逻辑部件候选清单",
+            "逻辑部件职责描述草案"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求",
+            "功能职责确认计划"
+          ],
+          "pred_output": [
+            "功能-逻辑部件分配矩阵",
+            "分配规则与约束文档"
+          ],
+          "reference_output": "逻辑职责分配方案",
+          "original_reason": "读取功能及候选部件职责，形成受约束功能分配记录，输出逻辑职责分配方案功能等价。",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "收集并分析无人机系统高层需求文档，识别关键功能需求及约束条件",
+          "inputs": [
+            "无人机系统需求规格说明书",
+            "项目背景与范围定义文档"
+          ],
+          "output": [
+            "已识别的功能需求列表",
+            "功能约束条件摘要"
+          ],
+          "original_reason": "高层需求清单未确认功能输入输出及完成条件，不等于R1功能职责确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "基于功能需求列表，构建无人机系统功能分解模型（功能树）",
+          "inputs": [
+            "已识别的功能需求列表",
+            "功能约束条件摘要"
+          ],
+          "output": [
+            "无人机系统功能分解模型（SysML v2 Block Definition Diagram - Functional View）"
+          ],
+          "original_reason": "功能树分解未形成输入输出完成条件确认，亦非逻辑职责分配。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "调研并定义无人机系统逻辑架构候选方案，识别潜在逻辑部件及其职责",
+          "inputs": [
+            "无人机系统功能分解模型",
+            "行业通用无人机逻辑架构参考模型",
+            "现有类似系统架构记录（如有）"
+          ],
+          "output": [
+            "逻辑部件候选清单",
+            "逻辑部件职责描述草案"
+          ],
+          "original_reason": "仅候选逻辑部件职责，未形成分配记录；不能与P4拼成多对一。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "评审并确认功能到逻辑部件的分配方案，形成最终分配模型",
+          "inputs": [
+            "功能-逻辑部件分配矩阵",
+            "分配规则与约束文档",
+            "无人机系统功能分解模型",
+            "逻辑部件候选清单"
+          ],
+          "output": [
+            "经评审确认的功能-逻辑部件分配模型（SysML v2 Allocation Diagram）",
+            "分配方案评审报告"
+          ],
+          "original_reason": "一般评审最终模型未具体检查无承接、重复和协作接口及变更追踪。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "规划确认无人机需要承担的功能及其输入输出、完成条件，不预先绑定物理实现",
+          "inputs": [
+            "题面自然语言需求"
+          ],
+          "output": "功能职责确认计划",
+          "original_reason": "无单项实现功能职责输入输出完成条件确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "规划检查功能无承接、责任重复及跨部件协作缺口，明确需确认的接口与分配变更追踪",
+          "inputs": [
+            "题面自然语言需求",
+            "功能职责确认计划",
+            "逻辑职责分配方案"
+          ],
+          "output": "分配完整性及接口审查方案",
+          "original_reason": "无分配缺口及接口变更专门审查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。"
+        }
+      ],
+      "semantic_review": "W4以候选部件职责为输入进行功能分配，是R2的分配转换，不因职责来自输入而拒配。需求收集、树形拆解缺功能输入输出和完成证据；一般终审没有针对遗漏重复及跨部件接口的变更跟踪，不能增配R1或R3。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W4",
+          "ref_id": "W2"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "281c9b2b73c5755f",
+      "question_id": "V3ADD-PBSE-TEST-012",
+      "response_sha256": "25647de4f801db4cb33fba983b5d3ea308de52eb9fdcdecc56f5e44b13fc9b12",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "登记两个项目的专用字段需求，区分字段名称、含义、使用约束和来源，不把题面special data直接等同公共需求。",
+          "reference_quote": "要求两项目分别登记专用字段语义、类型和用途的证据，对尚未提供内容保留待收集项。",
+          "pred_inputs": [
+            "题面给出的模型事实与委托条件"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求",
+            "资产层次界限"
+          ],
+          "pred_output": "专用字段需求差异表",
+          "reference_output": "跨项目字段证据要求",
+          "original_reason": "分别登记两个项目字段含义、使用约束与来源，输出跨项目语义证据需求资料，核心证据采集等价。",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "分别把两个项目需求映射到候选约束，检查名称相同但含义不同是否导致冲突，形成需协商的语义差异清单。",
+          "reference_quote": "根据证据要求规划公共变化点候选的比较与冲突判定，不按同名自动合并。",
+          "pred_inputs": [
+            "题面给出的模型事实与委托条件",
+            "专用字段需求差异表",
+            "公共模式候选约束"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求",
+            "资产层次界限",
+            "跨项目字段证据要求"
+          ],
+          "pred_output": "项目约束符合性记录",
+          "reference_output": "变化点提升评估方案",
+          "original_reason": "按两个项目需求和候选规则评估同名异义冲突，形成候选公共化差异判定，核心比较转换等价。",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "分析公共模式当前只规定用户数据存在，未规定字段名称和语义，识别名称相同不等于可共享变化点。",
+          "inputs": [
+            "题面给出的模型事实与委托条件",
+            "专用字段需求差异表"
+          ],
+          "output": "公共模式变化点边界",
+          "original_reason": "公共层仅有用户数据的断言不能等价于R1区分既有共有头、Thermal字段和局部层。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "提出公共模式可保留字段集合而将字段语义留给项目约束的候选方案，并列出需要确认的命名冲突、缺失字段和新增字段规则。",
+          "inputs": [
+            "题面给出的模型事实与委托条件",
+            "专用字段需求差异表",
+            "公共模式变化点边界"
+          ],
+          "output": "公共模式候选约束",
+          "original_reason": "提出候选策略不是按证据比较候选，也没有版本及实例回溯决策。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "规划命名、语义和约束的联合评审，要求提供字段定义和使用证据，不声称现有模式已兼容两个项目。",
+          "inputs": [
+            "题面给出的模型事实与委托条件",
+            "专用字段需求差异表",
+            "公共模式候选约束",
+            "项目约束符合性记录"
+          ],
+          "output": "公共模式评审计划",
+          "original_reason": "一般语义评审非公共版本变更与实例回溯流程。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "以材料的共有头、Thermal字段和局部special data区分公共定义层与实例扩展层。",
+          "inputs": [
+            "题面模型事实与委托要求"
+          ],
+          "output": "资产层次界限",
+          "original_reason": "未正确表达公共定义层和实例扩展层。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "提出评估后公共版本变更及实例配置回溯工作；无法统一语义时保留各自局部定义。",
+          "inputs": [
+            "题面模型事实与委托要求",
+            "变化点提升评估方案"
+          ],
+          "output": "模式提升决策流程",
+          "original_reason": "无评估后的版本变更及实例回溯安排。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。"
+        }
+      ],
+      "semantic_review": "字段意义用途来源采集与语义冲突比较分别对应R2、R3。公共层盘点没有准确保留共有头、Thermal层和局部扩展层；候选集合及证据审议也没有公共版本与实例回溯决策，不能补R1、R4。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "17b3cc81f77379a2",
+      "question_id": "V4-NL-TEST-JPL-001",
+      "response_sha256": "dcc3593445cc2fdcd1ed290af39d0c36fd252ef0c6c22fb6859a478950a4a4bb",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "界定工艺目标为温区持续达标，区分显示温度、实际输入热量和窑内热状态，列出未给定的温区与持续时间。",
+          "inputs": [
+            "题面需求与已知条件"
+          ],
+          "output": "热状态与工艺目标",
+          "original_reason": "温度显示与热输入区分未表达窑壁蓄热及停热演变；持续目标也未含中断计时，分别仅覆盖R1/R3部分。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "规划探头漂移、加热记录与蓄热影响的证据链，提出校验和独立观测需求，不宣称现有记录足以证明温度。",
+          "inputs": [
+            "题面需求与已知条件",
+            "热状态与工艺目标"
+          ],
+          "output": "热状态观测约束",
+          "original_reason": "漂移证据链缺时间记录及证据不明不能累计时段的约束，不等价R2。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "建立状态估计和持续达标判据的规划，明确估计不确定性与工艺决策的关联，参数保持待确认。",
+          "inputs": [
+            "题面需求与已知条件",
+            "热状态与工艺目标",
+            "热状态观测约束"
+          ],
+          "output": "热状态估计与达标规则",
+          "original_reason": "泛化持续判据未列中断计时待决项，不等价R3。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "规划加热调整、停止和证据不足时的处置，要求记录控制作用及后续温度变化，不预设具体控制律。",
+          "inputs": [
+            "题面需求与已知条件",
+            "热状态与工艺目标",
+            "热状态估计与达标规则"
+          ],
+          "output": "热控制与证据闭环",
+          "original_reason": "调节停止和记录后续温变未形成累计有效时段更新及完成判定的核心闭环，不等价R4。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "联合审查目标、观测、估计和控制闭环，提出参数确认、记录与复核条件，不把显示到温作为完成证明。",
+          "inputs": [
+            "题面需求与已知条件",
+            "热状态与工艺目标",
+            "热状态观测约束",
+            "热状态估计与达标规则",
+            "热控制与证据闭环"
+          ],
+          "output": "热工艺闭环确认方案",
+          "original_reason": "联合审查不是R1状态演变、R2计时依据、R3目标或R4闭环定义。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "区分窑内温度、窑壁蓄热与加热作用及其知识表示，列出停热后变化的模型需求。",
+          "inputs": [
+            "题面需求与已知条件"
+          ],
+          "output": "窑炉状态与演变",
+          "original_reason": "没有单项同时建立蓄热与停热演变知识模型。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "规划探头偏差校验、时间记录和实际加热证据需求，明确无法确认温区期间不能默认连续达标。",
+          "inputs": [
+            "题面需求与已知条件",
+            "窑炉状态与演变"
+          ],
+          "output": "窑炉估计与计时依据",
+          "original_reason": "缺校验时间与有效计时证据约束。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "表达在允许温区持续规定时间的阶段目标，列出温区、时间和中断后如何计时的待决项。",
+          "inputs": [
+            "题面需求与已知条件",
+            "窑炉状态与演变"
+          ],
+          "output": "保温完成目标",
+          "original_reason": "缺中断后的计时目标规则。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "以估计与阶段目标规划调节、等待核查和完成判定条件，反馈更新温度知识与累计有效时段。",
+          "inputs": [
+            "题面需求与已知条件",
+            "窑炉估计与计时依据",
+            "保温完成目标"
+          ],
+          "output": "保温闭环与判定",
+          "original_reason": "缺反馈更新累计有效时段及完成判定。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。"
+        }
+      ],
+      "semantic_review": "单项必须完成参考核心。W1的持续达标目标未包含中断后的计时待决项；W2校验证据未规定时间与不能确认区间的计入限制；W3估计与判据只泛称参数；W4控制作用和温变记录缺有效时段累计更新及完成判定；W5审查不等于这些定义工作。维持空映射，边界候选另列。",
+      "near_match_reconsideration": [
+        {
+          "pred_id": "W4",
+          "ref_id": "W4",
+          "pred_quote": "规划加热调整、停止和证据不足时的处置，要求记录控制作用及后续温度变化，不预设具体控制律。",
+          "reference_quote": "以估计与阶段目标规划调节、等待核查和完成判定条件，反馈更新温度知识与累计有效时段。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "热状态与工艺目标",
+            "热状态估计与达标规则"
+          ],
+          "pred_output": "热控制与证据闭环",
+          "recommendation": "不建议增加：已有目标和估计输入、调节与温变记录，但参考要求的累计有效时段反馈及完成判定是保温任务的核心，不是可忽略修饰。",
+          "alternative_interpretation": "控制反馈核心已覆盖，若把累计时段与完成判定视为附属细节可主张增加；该宽口径需统一应用，不能只对本答放宽。",
+          "apply_change": false
+        }
+      ],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": [
+        {
+          "pred_id": "W4",
+          "ref_id": "W4",
+          "pred_quote": "规划加热调整、停止和证据不足时的处置，要求记录控制作用及后续温度变化，不预设具体控制律。",
+          "reference_quote": "以估计与阶段目标规划调节、等待核查和完成判定条件，反馈更新温度知识与累计有效时段。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "热状态与工艺目标",
+            "热状态估计与达标规则"
+          ],
+          "pred_output": "热控制与证据闭环",
+          "recommendation": "不建议增加：已有目标和估计输入、调节与温变记录，但参考要求的累计有效时段反馈及完成判定是保温任务的核心，不是可忽略修饰。",
+          "alternative_interpretation": "控制反馈核心已覆盖，若把累计时段与完成判定视为附属细节可主张增加；该宽口径需统一应用，不能只对本答放宽。",
+          "apply_change": false
+        }
+      ]
+    },
+    {
+      "answer_id": "80745fbafe99db99",
+      "question_id": "V3-ADD-OPM-TEST-003",
+      "response_sha256": "4c6f64e5c74a80ea72841dda207cc1282fca93234237ecf98f45ac35c6a7e3ac",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "分析 ExecuteDescentBurn 与 MonitorDescent 的输入输出语义，区分物理状态改变与状态信息生成的概念差异",
+          "reference_quote": "区分飞行器物理状态与对它的遥测信息表示，记录VehicleStatus类型本身没有作此区分。",
+          "pred_inputs": [
+            "ExecuteDescentBurn 输入 currentStatus 输出 descentStatus",
+            "MonitorDescent 输入 currentStatus 输出 monitoredStatus",
+            "类型都为 VehicleStatus",
+            "监测不会改变飞行轨迹"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "pred_output": [
+            "物理状态改变与状态信息生成的概念区分定义"
+          ],
+          "reference_output": "下降对象层次界定",
+          "original_reason": "根据两动作同类型输入输出区分物理改变与信息形成，输出对象层次概念边界。",
+          "cross_review_reason": "W1区分物理对象与信息层，W2区分推力物理影响与监测信息处理，原两对成立。没有另项具体建立输出前后身份关系或执行系统性一致性检查，不能增配。此处只做工作映射，不把方法选择或额外技术断言混入。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "基于概念区分定义，构建 VehicleStatus 在推力作用下的物理状态转换流与监测下的信息状态流模型",
+          "reference_quote": "将推力过程描述为对飞行器状态的影响，将监测过程描述为观察或信息结果形成候选，不让监测承担无证据的动力作用。",
+          "pred_inputs": [
+            "物理状态改变与状态信息生成的概念区分定义"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "下降对象层次界定"
+          ],
+          "pred_output": [
+            "区分推力作用与监测作用的状态流模型"
+          ],
+          "reference_output": "下降两过程角色",
+          "original_reason": "把推力物理转换与监测信息流分开建模，过程角色转换等价。",
+          "cross_review_reason": "W1区分物理对象与信息层，W2区分推力物理影响与监测信息处理，原两对成立。没有另项具体建立输出前后身份关系或执行系统性一致性检查，不能增配。此处只做工作映射，不把方法选择或额外技术断言混入。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "为descentStatus和monitoredStatus建立不同的前后语义及身份关联，保留遥测精度与物理状态变化幅度未知。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "下降对象层次界定",
+            "下降两过程角色"
+          ],
+          "output": "下降输出语义表",
+          "original_reason": "未独立建立两个输出前后身份关联及未知量表。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1区分物理对象与信息层，W2区分推力物理影响与监测信息处理，原两对成立。没有另项具体建立输出前后身份关系或执行系统性一致性检查，不能增配。此处只做工作映射，不把方法选择或额外技术断言混入。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "检查两个过程角色与输出解释是否混淆观察和改变，形成概念模型修订问题，不引入未给的控制目标。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "下降对象层次界定",
+            "下降两过程角色",
+            "下降输出语义表"
+          ],
+          "output": "下降语义一致性检查",
+          "original_reason": "未规划对角色输出解释的一致性核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1区分物理对象与信息层，W2区分推力物理影响与监测信息处理，原两对成立。没有另项具体建立输出前后身份关系或执行系统性一致性检查，不能增配。此处只做工作映射，不把方法选择或额外技术断言混入。"
+        }
+      ],
+      "semantic_review": "W1区分物理对象与信息层，W2区分推力物理影响与监测信息处理，原两对成立。没有另项具体建立输出前后身份关系或执行系统性一致性检查，不能增配。此处只做工作映射，不把方法选择或额外技术断言混入。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "7b80c32ed7a67a66",
+      "question_id": "V3-TEST-JPL-001",
+      "response_sha256": "7c3926070ec437fe115f9c38e0fb557489627d8c6f3e2a05b3eb9800c0c2d639",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定照明目标、实际光照状态和灯故障未知项，区分命令与状态",
+          "reference_quote": "把灯实际输出、故障状态及用户照明意图区分开，明确OnOffCmd只是作用输入。",
+          "pred_inputs": [
+            "题面模型事实与新增委托"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "pred_output": "照明状态知识边界",
+          "reference_output": "照明状态定义",
+          "original_reason": "目标、实际光照、故障与命令的边界区分等价状态定义。",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "提出光照测量和灯状态估计所需观测，列出传感器与故障检测缺口",
+          "reference_quote": "根据灯输出状态提出光照观测和故障证据需求，不把现有Light端口等同传感器。",
+          "pred_inputs": [
+            "题面模型事实与新增委托",
+            "照明状态知识边界"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托",
+            "照明状态定义"
+          ],
+          "pred_output": "照明观测需求",
+          "reference_output": "照明观测缺口",
+          "original_reason": "针对实际光照与故障提出观测传感能力缺口，输出观测需求等价。",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "规划照明控制依据估计状态而非仅命令，目标阈值和容差待确认",
+          "inputs": [
+            "题面模型事实与新增委托",
+            "照明状态知识边界",
+            "照明观测需求"
+          ],
+          "output": "照明反馈控制契约",
+          "original_reason": "依据估计控制且阈值待确认，未定义估计质量规则、失败处置约束或执行反馈闭环，不能替代R3/R4/R5。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "设计开灯后未亮、灯故障和光照达标场景，检查估计与目标证据",
+          "inputs": [
+            "题面模型事实与新增委托",
+            "照明状态知识边界",
+            "照明观测需求",
+            "照明反馈控制契约"
+          ],
+          "output": "照明闭环验证方案",
+          "original_reason": "场景检查不是状态估计规则或控制作用闭环定义。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "规划明/暗/未知及观测质量的估计规则，未取得反馈时不能判定开灯成功。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "照明状态定义",
+            "照明观测缺口"
+          ],
+          "output": "照明状态估计",
+          "original_reason": "没有明暗未知与观测质量规则。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "定义照明目标、允许重试或人工处理的约束，亮度和时限保留待确认。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "照明状态定义"
+          ],
+          "output": "照明目标约束",
+          "original_reason": "没有重试人工处理约束。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。"
+        },
+        {
+          "side": "ref",
+          "id": "W5",
+          "quote": "以状态估计和目标为依据规划开关命令、失败处理及效果确认的闭环。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "照明状态估计",
+            "照明目标约束"
+          ],
+          "output": "照明控制方案",
+          "original_reason": "没有命令失败处理效果确认的完整控制计划。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。"
+        }
+      ],
+      "semantic_review": "状态目标和观测证据缺口可分别匹配R1、R2。W3控制规划不能仅凭估计一词补为明暗未知的更新规则，亦未展开重试人工介入或执行效果反馈；W4失败场景测试不是实际闭环控制工作。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "17ea017a76707d0c",
+      "question_id": "V4-NL-TEST-ARCADIA-002",
+      "response_sha256": "2acdf2fb6839099be7a683315141cfbbf01660de83c4e62909260bebb2c6bd37",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定预约预审、上门核验、现场拒收和后续安排的状态，登记家具实际状况与费用规则缺失。",
+          "reference_quote": "区分预约初判与现场复核两种决策目标，登记判定标准、费用和拒收责任的待确认项。",
+          "pred_inputs": [
+            "题面需求与已知条件"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件"
+          ],
+          "pred_output": "回收状态边界",
+          "reference_output": "家具回收需求场景",
+          "original_reason": "区分预约预审现场复核拒收及未知条件，形成两阶段服务边界。",
+          "cross_review_reason": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "规划预约到上门的信息交换和状态更新，要求退回须关联现场证据，不假定电话询问可改为即时审批。",
+          "reference_quote": "为各方案提出家具描述、预审意见、现场差异及退回确认的交接内容，不把初判视为最终保证。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "回收状态边界",
+            "回收信息责任"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件",
+            "回收分工备选"
+          ],
+          "pred_output": "回收交换草案",
+          "reference_output": "回收交接草案",
+          "original_reason": "预约到现场交换及退回现场证据关联形成交接信息草案。",
+          "cross_review_reason": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "识别客服、运输队、车间各自可提供的证据及获取时机，区分预约描述与现场检查结果。",
+          "inputs": [
+            "题面需求与已知条件",
+            "回收状态边界"
+          ],
+          "output": "回收信息责任",
+          "original_reason": "各方证据来源并未分别建立客服预审和车间预审职责候选。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "分别追踪客服预审和车间预审的证据来源、等待成本与责任变化，列出所需判定标准与费用规则。",
+          "inputs": [
+            "题面需求与已知条件",
+            "回收状态边界",
+            "回收信息责任",
+            "回收交换草案"
+          ],
+          "output": "预审方案比较",
+          "original_reason": "比较证据来源等待责任未分配两个方案的判断异常协商职责，也未以描述符实/不符场景核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "围绕客服预审与车间预审分配描述收集、判断和现场异常协商职责，保留判断权限待确认。",
+          "inputs": [
+            "题面需求与已知条件",
+            "家具回收需求场景"
+          ],
+          "output": "回收分工备选",
+          "original_reason": "无两预审方案责任分配工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "用描述准确与描述不符两类场景比较漏接责任和重复询问风险，形成方案确认问题。",
+          "inputs": [
+            "题面需求与已知条件",
+            "家具回收需求场景",
+            "回收分工备选",
+            "回收交接草案"
+          ],
+          "output": "回收方案检查",
+          "original_reason": "无两类描述场景方案审查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。"
+        }
+      ],
+      "semantic_review": "原目标界定与预约现场交接两项成立。W4分别比较两方案证据、等待成本、责任变化，是有意义的近邻，但没有分配描述收集、判断和现场异常协商职责；不能将W2职责和W4比较拼为R2。也没有描述准确与不符的两类风险检查，R4不增配。",
+      "near_match_reconsideration": [
+        {
+          "pred_id": "W4",
+          "ref_id": "W2",
+          "pred_quote": "分别追踪客服预审和车间预审的证据来源、等待成本与责任变化，列出所需判定标准与费用规则。",
+          "reference_quote": "围绕客服预审与车间预审分配描述收集、判断和现场异常协商职责，保留判断权限待确认。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "回收状态边界",
+            "回收信息责任",
+            "回收交换草案"
+          ],
+          "pred_output": "预审方案比较",
+          "recommendation": "不建议增加：追踪备选方案责任变化不是分配描述收集、判断、异常协商职责；输入责任信息也没有补足这一转换。",
+          "alternative_interpretation": "若将方案责任比较视为隐含责任备选设计，可增加；但会把比较与配置两种工作合并。",
+          "apply_change": false
+        }
+      ],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": [
+        {
+          "pred_id": "W4",
+          "ref_id": "W2",
+          "pred_quote": "分别追踪客服预审和车间预审的证据来源、等待成本与责任变化，列出所需判定标准与费用规则。",
+          "reference_quote": "围绕客服预审与车间预审分配描述收集、判断和现场异常协商职责，保留判断权限待确认。",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "回收状态边界",
+            "回收信息责任",
+            "回收交换草案"
+          ],
+          "pred_output": "预审方案比较",
+          "recommendation": "不建议增加：追踪备选方案责任变化不是分配描述收集、判断、异常协商职责；输入责任信息也没有补足这一转换。",
+          "alternative_interpretation": "若将方案责任比较视为隐含责任备选设计，可增加；但会把比较与配置两种工作合并。",
+          "apply_change": false
+        }
+      ]
+    },
+    {
+      "answer_id": "f1a074021992c6db",
+      "question_id": "HYB-OLD-T2-NEW-013",
+      "response_sha256": "c9dfb94874dd01ea51595701c1e9e89f94c898dfc5590b6d18921bf077a01ccf",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "识别逻辑部件及候选交互，记录来源和缺失信息，不臆造接口",
+          "reference_quote": "规划确认各逻辑部件的边界、提供和请求的信息或物理交互，记录尚未给出的交换对象",
+          "pred_inputs": [
+            "题面任务要求与已知条件",
+            "接口分析需求"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求"
+          ],
+          "pred_output": "逻辑交互候选",
+          "reference_output": "部件交互确认计划",
+          "original_reason": "识别部件及候选交互并记录缺失交换信息，形成交互确认对象集合，与参考核心相同。",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "澄清接口与流分析的目标、边界和所需证据，列出待确认需求",
+          "inputs": [
+            "题面任务要求与已知条件"
+          ],
+          "output": "接口分析需求",
+          "original_reason": "一般分析目标证据澄清不是部件提供请求交互确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "规划每个交互的对象状态变化与信息/物质流证据，区分已知和待证",
+          "inputs": [
+            "题面任务要求与已知条件",
+            "接口分析需求",
+            "逻辑交互候选"
+          ],
+          "output": "交互语义核查表",
+          "original_reason": "对象状态/物质流语义核查不是逐接口发送接收方向记录或一致性冲突检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "规划接口契约、方向、容量和异常边界的确认工作，形成待决问题",
+          "inputs": [
+            "题面任务要求与已知条件",
+            "接口分析需求",
+            "逻辑交互候选",
+            "交互语义核查表"
+          ],
+          "output": "接口契约待决项",
+          "original_reason": "一般契约方向容量确认未设计逐发送接收记录，也未规划悬空方向冲突及变更检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "汇总证据缺口与确认责任，提出审查和后续建模输入，不宣称模型已成立",
+          "inputs": [
+            "题面任务要求与已知条件",
+            "接口分析需求",
+            "逻辑交互候选",
+            "交互语义核查表",
+            "接口契约待决项"
+          ],
+          "output": "接口分析交付计划",
+          "original_reason": "汇总责任和交付输入不是接口流一致性检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "设计逐接口记录发送方、接收方、交换方向和约束的方式，不以同名或同类型直接认定连接",
+          "inputs": [
+            "题面自然语言需求",
+            "部件交互确认计划"
+          ],
+          "output": "接口流记录方案",
+          "original_reason": "无完整发送接收方向约束记录设计。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "规划检查悬空接口、方向冲突和交换内容不一致，列出待双方确认的契约及后续变更核查",
+          "inputs": [
+            "题面自然语言需求",
+            "部件交互确认计划",
+            "接口流记录方案"
+          ],
+          "output": "接口流一致性检查方案",
+          "original_reason": "无悬空方向冲突内容不一致及变更的专门检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。"
+        }
+      ],
+      "semantic_review": "逻辑部件职责与交互识别支持原R1匹配。交互影响分析不是逐接口发送方接收方方向约束记录；合同规划未明确完整端点记录功能。一般缺口汇总不等于悬空方向内容冲突与双方确认变更闭环。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "f3ddba2d43bb6dcb",
+      "question_id": "V3-ADD-OPM-TEST-002",
+      "response_sha256": "2814db29e98b40537dec603bc1fe66184ee3d0eb76188a98fb3e5175799762a9",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "识别发布内容、订阅者、发布消息、投递消息和接收端引用为不同对象角色，记录材料未给出内容副本或引用消耗规则。",
+          "reference_quote": "区分发布内容、发布消息、两次投递消息及消费者对象，登记类型引用不等于实例绑定，明确同一内容供两消费者使用是题设目标。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "reference_inputs": [
+            "题面模型事实与新增目标"
+          ],
+          "pred_output": "投递对象角色表",
+          "reference_output": "发布投递对象角色表",
+          "original_reason": "区分内容、发布消息、投递消息及接收者引用角色，核心载体与内容身份辨识相同。",
+          "cross_review_reason": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "表达发布消息引用发布内容、投递消息引用发布内容和订阅者的关系，区分消息对象与它们引用的内容对象。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "投递对象角色表"
+          ],
+          "output": "投递对象关系草案",
+          "original_reason": "只画引用结构，未定义创建两个消息和消费者读取使用过程。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "规划投递过程产生两个投递消息对象及接收端引用状态，内容对象是否被消耗保持未知，禁止把引用关系当成自动复制。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "投递对象角色表",
+            "投递对象关系草案"
+          ],
+          "output": "投递过程影响假设",
+          "original_reason": "生成消息但把内容消耗留未知，缺消费者读取不是消耗的关键语义，不能映射R2。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "检查两次投递的对象身份、引用一致性和过程产出，列出需确认的引用语义及副本语义，不宣称已实现投递。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "投递对象角色表",
+            "投递对象关系草案",
+            "投递过程影响假设"
+          ],
+          "output": "投递概念核查",
+          "original_reason": "核查身份引用一致性，未检查两消费者独立到达及消息结束不推出内容消失的存续，不能映射R3。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "规划发布、投递及消费者读取过程的作用关系：分别形成两个消息载体并引用同一内容，读取作为使用关系而非内容消耗，实例引用关系需显式设计。",
+          "inputs": [
+            "题面模型事实与新增目标",
+            "发布投递对象角色表"
+          ],
+          "output": "消息创建与内容使用关系",
+          "original_reason": "缺消费者读取使用及同一内容非消耗关系。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "核对两条投递关系是否保持发布内容身份并独立到达相应消费者，列出消息销毁与内容保留规则待确认，避免由消息结束推断共享内容消失。",
+          "inputs": [
+            "题面模型事实与新增目标",
+            "发布投递对象角色表",
+            "消息创建与内容使用关系"
+          ],
+          "output": "共享内容存续核对方案",
+          "original_reason": "缺独立到达和内容存续/消息销毁边界核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。"
+        }
+      ],
+      "semantic_review": "角色与两条消息关系识别支持R1。仍将内容复制或消耗留作未明确问题，不能等价表达同一内容被两消息非消耗使用；一般一致性核查也不建立独立到达及内容保留规则。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "c3f576ac01cac46d",
+      "question_id": "V4-NL-TEST-OOSEM-001",
+      "response_sha256": "d8aa43eb003718c5a1ebd411fc9d4bbd90aec1364e3d8317b43944f575d36f8b",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定定位、路线、运动职责及替换后仍需满足的闭环目标，记录频率和误差的未知项",
+          "reference_quote": "澄清位置使用需求及频率、误差和表达方式的待确认条件",
+          "pred_inputs": [
+            "题面需求与已知条件"
+          ],
+          "reference_inputs": [
+            "题面需求与约束"
+          ],
+          "pred_output": "替换职责需求",
+          "reference_output": "定位替换需求边界",
+          "original_reason": "确认替换目标和频率误差未知，输出替换需求边界。",
+          "cross_review_reason": "四项依次建立替换需求、职责合同、直接替换与适配候选、候选兼容回归确认，输入和产出功能均能对应四个参考工作。无未占用项，也无拆合冲突。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "描述现有职责间位置信息契约及新单元提供的信息，区分名称相同与契约兼容",
+          "reference_quote": "识别拟保留的路线选择与运动执行职责，规划定位输出到消费方的对象接口契约",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "替换职责需求"
+          ],
+          "reference_inputs": [
+            "题面需求与约束",
+            "定位替换需求边界"
+          ],
+          "pred_output": "职责接口契约",
+          "reference_output": "对象职责与接口需求",
+          "original_reason": "现有职责和新定位信息到消费职责的契约对照，形成保留职责接口要求。",
+          "cross_review_reason": "四项依次建立替换需求、职责合同、直接替换与适配候选、候选兼容回归确认，输入和产出功能均能对应四个参考工作。无未占用项，也无拆合冲突。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "规划直接替换和增加信息转换两种逻辑架构，列出接口匹配、新增职责与待确认约束",
+          "reference_quote": "比较直接替换和增加转换职责两个候选，区分可复用部分与需补建关系，不预判优劣",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "替换职责需求",
+            "职责接口契约"
+          ],
+          "reference_inputs": [
+            "题面需求与约束",
+            "定位替换需求边界",
+            "对象职责与接口需求"
+          ],
+          "pred_output": "替换架构候选",
+          "reference_output": "替换对象架构候选",
+          "original_reason": "直接替换和转换职责两架构候选及接口匹配，功能相同。",
+          "cross_review_reason": "四项依次建立替换需求、职责合同、直接替换与适配候选、候选兼容回归确认，输入和产出功能均能对应四个参考工作。无未占用项，也无拆合冲突。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W4",
+          "decision": "retain",
+          "pred_quote": "制定接口契约、职责覆盖和回归验证的追踪，明确哪些需实测或仿真确认，不宣称兼容已成立",
+          "reference_quote": "按候选及需求设计接口兼容和路径行为回归检查，证据缺失时不得宣称替换可行",
+          "pred_inputs": [
+            "题面需求与已知条件",
+            "替换职责需求",
+            "职责接口契约",
+            "替换架构候选"
+          ],
+          "reference_inputs": [
+            "题面需求与约束",
+            "定位替换需求边界",
+            "替换对象架构候选"
+          ],
+          "pred_output": "替换验证追踪",
+          "reference_output": "替换验证与权衡方案",
+          "original_reason": "按候选和需求建立接口兼容职责回归证据追踪，保留未验证结论。",
+          "cross_review_reason": "四项依次建立替换需求、职责合同、直接替换与适配候选、候选兼容回归确认，输入和产出功能均能对应四个参考工作。无未占用项，也无拆合冲突。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [],
+      "semantic_review": "四项依次建立替换需求、职责合同、直接替换与适配候选、候选兼容回归确认，输入和产出功能均能对应四个参考工作。无未占用项，也无拆合冲突。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W4"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "8ede4be18bcd76c3",
+      "question_id": "V3-TEST-REP-002",
+      "response_sha256": "5c53a67680a0328618128626bf4363433a0200a9d1d4f7b9d514e973ad2ff192",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "制定各交付的修订职责、版本关联和评审入口，不擅自拆分hlr-R047为多个新指标",
+          "reference_quote": "为设计修订、规程更新、培训准备和验收场景定义责任工作包，明确每项交付对应需求版本。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入变更基线",
+            "人工介入交付影响表"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入需求变更",
+            "人工介入交付影响"
+          ],
+          "pred_output": "人工介入变更工作包",
+          "reference_output": "人工介入工作包追溯",
+          "original_reason": "将受影响交付定义修订职责、需求版本和评审入口，责任工作包追溯等价。",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "澄清修订目标为规程一致性与可验收性，响应指标仍以hlr-R047原约束为准",
+          "inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "output": "人工介入变更基线",
+          "original_reason": "保持原指标及一致性目标，未登记现有关联修改范围和响应起止含义，不等价R1需求变更定义。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "识别界面提示、培训材料和验收场景的受影响交付，登记现有设计与材料缺口",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入变更基线"
+          ],
+          "output": "人工介入交付影响表",
+          "original_reason": "受影响交付清单未辨识规程界面培训同步变更的具体关联及不一致风险，R2仅部分覆盖。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "规划修订后的人工场景评审与验收证据收集，明确未达标时的处置和基线更新条件",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入变更基线",
+            "人工介入交付影响表",
+            "人工介入变更工作包"
+          ],
+          "output": "人工介入验收关闭方案",
+          "original_reason": "一般场景验收证据不等于响应事件性能矩阵；基线更新也非批准发布联合检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "登记人工介入需求的现有关联、拟修改范围和未批准指标，明确响应起止含义待确认。",
+          "inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "output": "人工介入需求变更",
+          "original_reason": "缺完整需求变更界定。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "识别界面提示、操作规程及培训内容需要同步变更的具体关联，记录相互不一致风险。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入需求变更"
+          ],
+          "output": "人工介入交付影响",
+          "original_reason": "缺交付间同步关联及不一致风险。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "组织可观察响应事件和所需记录的验收矩阵，区分材料审核与真实响应性能证据。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入需求变更",
+            "人工介入交付影响"
+          ],
+          "output": "人工介入验收矩阵",
+          "original_reason": "缺响应事件和性能证据矩阵。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        },
+        {
+          "side": "ref",
+          "id": "W5",
+          "quote": "将需求批准、交付基线和验收责任联合检查，未定指标不得被默认批准后发布。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入工作包追溯",
+            "人工介入验收矩阵"
+          ],
+          "output": "人工介入发布审查",
+          "original_reason": "缺批准和发布联合检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。"
+        }
+      ],
+      "semantic_review": "W3责任、版本关联和评审入口建立交付工作包，保留。W2识别受影响交付及材料缺口，但没有落实操作规程、界面、培训间同步关联或不一致风险；基线输入只能给语境，不能补写这一转换。W1未界定响应起止，W4一般验收关闭不等于事件性能矩阵或批准发布检查。",
+      "near_match_reconsideration": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "pred_quote": "识别界面提示、培训材料和验收场景的受影响交付，登记现有设计与材料缺口",
+          "reference_quote": "识别界面提示、操作规程及培训内容需要同步变更的具体关联，记录相互不一致风险。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入变更基线"
+          ],
+          "pred_output": "人工介入交付影响表",
+          "recommendation": "不建议增加：受影响交付清单与材料缺口没有交付之间同步修改的具体关联及不一致风险。",
+          "alternative_interpretation": "影响识别与同步影响分析接近；若将关联风险视为非核心，可增加，但目前文字不能证明已执行该转换。",
+          "apply_change": false
+        }
+      ],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "pred_quote": "识别界面提示、培训材料和验收场景的受影响交付，登记现有设计与材料缺口",
+          "reference_quote": "识别界面提示、操作规程及培训内容需要同步变更的具体关联，记录相互不一致风险。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托",
+            "人工介入变更基线"
+          ],
+          "pred_output": "人工介入交付影响表",
+          "recommendation": "不建议增加：受影响交付清单与材料缺口没有交付之间同步修改的具体关联及不一致风险。",
+          "alternative_interpretation": "影响识别与同步影响分析接近；若将关联风险视为非核心，可增加，但目前文字不能证明已执行该转换。",
+          "apply_change": false
+        }
+      ]
+    },
+    {
+      "answer_id": "a0cbff7f23b951a9",
+      "question_id": "V4-NL-TEST-JPL-001",
+      "response_sha256": "28896e6864cbc2cc6d9e9082bc1150b3b839fc17d60373e071a78389f1745565",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "构建陶瓷窑热行为概念模型，抽象探头漂移、窑壁蓄热及加热响应滞后等物理现象",
+          "reference_quote": "区分窑内温度、窑壁蓄热与加热作用及其知识表示，列出停热后变化的模型需求。",
+          "pred_inputs": [
+            "工艺验证需求规格说明书（含待确认参数列表）"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件"
+          ],
+          "pred_output": [
+            "陶瓷窑热行为概念模型（SysML v2 Block Definition Diagram & Internal Block Diagram）"
+          ],
+          "reference_output": "窑炉状态与演变",
+          "original_reason": "探头漂移、蓄热及响应滞后的热行为概念模型建立状态演变与观测偏差边界，核心转换等价。",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "定义工艺验证需求与约束边界，明确温区、持续时间、探头校验及加热响应等未定参数的待确认状态",
+          "inputs": [
+            "工艺负责人关于保温阶段验证目标的描述",
+            "现有加热控制逻辑与记录机制说明"
+          ],
+          "output": [
+            "工艺验证需求规格说明书（含待确认参数列表）"
+          ],
+          "original_reason": "仅验证参数需求未规划中断计时，非R3阶段目标完整功能。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "设计基于状态机的工艺进展判断逻辑，区分‘首次显示到温’与‘持续稳定在温区’的状态转换条件",
+          "inputs": [
+            "陶瓷窑热行为概念模型（SysML v2 Block Definition Diagram & Internal Block Diagram）",
+            "工艺验证需求规格说明书（含待确认参数列表）"
+          ],
+          "output": [
+            "工艺状态机行为模型（SysML v2 State Machine Diagram）"
+          ],
+          "original_reason": "首次与持续状态转换不含中断计时规则或知识计时依据。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "规划加热调整策略与证据链生成机制，定义如何结合探头校验数据与热模型补偿来确证热量输入",
+          "inputs": [
+            "工艺状态机行为模型（SysML v2 State Machine Diagram）",
+            "陶瓷窑热行为概念模型（SysML v2 Block Definition Diagram & Internal Block Diagram）"
+          ],
+          "output": [
+            "加热控制与证据验证策略模型（SysML v2 Activity Diagram & Requirement Diagram）"
+          ],
+          "original_reason": "加热调整和热输入证据未更新有效保温时段及完成判断，不能映射R4；也不完整R2。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "整合模型并识别参数缺口，输出待确认参数清单及后续参数获取或仿真验证建议",
+          "inputs": [
+            "加热控制与证据验证策略模型（SysML v2 Activity Diagram & Requirement Diagram）",
+            "工艺验证需求规格说明书（含待确认参数列表）"
+          ],
+          "output": [
+            "工艺控制模型集成报告与待确认参数行动清单"
+          ],
+          "original_reason": "集成及参数获取不是参考的状态估计计时或闭环定义。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "规划探头偏差校验、时间记录和实际加热证据需求，明确无法确认温区期间不能默认连续达标。",
+          "inputs": [
+            "题面需求与已知条件",
+            "窑炉状态与演变"
+          ],
+          "output": "窑炉估计与计时依据",
+          "original_reason": "缺时间证据及无法确认时不累计达标。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "表达在允许温区持续规定时间的阶段目标，列出温区、时间和中断后如何计时的待决项。",
+          "inputs": [
+            "题面需求与已知条件",
+            "窑炉状态与演变"
+          ],
+          "output": "保温完成目标",
+          "original_reason": "缺中断计时目标。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "以估计与阶段目标规划调节、等待核查和完成判定条件，反馈更新温度知识与累计有效时段。",
+          "inputs": [
+            "题面需求与已知条件",
+            "窑炉估计与计时依据",
+            "保温完成目标"
+          ],
+          "output": "保温闭环与判定",
+          "original_reason": "缺反馈与累计有效时段完成判定。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。"
+        }
+      ],
+      "semantic_review": "W2热模型包含探头漂移、窑壁热惯性，可对应状态演变。首次显示与持续状态机仍未给出中断计时待决事项及有效区间依据；校准补偿控制不能直接替代反馈累计有效时段与完成判定。保留仅一对。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "b89fa03b257f30db",
+      "question_id": "HYB-OLD-T2-NEW-012",
+      "response_sha256": "0b7bfb50c729db2438483d99e406065b34b590a32295e018b18b0e561ee99522",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "识别候选功能及它们之间的输入输出关系，区分已有事实与待建模型，不擅自补全缺失功能",
+          "reference_quote": "规划确认无人机需要承担的功能及其输入输出、完成条件，不预先绑定物理实现",
+          "pred_inputs": [
+            "题面给出的任务目标与已知条件",
+            "功能分配需求基线"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求"
+          ],
+          "pred_output": "功能关系待建清单",
+          "reference_output": "功能职责确认计划",
+          "original_reason": "识别候选功能及输入输出且不绑定实现，形成待确认功能职责内容。",
+          "cross_review_reason": "功能输入输出识别、职责基础上的分配、覆盖冲突与修订分别完成三项参考的核心转换。完成证据等细节未逐字复现不自动否定已明确的工作功能。W1基线与W3职责候选不再重复占用。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "规划功能到逻辑部件的分配及跨部件交互责任，形成可追溯的分配草案",
+          "reference_quote": "规划收集逻辑部件边界与可承担职责，并设计功能分配记录；未定部件只能列为候选",
+          "pred_inputs": [
+            "题面给出的任务目标与已知条件",
+            "功能关系待建清单",
+            "逻辑部件职责记录"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求",
+            "功能职责确认计划"
+          ],
+          "pred_output": "功能分配草案",
+          "reference_output": "逻辑职责分配方案",
+          "original_reason": "读取候选逻辑职责和功能，形成跨部件责任分配记录，满足分配方案核心。",
+          "cross_review_reason": "功能输入输出识别、职责基础上的分配、覆盖冲突与修订分别完成三项参考的核心转换。完成证据等细节未逐字复现不自动否定已明确的工作功能。W1基线与W3职责候选不再重复占用。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W5",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "检查分配草案是否覆盖需求、职责是否冲突或缺失，提出确认和修订项",
+          "reference_quote": "规划检查功能无承接、责任重复及跨部件协作缺口，明确需确认的接口与分配变更追踪",
+          "pred_inputs": [
+            "题面给出的任务目标与已知条件",
+            "功能分配需求基线",
+            "功能关系待建清单",
+            "逻辑部件职责记录",
+            "功能分配草案"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求",
+            "功能职责确认计划",
+            "逻辑职责分配方案"
+          ],
+          "pred_output": "分配验证与修订计划",
+          "reference_output": "分配完整性及接口审查方案",
+          "original_reason": "审查需求覆盖职责冲突缺失并提出修订，输入跨部件分配草案，输出分配完整性审查。",
+          "cross_review_reason": "功能输入输出识别、职责基础上的分配、覆盖冲突与修订分别完成三项参考的核心转换。完成证据等细节未逐字复现不自动否定已明确的工作功能。W1基线与W3职责候选不再重复占用。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "澄清功能分配要覆盖的任务场景、性能约束和已有设计边界，列出待确认的需求来源",
+          "inputs": [
+            "题面给出的任务目标与已知条件"
+          ],
+          "output": "功能分配需求基线",
+          "original_reason": "需求来源场景边界是上游辅助，不是参考的功能输入输出确认主体。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "功能输入输出识别、职责基础上的分配、覆盖冲突与修订分别完成三项参考的核心转换。完成证据等细节未逐字复现不自动否定已明确的工作功能。W1基线与W3职责候选不再重复占用。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "识别候选逻辑部件及其职责边界，记录部件复用、未决拆分和接口责任，不声称已有物理实现",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "功能分配需求基线"
+          ],
+          "output": "逻辑部件职责记录",
+          "original_reason": "仅候选部件职责收集，分配记录由P4承担，不可再占R2。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "功能输入输出识别、职责基础上的分配、覆盖冲突与修订分别完成三项参考的核心转换。完成证据等细节未逐字复现不自动否定已明确的工作功能。W1基线与W3职责候选不再重复占用。"
+        }
+      ],
+      "semantic_review": "功能输入输出识别、职责基础上的分配、覆盖冲突与修订分别完成三项参考的核心转换。完成证据等细节未逐字复现不自动否定已明确的工作功能。W1基线与W3职责候选不再重复占用。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W2",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W5",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "8f88b739aa50c3ec",
+      "question_id": "HYB-OLD-T2-NEW-010",
+      "response_sha256": "09be3d1aa4118ed3d602de7c30e6c521caf000772298c47f49393ae11adc615c",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "澄清车辆系统边界、组成和交互的界定目标，列出待确认需求来源",
+          "inputs": [
+            "题面给出的任务目标与已知条件"
+          ],
+          "output": "系统界定需求",
+          "original_reason": "泛化界定目标未通过使用者任务外部交互提出边界选择。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "规划现有车辆资料收集与缺失信息登记，不臆造部件或接口",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "系统界定需求"
+          ],
+          "output": "车辆资料收集计划",
+          "original_reason": "一般资料收集不等价于按边界形成内部层级及职责。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "设计部件、连接和外部环境的记录及版本管理，明确可追溯字段",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "系统界定需求"
+          ],
+          "output": "车辆组成记录规范",
+          "original_reason": "记录字段版本设计不是组成层级职责确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "规划边界、组成和交互的逐项核对及确认责任，形成待确认清单",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "系统界定需求",
+            "车辆资料收集计划",
+            "车辆组成记录规范"
+          ],
+          "output": "车辆组成确认方案",
+          "original_reason": "一般逐项核对未用外部交互和内部职责检查遗漏重复归属争议，非R3核心审查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "规划确认车辆所服务的使用者、任务范围和外部交互，据此提出待评审的系统内外边界选择",
+          "inputs": [
+            "题面自然语言需求"
+          ],
+          "output": "边界确认方案",
+          "original_reason": "无使用者任务驱动边界选择。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "按拟议边界规划车辆内部组成及层级的收集、确认与职责划分，不补写未经提供的部件清单",
+          "inputs": [
+            "题面自然语言需求",
+            "边界确认方案"
+          ],
+          "output": "组成层级确认方案",
+          "original_reason": "无内部组成层级和职责确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "规划用外部交互和内部职责核对边界及组成的完整性，记录遗漏、重复归属及需要决策的边界争议",
+          "inputs": [
+            "题面自然语言需求",
+            "边界确认方案",
+            "组成层级确认方案"
+          ],
+          "output": "边界组成一致性审查方案",
+          "original_reason": "无交互职责驱动完整性及争议检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。"
+        }
+      ],
+      "semantic_review": "边界目标澄清、资料收集、组成连接记录和一般条目检查有关系，但没有单项完成外部任务交互导出边界备选、层级职责盘点或内外职责遗漏重复边界争议检查。不能用四项泛化信息合成一项参考。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "feed49ee3529b6d6",
+      "question_id": "V3-ADD-OPM-TEST-001",
+      "response_sha256": "ee1e77f60d65c7fd92fa0a1d3829cef0cb6ce1479ae7182b517411176df9f75b",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "识别乘员、返回车辆和月球样品三类对象，区分CrewStatus、VehicleStatus与LunarSamples类型，记录隔离完成及样品检测属性缺失。",
+          "reference_quote": "区分乘员状态、飞行器状态和月球样品对象，列出现有输入输出及隔离功能无输出的事实。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "pred_output": "返回对象类型边界",
+          "reference_output": "回收后对象角色",
+          "original_reason": "辨识乘员车辆样品及类型边界，核心对象角色划分等价。",
+          "cross_review_reason": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W4",
+          "decision": "retain",
+          "pred_quote": "检查各过程的身份保持和状态变化证据，列出隔离结束、样品合格等不能从现有端口推出的结论。",
+          "reference_quote": "核查各过程对象角色与命名前后态是否越过证据边界，形成身份及状态确认清单。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求",
+            "返回对象类型边界",
+            "过程对象作用草案"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "回收后对象角色",
+            "回收对象状态关系",
+            "隔离保全过程关系"
+          ],
+          "pred_output": "返回过程状态核查",
+          "reference_output": "回收后语义检查",
+          "original_reason": "检查过程身份保持和状态证据边界，列不能从端口推出的结论，输出语义核查清单等价。",
+          "cross_review_reason": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "分析RetrieveVehicleAndCrew对乘员和车辆状态的输出作用，SecureReturnedSamples对样品的输入输出作用，以及ExecuteQuarantine对乘员状态的读取作用。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "返回对象类型边界"
+          ],
+          "output": "过程对象作用草案",
+          "original_reason": "描述三过程输入输出作用但未关联回收前对象身份，也未表达隔离保全过程影响的未知边界，不完整R2或R3。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "综合三类对象的作用与未知属性，提出需确认的隔离结果和样品检测接口，不补造完成状态。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "返回对象类型边界",
+            "过程对象作用草案",
+            "返回过程状态核查"
+          ],
+          "output": "返回对象作用确认计划",
+          "original_reason": "提出检测隔离接口确认是新增工作，非过程影响定义或已匹配的身份状态核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "表达回收过程产生可交付的回收状态表示，关联原对象身份而不推断人员或舱体被新造。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "回收后对象角色"
+          ],
+          "output": "回收对象状态关系",
+          "original_reason": "缺回收状态与原对象身份关系表达。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "分别表达隔离对乘员和保全对样品的过程影响，把隔离后态和样品合格判据列未知，不从无输出推出消耗。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "回收后对象角色",
+            "回收对象状态关系"
+          ],
+          "output": "隔离保全过程关系",
+          "original_reason": "缺隔离及保全的影响语义与不消耗边界单项表达。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。"
+        }
+      ],
+      "semantic_review": "W1角色事实识别与W3身份状态证据边界核查可保留。W2只提取回收及隔离输入输出，不独立表达原对象身份关联的回收状态表示；W4结果检测接口不是隔离与样品保全的过程影响定义，不能补R2或R3。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W4"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "226aced4d1bd41dc",
+      "question_id": "V3-ADD-OPM-TEST-004",
+      "response_sha256": "38b2f254867bf503dd58ffee135a7fc1b5d085c1c4ea86047938f3476b0adbaa",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定乘员、样品、上升级和主飞行器的对象身份，区分组合关系与物质消耗",
+          "reference_quote": "识别样品、乘员、上升级和主飞行器的角色，区分显式端口与文字描述的对象关系。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "pred_output": "转移对象身份表",
+          "reference_output": "转移对象角色表",
+          "original_reason": "四类对象身份及组合/消耗区分形成角色边界。",
+          "cross_review_reason": "四项分别对应身份角色、转移后的组合而非消耗、弃置部分与保留样品的区分、存续身份证据核查。逐项功能完整且独占，保留四对。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "分析转移过程对乘员、样品和飞行器组合的影响，记录样品输出端口缺失不等于样品消失",
+          "reference_quote": "表达转移过程改变样品和乘员的所属或位置关系，样品没有独立输出不足以说明其被消耗。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象身份表"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象角色表"
+          ],
+          "pred_output": "转移对象影响记录",
+          "reference_output": "转移关系变化草案",
+          "original_reason": "转移影响所属组合且无输出不代表消失，转换关系一致。",
+          "cross_review_reason": "四项分别对应身份角色、转移后的组合而非消耗、弃置部分与保留样品的区分、存续身份证据核查。逐项功能完整且独占，保留四对。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "分析抛弃过程对上升级和剩余组合的影响，不把抛弃上升级当作抛弃样品",
+          "reference_quote": "表达抛弃过程改变飞行器组合关系，标记需确认转移后样品身份和位置才能区分保留物与抛弃部分。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象身份表",
+            "转移对象影响记录"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象角色表",
+            "转移关系变化草案"
+          ],
+          "pred_output": "抛弃对象影响记录",
+          "reference_output": "抛弃对象边界草案",
+          "original_reason": "抛弃对上升级和剩余组合的不同影响划分保留/抛弃部分。",
+          "cross_review_reason": "四项分别对应身份角色、转移后的组合而非消耗、弃置部分与保留样品的区分、存续身份证据核查。逐项功能完整且独占，保留四对。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W4",
+          "decision": "retain",
+          "pred_quote": "联合检查转移后到抛弃前的对象存续，提出需确认样品身份和组合边界的建模缺口",
+          "reference_quote": "联合核查两过程的对象存续与包含关系，列出缺失身份及状态证据，不声称转移或抛弃已经成功。",
+          "pred_inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象身份表",
+            "转移对象影响记录",
+            "抛弃对象影响记录"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象角色表",
+            "转移关系变化草案",
+            "抛弃对象边界草案"
+          ],
+          "pred_output": "转移抛弃对象一致性检查",
+          "reference_output": "转移抛弃概念核查",
+          "original_reason": "联合核查过程存续及身份组合缺口，输出概念一致性检查。",
+          "cross_review_reason": "四项分别对应身份角色、转移后的组合而非消耗、弃置部分与保留样品的区分、存续身份证据核查。逐项功能完整且独占，保留四对。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [],
+      "semantic_review": "四项分别对应身份角色、转移后的组合而非消耗、弃置部分与保留样品的区分、存续身份证据核查。逐项功能完整且独占，保留四对。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W4"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "45e8c78c2ff9dc5c",
+      "question_id": "V3-ADD-OPM-TEST-004",
+      "response_sha256": "f40e5c940f8ad827fe194cb5f0b796274ab65411ed4e4a3f16f7f7418b6ebc9d",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "解析 TransferCrewAndMaterials 行为事实，识别 currentStatus 与 samples 的输入角色及 postTransferVehicle 的输出角色，明确样品在转移过程中的输入状态。",
+          "inputs": [
+            "TransferCrewAndMaterials 读取 currentStatus 与 samples，输出 postTransferVehicle 的事实描述"
+          ],
+          "output": [
+            "样品在转移行为中的输入角色定义"
+          ],
+          "original_reason": "只解析转移样品端口角色，未形成四类对象关系边界，也未表达位置所属变化。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "解析 DiscardAscentStage 行为事实，识别 currentStatus 的输入角色及 finalVehicle 的输出角色，明确上升级抛弃后的系统状态。",
+          "inputs": [
+            "DiscardAscentStage 读取 currentStatus 输出 finalVehicle 的事实描述"
+          ],
+          "output": [
+            "上升级抛弃行为后的系统状态定义"
+          ],
+          "original_reason": "仅解析抛弃输入输出不能替代组合改变和样品保留边界。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "基于 W1 和 W2 的产出，构建样品对象在 TransferCrewAndMaterials 到 DiscardAscentStage 过程中的存续链，论证样品虽无独立输出端口但作为 postTransferVehicle 的组成部分持续存在，而非被消耗。",
+          "inputs": [
+            "样品在转移行为中的输入角色定义",
+            "上升级抛弃行为后的系统状态定义"
+          ],
+          "output": [
+            "样品与飞行器组合关系的存续逻辑模型"
+          ],
+          "original_reason": "断言样品必为postTransferVehicle组成并持续存在，与参考要求待证据确认的关系不同。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "综合 W3 的存续逻辑，定义从 samples 输入到 finalVehicle 输出过程中，样品对象身份在组合关系中的映射规则，消除无独立输出即消耗的误解。",
+          "inputs": [
+            "样品与飞行器组合关系的存续逻辑模型"
+          ],
+          "output": [
+            "转移与抛弃过程中的对象存续规划方案"
+          ],
+          "original_reason": "据既定存续论证定义映射，不是核查缺失身份状态证据，不能映射R4。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "识别样品、乘员、上升级和主飞行器的角色，区分显式端口与文字描述的对象关系。",
+          "inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "output": "转移对象角色表",
+          "original_reason": "无完整角色关系区分。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "表达转移过程改变样品和乘员的所属或位置关系，样品没有独立输出不足以说明其被消耗。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象角色表"
+          ],
+          "output": "转移关系变化草案",
+          "original_reason": "无待确认所属/位置转换表达。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "表达抛弃过程改变飞行器组合关系，标记需确认转移后样品身份和位置才能区分保留物与抛弃部分。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象角色表",
+            "转移关系变化草案"
+          ],
+          "output": "抛弃对象边界草案",
+          "original_reason": "无抛弃组合边界及位置身份待确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "联合核查两过程的对象存续与包含关系，列出缺失身份及状态证据，不声称转移或抛弃已经成功。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "转移对象角色表",
+            "转移关系变化草案",
+            "抛弃对象边界草案"
+          ],
+          "output": "转移抛弃概念核查",
+          "original_reason": "无保留证据缺口的联合核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。"
+        }
+      ],
+      "semantic_review": "转移输入角色、弃置状态、直接断言样品成为后态飞行器组成，再据断言映射身份，不等价证据受限的四对象角色、位置关系、弃置与保留待确认边界或存续核查。不能靠同类型与名称推出已证明存续，维持空映射。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "33c1d4863ec410d8",
+      "question_id": "V3-TEST-JPL-003",
+      "response_sha256": "4541cefaa8db98b7b5869a6701d4d31c291a2b02cd44d23bdf75b67b013d96f1",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定分离状态、观测证据和阶段放行条件，区分命令记录与结构断开",
+          "reference_quote": "定义级间连接与已分离的实际物理状态及控制边界，区分结构载荷与分离命令；把控制端无法判定时的“未知”单列为知识状态。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "pred_output": "分离状态需求",
+          "reference_output": "分离状态定义",
+          "original_reason": "区分结构断开和命令证据，形成实际分离及知识边界。",
+          "cross_review_reason": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "提出分离传感器、载荷观测和时序证据的获取方案，列出缺失阈值",
+          "reference_quote": "列出结构连接确认及载荷噪声判断所需观测，说明现有端口不能证明传感器已存在。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态需求"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态定义"
+          ],
+          "pred_output": "分离观测契约",
+          "reference_output": "分离观测证据需求",
+          "original_reason": "获取传感器载荷和时序证据，形成结构分离观测需求。",
+          "cross_review_reason": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "规划分离状态估计及未知处理，禁止仅凭命令记录更新状态",
+          "reference_quote": "规划利用观测推断分离知识的规则及冲突/噪声下的未知处理，禁止用命令替代确认。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态需求",
+            "分离观测契约"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态定义",
+            "分离观测证据需求"
+          ],
+          "pred_output": "分离估计规则",
+          "reference_output": "分离估计规则",
+          "original_reason": "基于观测契约规划估计及未知，禁止命令替代状态，核心估计转换相同。",
+          "cross_review_reason": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W4",
+          "decision": "retain",
+          "pred_quote": "将下一阶段放行绑定分离确认及估计可信度，规定未确认时的禁止放行",
+          "reference_quote": "定义后续推进须满足的可信分离目标及其他安全前提，阈值和等待时间保留待定。",
+          "pred_inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态需求",
+            "分离估计规则"
+          ],
+          "reference_inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态定义"
+          ],
+          "pred_output": "分离放行规则",
+          "reference_output": "级间放行目标",
+          "original_reason": "可信分离及估计可信度作为后续放行门槛，输出放行目标规则。",
+          "cross_review_reason": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "设计分离成功、失败、噪声和传感器缺失的核查场景，不宣称现有模型已满足",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离状态需求",
+            "分离观测契约",
+            "分离估计规则",
+            "分离放行规则"
+          ],
+          "output": "分离验证矩阵",
+          "original_reason": "成功失败噪声测试不是等待阻止推进及持续更新的控制计划。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。"
+        },
+        {
+          "side": "ref",
+          "id": "W5",
+          "quote": "依据分离估计和目标规划继续等待、阻止推进及异常复核，并持续更新状态知识。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "分离估计规则",
+            "级间放行目标"
+          ],
+          "output": "分离控制与放行计划",
+          "original_reason": "缺依据估计目标组织等待复核与状态反馈的控制工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。"
+        }
+      ],
+      "semantic_review": "状态未知边界、观测噪声、证据估计、可信分离后许可目标对应R1至R4，原四对成立。W5成功失败噪声测试是验证而非等待阻断复查反馈控制，不补R5。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        },
+        {
+          "pred_id": "W4",
+          "ref_id": "W4"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "63f39c0ff3dd9786",
+      "question_id": "HYB-OLD-T2-NEW-002",
+      "response_sha256": "4387dc6253bc3d829d02097a7a7c8188c846a699be8461db1982810c625563ad",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "界定配送目标、利益相关者和使用场景边界，列出待确认需求来源",
+          "reference_quote": "规划向委托方确认配送服务的参与者、交付对象、起止边界和期望结果；记录未确定之处，不自行指定返航等成功条件",
+          "pred_inputs": [
+            "题面给出的任务目标与已知条件"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求"
+          ],
+          "pred_output": "场景需求边界",
+          "reference_output": "参与者与服务目标确认计划",
+          "original_reason": "配送目标、参与者和场景边界及未确认需求形成服务目标确认计划。",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "规划场景信息收集与确认方式，区分已有记录、待访谈和待观察内容",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "场景需求边界"
+          ],
+          "output": "场景证据计划",
+          "original_reason": "一般访谈观察证据计划未定义正常异常触发前提结果。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "设计场景对象、状态变化及环境作用的信息记录方案，不预设具体部件或接口",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "场景需求边界",
+            "场景证据计划"
+          ],
+          "output": "场景对象关系草案",
+          "original_reason": "对象状态信息记录不等于正常异常场景澄清。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "将场景目标映射到可核查的需求条目，并安排遗漏与冲突审查",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "场景需求边界",
+            "场景对象关系草案"
+          ],
+          "output": "场景需求追踪",
+          "original_reason": "目标到需求条目及冲突检查不是需求到完成证据和验收责任。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "制定场景核查与需求确认的交付物及评审条件，未获证据的条目保持待确认",
+          "inputs": [
+            "题面给出的任务目标与已知条件",
+            "场景证据计划",
+            "场景对象关系草案",
+            "场景需求追踪"
+          ],
+          "output": "场景确认计划",
+          "original_reason": "交付物评审条件未建立需求-完成证据-验收责任的对应。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "根据待确认的服务目标安排正常配送、异常中断及责任边界的场景梳理，列出每类场景需要问清的触发、前提和结果",
+          "inputs": [
+            "题面自然语言需求",
+            "参与者与服务目标确认计划"
+          ],
+          "output": "需求场景澄清方案",
+          "original_reason": "缺正常异常场景触发前提结果整理。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "规划把确认后的服务需求对应到场景完成证据与验收责任，未确认的成功条件不得当成现成结论",
+          "inputs": [
+            "题面自然语言需求",
+            "参与者与服务目标确认计划",
+            "需求场景澄清方案"
+          ],
+          "output": "场景验收追踪方案",
+          "original_reason": "缺服务需求到场景完成证据及验收责任追踪。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。"
+        }
+      ],
+      "semantic_review": "参与者、配送目标和场景边界对应R1。一般资料收集或对象状态记录不等于正常异常中断责任场景的触发前提结果澄清；目标追踪与评审条件亦未建立完成证据和验收责任的对应，R2、R3不增配。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "7b38653553fd053e",
+      "question_id": "HYB-OLD-T2-NEW-014",
+      "response_sha256": "3334b1d8ad94eec6f8d9fbc781f47838b3f5db8d1efc871f357fdf2b81144807",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "梳理现有无人机系统记录的结构与内容",
+          "reference_quote": "规划盘点或请求建立可支持需求的设计、决策与验证记录，区分已有证据和待产生材料",
+          "pred_inputs": [
+            "现有无人机系统记录 (如有)",
+            "系统架构文档 (如有)"
+          ],
+          "reference_inputs": [
+            "题面自然语言需求"
+          ],
+          "pred_output": [
+            "系统记录资产清单"
+          ],
+          "reference_output": "系统记录获取计划",
+          "original_reason": "盘点现有系统架构记录并保留如有边界，输出系统记录资产获取清单，核心证据盘点等价。",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "识别并收集无人机系统的高层业务需求与约束条件",
+          "inputs": [
+            "项目章程",
+            "利益相关者访谈记录",
+            "行业法规与标准文档"
+          ],
+          "output": [
+            "高层需求清单 (草案)"
+          ],
+          "original_reason": "高层业务需求收集未明确身份版本批准状态。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "确认并细化无人机系统功能需求与非功能需求",
+          "inputs": [
+            "高层需求清单 (草案)",
+            "现有无人机系统记录 (如有)"
+          ],
+          "output": [
+            "详细需求规格说明书"
+          ],
+          "original_reason": "功能非功能细化不是身份版本及批准待决区分。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "定义需求与系统记录之间的追踪映射规则",
+          "inputs": [
+            "详细需求规格说明书",
+            "系统记录资产清单"
+          ],
+          "output": [
+            "需求 - 记录追踪映射矩阵"
+          ],
+          "original_reason": "映射规则矩阵无版本维护与孤立无据失效检查，不完整R3。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "建立 SysML v2 模型中的需求元素与系统记录元素的关联关系",
+          "inputs": [
+            "需求 - 记录追踪映射矩阵",
+            "SysML v2 建模环境配置"
+          ],
+          "output": [
+            "包含追踪关系的 SysML v2 模型结构定义"
+          ],
+          "original_reason": "模型中建立关联不是关联维护及变更证据检查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "规划确认无人机需求的来源、身份和版本，分开批准需求与未决需求",
+          "inputs": [
+            "题面自然语言需求"
+          ],
+          "output": "需求身份确认计划",
+          "original_reason": "缺需求身份版本批准状态确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "设计需求到记录的关联及版本维护方式，检查孤立需求、无依据关联和变更后证据失效",
+          "inputs": [
+            "题面自然语言需求",
+            "需求身份确认计划",
+            "系统记录获取计划"
+          ],
+          "output": "需求记录追踪维护方案",
+          "original_reason": "缺版本维护与变更失效核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。"
+        }
+      ],
+      "semantic_review": "W3盘点现有系统和架构记录，输出记录资产清单，对应R2核心盘点功能；不将如有误解为已经有记录。W1/W2是需求采集细化而非身份版本批准状态确认。W4/W5仅建立追踪关联，没有版本维护及孤立无依据失效检查，不能补R3。",
+      "near_match_reconsideration": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W2",
+          "pred_quote": "梳理现有无人机系统记录的结构与内容",
+          "reference_quote": "规划盘点或请求建立可支持需求的设计、决策与验证记录，区分已有证据和待产生材料",
+          "pred_inputs": [
+            "现有无人机系统记录 (如有)",
+            "系统架构文档 (如有)"
+          ],
+          "pred_output": [
+            "系统记录资产清单"
+          ],
+          "recommendation": "建议保留：已有记录盘点是参考“盘点或请求建立”的明确可选实现，结构内容资产清单承担记录获取基础的信息功能。",
+          "alternative_interpretation": "缺少明确列出待产生决策验证记录，属于范围较窄；不因未逐项复述参考就删除已有盘点功能。",
+          "apply_change": false
+        }
+      ],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W2"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W2",
+          "pred_quote": "梳理现有无人机系统记录的结构与内容",
+          "reference_quote": "规划盘点或请求建立可支持需求的设计、决策与验证记录，区分已有证据和待产生材料",
+          "pred_inputs": [
+            "现有无人机系统记录 (如有)",
+            "系统架构文档 (如有)"
+          ],
+          "pred_output": [
+            "系统记录资产清单"
+          ],
+          "recommendation": "建议保留：已有记录盘点是参考“盘点或请求建立”的明确可选实现，结构内容资产清单承担记录获取基础的信息功能。",
+          "alternative_interpretation": "缺少明确列出待产生决策验证记录，属于范围较窄；不因未逐项复述参考就删除已有盘点功能。",
+          "apply_change": false
+        }
+      ]
+    },
+    {
+      "answer_id": "da1c314fe9a54cd9",
+      "question_id": "V3ADD-PBSE-TEST-012",
+      "response_sha256": "7ea7af939cb6aa985d95aa415e302c84f7b1727d09763e1c47f96c7bc67b0ad9",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "解析现有模型事实，提取Data Packet、Thermal Data Packet及packet1/2/3的结构定义与重定义关系",
+          "reference_quote": "以材料的共有头、Thermal字段和局部special data区分公共定义层与实例扩展层。",
+          "pred_inputs": [
+            "材料定义Data Packet的主头包含版本号、标识和数据长度",
+            "Thermal Data Packet特化它，次头有时间戳与遥测类型，用户数据有timestamp和temperature",
+            "packet1、packet2为Thermal Data Packet",
+            "packet3重定义数据域并增加special data"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求"
+          ],
+          "pred_output": [
+            "现有数据包结构解析报告"
+          ],
+          "reference_output": "资产层次界限",
+          "original_reason": "解析继承重定义与实例字段结构，区分公共与实例层次，信息功能相同。",
+          "cross_review_reason": "模型结构继承重定义层次、双项目语义需求证据采集、据证据比较公共化冲突三项直接对应R1至R3。W4命名空间等扩展策略没有公共版本变更和实例回溯及不能统一时保留局部的决策流程，R4不匹配。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "收集并形式化两个项目中关于同名称专用字段的业务需求与语义描述",
+          "reference_quote": "要求两项目分别登记专用字段语义、类型和用途的证据，对尚未提供内容保留待收集项。",
+          "pred_inputs": [
+            "本题设定两个项目分别对用户数据扩展提出相同名称但不同含义的专用字段"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求",
+            "资产层次界限"
+          ],
+          "pred_output": [
+            "双项目专用字段语义需求规格书"
+          ],
+          "reference_output": "跨项目字段证据要求",
+          "original_reason": "分别采集两项目同名字段业务语义需求，形成字段证据规格，核心采集等价。",
+          "cross_review_reason": "模型结构继承重定义层次、双项目语义需求证据采集、据证据比较公共化冲突三项直接对应R1至R3。W4命名空间等扩展策略没有公共版本变更和实例回溯及不能统一时保留局部的决策流程，R4不匹配。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "对比分析双项目专用字段的语义差异，评估其作为公共变化点的可行性与命名冲突风险",
+          "reference_quote": "根据证据要求规划公共变化点候选的比较与冲突判定，不按同名自动合并。",
+          "pred_inputs": [
+            "现有数据包结构解析报告",
+            "双项目专用字段语义需求规格书"
+          ],
+          "reference_inputs": [
+            "题面模型事实与委托要求",
+            "资产层次界限",
+            "跨项目字段证据要求"
+          ],
+          "pred_output": [
+            "语义差异分析与公共化评估结论"
+          ],
+          "reference_output": "变化点提升评估方案",
+          "original_reason": "根据结构和两项目证据比较语义差异与公共化冲突，功能直接等价。",
+          "cross_review_reason": "模型结构继承重定义层次、双项目语义需求证据采集、据证据比较公共化冲突三项直接对应R1至R3。W4命名空间等扩展策略没有公共版本变更和实例回溯及不能统一时保留局部的决策流程，R4不匹配。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "基于评估结论，规划遥测公共模式的用户数据扩展策略（如引入命名空间、类型约束或重定义规则）",
+          "inputs": [
+            "语义差异分析与公共化评估结论"
+          ],
+          "output": [
+            "遥测公共模式扩展规划方案"
+          ],
+          "original_reason": "扩展策略设计不含公共版本变更和实例回溯，非R4治理决策流程。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "模型结构继承重定义层次、双项目语义需求证据采集、据证据比较公共化冲突三项直接对应R1至R3。W4命名空间等扩展策略没有公共版本变更和实例回溯及不能统一时保留局部的决策流程，R4不匹配。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "提出评估后公共版本变更及实例配置回溯工作；无法统一语义时保留各自局部定义。",
+          "inputs": [
+            "题面模型事实与委托要求",
+            "变化点提升评估方案"
+          ],
+          "output": "模式提升决策流程",
+          "original_reason": "无版本回溯及不统一时局部保留决策工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "模型结构继承重定义层次、双项目语义需求证据采集、据证据比较公共化冲突三项直接对应R1至R3。W4命名空间等扩展策略没有公共版本变更和实例回溯及不能统一时保留局部的决策流程，R4不匹配。"
+        }
+      ],
+      "semantic_review": "模型结构继承重定义层次、双项目语义需求证据采集、据证据比较公共化冲突三项直接对应R1至R3。W4命名空间等扩展策略没有公共版本变更和实例回溯及不能统一时保留局部的决策流程，R4不匹配。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        },
+        {
+          "pred_id": "W2",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "db6f9cca200550ed",
+      "question_id": "V4-NL-TEST-ARCADIA-001",
+      "response_sha256": "25c1cb2cb0f53ad95ee38b06d6bd3aa151d917285641e7d74cbd9e92b3fcc51c",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1",
+          "decision": "retain",
+          "pred_quote": "梳理现有避暑点运营现状、居民痛点及目标场景，明确‘集中协调’与‘相互转介’两种方案的业务边界与核心差异",
+          "reference_quote": "确定开放信息、接待可用性和关闭后转介的服务需求，列出容量及交通等待决条件。",
+          "pred_inputs": [
+            "社区高温天避暑点运营现状描述",
+            "居民到达前知情与临时关闭替代需求说明"
+          ],
+          "reference_inputs": [
+            "题面需求与已知条件"
+          ],
+          "pred_output": [
+            "避暑点运营现状与需求差距分析报告",
+            "两种组织方案的业务场景定义"
+          ],
+          "reference_output": "避暑服务目标",
+          "original_reason": "以居民到达前知情和关闭替代需求分析服务差距，形成服务目标边界。",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "构建‘街道集中协调’方案的组织行为模型，定义街道、物业、志愿者及居民的角色、责任与信息交互流程",
+          "inputs": [
+            "两种组织方案的业务场景定义"
+          ],
+          "output": [
+            "集中协调方案组织行为模型（含角色与责任）",
+            "集中协调方案信息流转逻辑图"
+          ],
+          "original_reason": "只为集中方案建模，而R2要求两方案职责分配，不能与P3合并。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "构建‘服务点相互转介’方案的组织行为模型，定义各服务点间的对等交互机制、责任边界与信息同步规则",
+          "inputs": [
+            "两种组织方案的业务场景定义"
+          ],
+          "output": [
+            "相互转介方案组织行为模型（含角色与责任）",
+            "相互转介方案信息流转逻辑图"
+          ],
+          "original_reason": "只为转介方案建模，不能单独等价两方案分配或交换推导。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "对比分析两种方案在信息衔接效率、责任归属清晰度及异常处理（如满员、临时关闭）机制上的差异",
+          "inputs": [
+            "集中协调方案信息流转逻辑图",
+            "相互转介方案信息流转逻辑图",
+            "集中协调方案组织行为模型（含角色与责任）",
+            "相互转介方案组织行为模型（含角色与责任）"
+          ],
+          "output": [
+            "两种组织方案对比分析报告",
+            "信息与责任衔接机制差异说明"
+          ],
+          "original_reason": "一般比较含满员或关闭例子，未以关闭且邻点满员组合场景检查协调负担，非R4完整核心。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "识别并列出模型中尚未确定的关键参数（容量、开放阈值、交通安排），标记为待确认项",
+          "inputs": [
+            "集中协调方案组织行为模型（含角色与责任）",
+            "相互转介方案组织行为模型（含角色与责任）"
+          ],
+          "output": [
+            "未确定参数清单（待确认项）"
+          ],
+          "original_reason": "仅未定参数清单不是服务目标工作，R1已由P1匹配。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "分别为集中协调与点间转介分配开放通知、满员通报和替代地点查询职责。",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑服务目标"
+          ],
+          "output": "避暑协作方案",
+          "original_reason": "两方案责任被拆成两项，不允许多对一。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "从两方案推导可用信息发布、关闭通知及转介确认的交换要求，区分电话可联系与已有统一通报。",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑协作方案"
+          ],
+          "output": "避暑信息交接",
+          "original_reason": "无基于两方案的通知转介交换需求单项工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "以临时关闭且邻点满员的场景审查方案，比较责任可追溯性与协调负担，保留未定容量。",
+          "inputs": [
+            "题面需求与已知条件",
+            "避暑服务目标",
+            "避暑协作方案",
+            "避暑信息交接"
+          ],
+          "output": "避暑方案评审",
+          "original_reason": "无组合失败情境的方案审查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。"
+        }
+      ],
+      "semantic_review": "W1的需求差距和居民事先知情及关闭替代输入形成服务目标，保留R1。W2和W3各自只建一种组织方式，不能合并占据要求两方案职责分配的R2。W4一般满员关闭比较未具体形成临时关闭且邻点满员联合审查；W5待定参数不是其替代品。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W1"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "da102ce605783ac3",
+      "question_id": "V3-TEST-JPL-004",
+      "response_sha256": "bd7da62e17bfb6a5d0a9a75b30b16fbb89bb0a7d9375221d496e0364abad7c99",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "original_match_reviews": [],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W1",
+          "quote": "解析现有服务舱与指令舱接口定义，提取UmbilicalPort提供的生命保障流、电力及控制信息规范",
+          "inputs": [
+            "服务舱接口定义文档",
+            "指令舱需求规格书"
+          ],
+          "output": [
+            "现有接口能力清单"
+          ],
+          "original_reason": "既有接口能力提取不定义环境与供给影响关系。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "定义返航阶段舱内可居住状态的关键指标（如温度、气压、CO2浓度）及人员安全阈值",
+          "inputs": [
+            "任务操作手册",
+            "人体工程学与生存标准"
+          ],
+          "output": [
+            "可居住状态定义与阈值规范"
+          ],
+          "original_reason": "指标阈值定义缺证据不足的保护目标，不等价R4。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "识别环境观测能力缺口，分析传感器失效模式及数据置信度需求",
+          "inputs": [
+            "现有传感器配置单",
+            "可居住状态定义与阈值规范"
+          ],
+          "output": [
+            "环境观测能力缺口报告"
+          ],
+          "original_reason": "环境传感失效与置信度缺口仅部分覆盖R2环境及供给观测需求。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "pred",
+          "id": "W4",
+          "quote": "界定状态估计能力缺口，分析从供给接口数据推导舱内实际状态的逻辑缺失",
+          "inputs": [
+            "现有接口能力清单",
+            "可居住状态定义与阈值规范"
+          ],
+          "output": [
+            "状态估计能力缺口报告"
+          ],
+          "original_reason": "估计能力缺口分析未规划估计与未知表达规则，非R3知识规范。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "pred",
+          "id": "W5",
+          "quote": "界定控制能力缺口，分析阀门调节及应急维持机制的缺失",
+          "inputs": [
+            "现有接口能力清单",
+            "环境观测能力缺口报告",
+            "状态估计能力缺口报告"
+          ],
+          "output": [
+            "控制能力缺口报告"
+          ],
+          "original_reason": "控制能力缺口报告不提出基于知识目标的调节告警人员处置反馈计划。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "pred",
+          "id": "W6",
+          "quote": "综合所有缺口报告，构建返航监控与维持系统的架构依赖关系图",
+          "inputs": [
+            "环境观测能力缺口报告",
+            "状态估计能力缺口报告",
+            "控制能力缺口报告"
+          ],
+          "output": [
+            "返航监控维持系统架构依赖图"
+          ],
+          "original_reason": "综合架构依赖图无对应参考工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "定义舱内环境状态与供给状态的影响关系，明确指令舱被控环境和供给控制能力的边界。",
+          "inputs": [
+            "题面给出的模型事实与新增委托"
+          ],
+          "output": "舱内状态关系",
+          "original_reason": "无环境-供给状态影响定义。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "ref",
+          "id": "W2",
+          "quote": "列出环境和生命保障供给的观测需求、有效性及失效标志，区分已知接口与待设计传感能力。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "舱内状态关系"
+          ],
+          "output": "舱内观测需求",
+          "original_reason": "缺环境及供给联合观测有效性需求。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "规划环境状态估计与未知状态表达，供给存在不能直接推出舱内环境合格。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "舱内状态关系",
+            "舱内观测需求"
+          ],
+          "output": "环境知识规范",
+          "original_reason": "缺环境知识及未知表达规划。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "整理可居住安全目标及估计不足时的保护目标，阈值和执行能力由后续证据确认。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "舱内状态关系"
+          ],
+          "output": "居住安全目标",
+          "original_reason": "缺估计不足保护目标。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        },
+        {
+          "side": "ref",
+          "id": "W5",
+          "quote": "根据环境知识与安全目标规划供给调节请求、告警和人员处置，并要求执行效果反馈。",
+          "inputs": [
+            "题面给出的模型事实与新增委托",
+            "环境知识规范",
+            "居住安全目标"
+          ],
+          "output": "环境维持控制计划",
+          "original_reason": "缺控制执行及反馈计划。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。"
+        }
+      ],
+      "semantic_review": "接口提取不同于供给影响舱内环境的状态关系；指标阈值缺估计不足保护目标；环境传感缺口未覆盖供给联合观测；估计逻辑缺口不等于未知状态表达规范；控制缺口没有基于知识目标的动作及效果反馈。综合依赖图亦无对应参考工作，空映射可保留。",
+      "near_match_reconsideration": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W2",
+          "pred_quote": "识别环境观测能力缺口，分析传感器失效模式及数据置信度需求",
+          "reference_quote": "列出环境和生命保障供给的观测需求、有效性及失效标志，区分已知接口与待设计传感能力。",
+          "pred_inputs": [
+            "现有传感器配置单",
+            "可居住状态定义与阈值规范"
+          ],
+          "pred_output": [
+            "环境观测能力缺口报告"
+          ],
+          "recommendation": "不建议增加：环境观测有效性分析相关，但缺供给观测需求和既有接口/待设计能力的联合界定。",
+          "alternative_interpretation": "若只把观测缺口分析看作参考唯一核心可增加；需统一说明为何供给与接口边界不再为核心。",
+          "apply_change": false
+        }
+      ],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": [
+        {
+          "pred_id": "W3",
+          "ref_id": "W2",
+          "pred_quote": "识别环境观测能力缺口，分析传感器失效模式及数据置信度需求",
+          "reference_quote": "列出环境和生命保障供给的观测需求、有效性及失效标志，区分已知接口与待设计传感能力。",
+          "pred_inputs": [
+            "现有传感器配置单",
+            "可居住状态定义与阈值规范"
+          ],
+          "pred_output": [
+            "环境观测能力缺口报告"
+          ],
+          "recommendation": "不建议增加：环境观测有效性分析相关，但缺供给观测需求和既有接口/待设计能力的联合界定。",
+          "alternative_interpretation": "若只把观测缺口分析看作参考唯一核心可增加；需统一说明为何供给与接口边界不再为核心。",
+          "apply_change": false
+        }
+      ]
+    },
+    {
+      "answer_id": "7d0bd365e92f65bf",
+      "question_id": "V3-ADD-ARCADIA-TEST-001",
+      "response_sha256": "4c0499e75994dc26ddb1e3e5ed87431ce8c65a4289ad436a0973f998a2827f56",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "解析给定模型事实，提取Spacecraft、GroundSupportSystem及Crew承担的功能及其输入输出数据流",
+          "reference_quote": "按模型将三类功能对应Spacecraft、GroundSupportSystem和Crew，记录可能共享的状态信息和责任边界。",
+          "pred_inputs": [
+            "模型材料事实：Spacecraft承担ExecuteDescentBurn，GroundSupportSystem承担MonitorDescent，Crew承担ManuallyPilotLander",
+            "模型材料事实：三项功能读取VehicleStatus，分别输出descentStatus、monitoredStatus、pilotedStatus",
+            "模型材料事实：监测说明涉及高度速度，人工驾驶说明涉及避障",
+            "模型材料事实：无指挥权转移和遥测交换绑定"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "降落功能需求"
+          ],
+          "pred_output": [
+            "功能-数据流映射表",
+            "现有接口与约束清单"
+          ],
+          "reference_output": "降落逻辑分配",
+          "original_reason": "提取三承担者功能与输入输出，形成实际功能责任和共享状态分配映射。",
+          "cross_review_reason": "W1已把三个承担者、功能与状态信息对应，映射R2；W3定位交换指挥权权限缺口，映射R3。W2协同时序方案既不单独定义三功能需要与决策执行边界，也不是正常与人工避障场景的架构确认，不补R1或R4。",
+          "quoted_evidence_valid": true
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3",
+          "decision": "retain",
+          "pred_quote": "对比逻辑协同方案与现有接口约束，定位数据交换、指挥权转移及权限控制方面的缺口",
+          "reference_quote": "提出监测信息、人工指令和执行反馈需要协商的交换及指挥权转移问题，不把同类型输入当成已有连线。",
+          "pred_inputs": [
+            "逻辑协同交互方案",
+            "现有接口与约束清单"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "降落逻辑分配"
+          ],
+          "pred_output": [
+            "接口与权限缺口分析报告"
+          ],
+          "reference_output": "降落协同接口问题",
+          "original_reason": "由协同方案定位交换指挥权权限缺口，输出需要协商的协同接口问题。",
+          "cross_review_reason": "W1已把三个承担者、功能与状态信息对应，映射R2；W3定位交换指挥权权限缺口，映射R3。W2协同时序方案既不单独定义三功能需要与决策执行边界，也不是正常与人工避障场景的架构确认，不补R1或R4。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "基于功能映射表，构建降落期间自动推力、地面监测与人工避障的逻辑协同时序与交互逻辑",
+          "inputs": [
+            "功能-数据流映射表",
+            "现有接口与约束清单"
+          ],
+          "output": [
+            "逻辑协同交互方案"
+          ],
+          "original_reason": "构建协同时序是设计工作，不等价界定功能需要，也不是正常/避障场景架构确认。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1已把三个承担者、功能与状态信息对应，映射R2；W3定位交换指挥权权限缺口，映射R3。W2协同时序方案既不单独定义三功能需要与决策执行边界，也不是正常与人工避障场景的架构确认，不补R1或R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "界定受控下降、地面态势监视和降落期间人工避障三种功能需要，区分决策与执行。",
+          "inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "output": "降落功能需求",
+          "original_reason": "无独立区分三类需要与决策执行的需求界定。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1已把三个承担者、功能与状态信息对应，映射R2；W3定位交换指挥权权限缺口，映射R3。W2协同时序方案既不单独定义三功能需要与决策执行边界，也不是正常与人工避障场景的架构确认，不补R1或R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "对照降落需求拟定正常下降与人工避障场景的架构确认工作，检查功能分配和接口遗漏，不预设权限已解决。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "降落功能需求",
+            "降落逻辑分配",
+            "降落协同接口问题"
+          ],
+          "output": "降落架构确认计划",
+          "original_reason": "无正常及人工避障场景确认工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1已把三个承担者、功能与状态信息对应，映射R2；W3定位交换指挥权权限缺口，映射R3。W2协同时序方案既不单独定义三功能需要与决策执行边界，也不是正常与人工避障场景的架构确认，不补R1或R4。"
+        }
+      ],
+      "semantic_review": "W1已把三个承担者、功能与状态信息对应，映射R2；W3定位交换指挥权权限缺口，映射R3。W2协同时序方案既不单独定义三功能需要与决策执行边界，也不是正常与人工避障场景的架构确认，不补R1或R4。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W2"
+        },
+        {
+          "pred_id": "W3",
+          "ref_id": "W3"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    },
+    {
+      "answer_id": "a33641915e9edc12",
+      "question_id": "V3-ADD-OPM-TEST-001",
+      "response_sha256": "b8fa960998f2a9eed6e5313f5c2df26b796275e7e515dd49857401189200fba2",
+      "response_hash_verified": true,
+      "mapping_response_hash_verified": true,
+      "parse_status": "ok",
+      "format_issues": [],
+      "predicted_work_ids": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "reference_work_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "original_match_reviews": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W2",
+          "decision": "retain",
+          "pred_quote": "分析 RetrieveVehicleAndCrew 过程，识别 recoveredCrew 和 recoveredVehicle 作为 CrewStatus 和 VehicleStatus 类型对象的身份来源及状态边界",
+          "reference_quote": "表达回收过程产生可交付的回收状态表示，关联原对象身份而不推断人员或舱体被新造。",
+          "pred_inputs": [
+            "RetrieveVehicleAndCrew 输出 recoveredCrew:CrewStatus 及 recoveredVehicle:VehicleStatus"
+          ],
+          "reference_inputs": [
+            "题面给定模型事实与任务要求",
+            "回收后对象角色"
+          ],
+          "pred_output": [
+            "RetrieveVehicleAndCrew 对象身份与状态边界定义"
+          ],
+          "reference_output": "回收对象状态关系",
+          "original_reason": "分析回收状态表示的身份来源和状态边界，建立原对象与回收表示关系。",
+          "cross_review_reason": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。",
+          "quoted_evidence_valid": true
+        }
+      ],
+      "unmatched_reviews": [
+        {
+          "side": "pred",
+          "id": "W2",
+          "quote": "分析 ExecuteQuarantine 过程，基于读取 crew:CrewStatus 且无输出端口的事实，界定乘员对象在隔离过程中的身份保持与状态转换边界，明确无输出不代表对象消耗",
+          "inputs": [
+            "ExecuteQuarantine 读取 crew:CrewStatus 且没有输出端口",
+            "RetrieveVehicleAndCrew 对象身份与状态边界定义"
+          ],
+          "output": [
+            "ExecuteQuarantine 对象身份保持与状态边界定义"
+          ],
+          "original_reason": "只覆盖隔离，参考R3还要求保全样品，禁止与P3合并。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。"
+        },
+        {
+          "side": "pred",
+          "id": "W3",
+          "quote": "分析 SecureReturnedSamples 过程，界定 samples 到 finalSamples 的 LunarSamples 类型对象身份映射，明确 finalSamples 仅表示状态变更而非检测合格结论",
+          "inputs": [
+            "SecureReturnedSamples 读取 samples 并输出 finalSamples，类型均 LunarSamples",
+            "材料没有隔离完成状态或样品检测结果"
+          ],
+          "output": [
+            "SecureReturnedSamples 对象身份映射与状态边界定义"
+          ],
+          "original_reason": "只覆盖样品保全，不能独立代表隔离及保全过程关系，也不是全体过程核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W1",
+          "quote": "区分乘员状态、飞行器状态和月球样品对象，列出现有输入输出及隔离功能无输出的事实。",
+          "inputs": [
+            "题面给定模型事实与任务要求"
+          ],
+          "output": "回收后对象角色",
+          "original_reason": "三类对象角色被分散而无单项总体区分。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W3",
+          "quote": "分别表达隔离对乘员和保全对样品的过程影响，把隔离后态和样品合格判据列未知，不从无输出推出消耗。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "回收后对象角色",
+            "回收对象状态关系"
+          ],
+          "output": "隔离保全过程关系",
+          "original_reason": "隔离与保全被拆分，单项均未完成参考合并工作。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。"
+        },
+        {
+          "side": "ref",
+          "id": "W4",
+          "quote": "核查各过程对象角色与命名前后态是否越过证据边界，形成身份及状态确认清单。",
+          "inputs": [
+            "题面给定模型事实与任务要求",
+            "回收后对象角色",
+            "回收对象状态关系",
+            "隔离保全过程关系"
+          ],
+          "output": "回收后语义检查",
+          "original_reason": "无统一角色及命名前后态证据边界核查。",
+          "cross_review_decision": "retain_unmatched",
+          "cross_review_reason": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。"
+        }
+      ],
+      "semantic_review": "W1回收状态表示身份来源与边界对应R2。W2只覆盖隔离，W3只覆盖样品保全，两者不允许合并成要求分别表达两过程影响的R3。三类角色盘点和跨过程证据边界核查也不能靠三项局部分析拼得R1或R4。",
+      "near_match_reconsideration": [],
+      "suggested_additions": [],
+      "suggested_deletions": [],
+      "suggested_replacements": [],
+      "recommended_pairs": [
+        {
+          "pred_id": "W1",
+          "ref_id": "W2"
+        }
+      ],
+      "one_to_one_valid": true,
+      "all_endpoints_valid": true,
+      "ambiguities": []
+    }
+  ],
+  "summary": {
+    "answers": 28,
+    "retained_pairs": 48,
+    "suggested_additions": 0,
+    "suggested_deletions": 0,
+    "suggested_replacements": 0,
+    "one_to_one_conflicts": 0,
+    "boundary_cases": 5,
+    "conclusion": "未发现必须增删改的确定性映射错误。5处近邻/范围边界均列原句与替代解释；当前建议维持，不把待裁决宽口径默认为新增匹配。"
+  }
+}

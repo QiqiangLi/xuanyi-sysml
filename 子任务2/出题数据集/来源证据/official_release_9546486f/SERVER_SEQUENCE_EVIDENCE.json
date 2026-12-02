@@ -1,0 +1,196 @@
+{
+  "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+  "license": "EPL-2.0",
+  "files": [
+    {
+      "path": "sysml/src/examples/Interaction Sequencing Examples/ServerSequenceModel.sysml",
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceModel.sysml",
+      "sha256": "32d2847af1ee7eae4e1eba8431673e54e469cd893f9b9a7d8fcb56cdb404ff88",
+      "git_blob": "1ddd03fe6655e48c4ec4eef3cbd47a226450dcbb",
+      "bytes": 1028,
+      "line_count": 42,
+      "notable_lines": [
+        {
+          "line": 23,
+          "text": "event occurrence publish_source_event;"
+        },
+        {
+          "line": 26,
+          "text": "message publish_message from producer.publish_source_event to server.publish_target_event;"
+        },
+        {
+          "line": 29,
+          "text": "event occurrence subscribe_target_event;"
+        },
+        {
+          "line": 30,
+          "text": "then event occurrence publish_target_event;"
+        },
+        {
+          "line": 31,
+          "text": "then event occurrence deliver_source_event;"
+        },
+        {
+          "line": 34,
+          "text": "message subscribe_message from consumer.subscribe_source_event to server.subscribe_target_event;"
+        },
+        {
+          "line": 35,
+          "text": "message deliver_message from server.deliver_source_event to consumer.deliver_target_event;"
+        },
+        {
+          "line": 38,
+          "text": "event occurrence subscribe_source_event;"
+        },
+        {
+          "line": 39,
+          "text": "then event occurrence deliver_target_event;"
+        }
+      ]
+    },
+    {
+      "path": "sysml/src/examples/Interaction Sequencing Examples/ServerSequenceModelOutside.sysml",
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceModelOutside.sysml",
+      "sha256": "9e77acbd7479aabaf309f0f5e01cada6859b38b582dec5335fd6d707f1a9e6bd",
+      "git_blob": "6e205fac3410f940fb1b394721cf53eb9032fa56",
+      "bytes": 714,
+      "line_count": 20,
+      "notable_lines": [
+        {
+          "line": 10,
+          "text": "event occurrence :>> subscribe_target_event = subscribe_message.done;"
+        },
+        {
+          "line": 11,
+          "text": "then event occurrence :>> publish_target_event = publish_message.done;"
+        },
+        {
+          "line": 12,
+          "text": "then event occurrence :>> deliver_source_event = deliver_message.start;"
+        },
+        {
+          "line": 16,
+          "text": "event occurrence :>> subscribe_source_event = subscribe_message.start;"
+        },
+        {
+          "line": 17,
+          "text": "then event occurrence :>> deliver_target_event = deliver_message.done;"
+        }
+      ]
+    },
+    {
+      "path": "sysml/src/examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-2.sysml",
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceOutsideRealization-2.sysml",
+      "sha256": "1c66e402fab39f0825b6b55f6ce2fcf346dfdbdf92a395cee45cb3fc91692145",
+      "git_blob": "95a3f0e8879d0fc71d7410b77f05f0abb8440f4e",
+      "bytes": 3259,
+      "line_count": 97,
+      "notable_lines": [
+        {
+          "line": 18,
+          "text": ":>> incomingTransferSort = Occurrences::earlierFirstIncomingTransferSort;"
+        },
+        {
+          "line": 32,
+          "text": ":>> incomingTransferSort = Occurrences::earlierFirstIncomingTransferSort;"
+        },
+        {
+          "line": 57,
+          "text": ":>> incomingTransferSort = Occurrences::earlierFirstIncomingTransferSort;"
+        },
+        {
+          "line": 69,
+          "text": "part realization_2 : PubSubSequence {"
+        },
+        {
+          "line": 93,
+          "text": "bind consumer_2.consumerBehavior.delivery.acceptedMessage = subscribe_message;"
+        },
+        {
+          "line": 94,
+          "text": "bind server_2.serverBehavior.subscribing.accepter.acceptedMessage = subscribe_message;"
+        }
+      ]
+    },
+    {
+      "path": "sysml/src/examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-3.sysml",
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceOutsideRealization-3.sysml",
+      "sha256": "9c0f256fd896b3e14e4641677b6c0090dc59336d3649be8d4996a5712767868d",
+      "git_blob": "e5313a4f54faf8e59d3f9dc3419d3729902152e8",
+      "bytes": 5158,
+      "line_count": 159,
+      "notable_lines": [
+        {
+          "line": 44,
+          "text": "{ attribute :>> isInstant = true;}"
+        },
+        {
+          "line": 61,
+          "text": "{ attribute :>> isInstant = true;}"
+        },
+        {
+          "line": 63,
+          "text": "{ attribute :>> isInstant = true;}"
+        },
+        {
+          "line": 65,
+          "text": "{ attribute :>> isInstant = true;}"
+        },
+        {
+          "line": 109,
+          "text": "{ attribute :>> isInstant = true;}"
+        },
+        {
+          "line": 111,
+          "text": "{ attribute :>> isInstant = true;}"
+        },
+        {
+          "line": 125,
+          "text": "part realization_2 : PubSubSequence {"
+        }
+      ]
+    },
+    {
+      "path": "sysml/src/examples/Interaction Sequencing Examples/ServerSequenceRealization-2.sysml",
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceRealization-2.sysml",
+      "sha256": "791b64162fb088a5a3ba1d7913c4d7bea6e5906b4b3230dd587aae98a0ea3f51",
+      "git_blob": "c1793ca45e322d5ffa5ccde3575570408903eb77",
+      "bytes": 3235,
+      "line_count": 102,
+      "notable_lines": [
+        {
+          "line": 63,
+          "text": "part realization_2 : PubSubSequence {"
+        },
+        {
+          "line": 98,
+          "text": "bind consumer_2.consumerBehavior.delivery.acceptedMessage = subscribe_message;"
+        },
+        {
+          "line": 99,
+          "text": "bind server_2.serverBehavior.subscribing.accepter.acceptedMessage = subscribe_message;"
+        }
+      ]
+    },
+    {
+      "path": "sysml/src/examples/Interaction Sequencing Examples/ServerSequenceRealization-3.sysml",
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Interaction%20Sequencing%20Examples/ServerSequenceRealization-3.sysml",
+      "sha256": "415b2ac9e58d906039c420d366fa98c88dd03f2c0981c9a18a28520ad0dee25e",
+      "git_blob": "5fb51f6e69d6d82719d2bb0e41b8bc9f4ae338d7",
+      "bytes": 4724,
+      "line_count": 151,
+      "notable_lines": [
+        {
+          "line": 117,
+          "text": "part realization_2 : PubSubSequence {"
+        }
+      ]
+    }
+  ],
+  "license_evidence": {
+    "path": "LICENSE",
+    "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303",
+    "declared_license": "EPL-2.0"
+  },
+  "scope": "whole directory, six source files; no model execution"
+}

@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<mdOwnedViews>
+	<mdElement elementClass='DiagramFrame' xmi:id='_18_5_1_9250291_1507846761309_842608_66047'>
+		<elementID xmi:idref='_18_5_1_9250291_1507846761277_808473_66026'/>
+		<geometry>5, 5, 716, 653</geometry>
+		<compartment compartmentID='TAGGED_VALUES'/>
+		<mdOwnedViews/>
+	</mdElement>
+	<mdElement elementClass='TextBox' xmi:id='_18_5_1_9250291_1507846802536_485411_66122'>
+		<properties>
+			<mdElement elementClass='BooleanProperty'>
+				<propertyID>HTML_TEXT</propertyID>
+				<propertyDescriptionID>HTML_TEXT_DESCRIPTION</propertyDescriptionID>
+				<value xmi:value='true'/>
+			</mdElement>
+		</properties>
+		<geometry>91, 525, 568, 22</geometry>
+		<mdOwnedViews/>
+		<text>&lt;html&gt;
+  &lt;head&gt;
+		&lt;style&gt;
+			p {padding:0px; margin:0px;}
+		&lt;/style&gt;
+	&lt;/head&gt;
+  &lt;body&gt;
+    &lt;p align=&quot;center&quot;&gt;
+&lt;b&gt;&lt;span style=&quot;font-size:18pt;&quot;&gt;To browse the Model as presented in our book, please start here!&lt;/span&gt;&lt;/b&gt;
+
+    &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</text>
+	</mdElement>
+	<mdElement elementClass='TextBox' xmi:id='_18_5_1_9250291_1507846876959_487328_66154'>
+		<properties>
+			<mdElement elementClass='BooleanProperty'>
+				<propertyID>HTML_TEXT</propertyID>
+				<propertyDescriptionID>HTML_TEXT_DESCRIPTION</propertyDescriptionID>
+				<value xmi:value='true'/>
+			</mdElement>
+		</properties>
+		<geometry>42, 42, 639, 423</geometry>
+		<mdOwnedViews/>
+		<text>&lt;html&gt;
+  &lt;head&gt;
+		&lt;style&gt;
+			p {padding:0px; margin:0px;}
+		&lt;/style&gt;
+	&lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;Copyright (c) 2017, Sanford Friedenthal &amp;amp;&amp;#160;Christopher Oster. &amp;#160;&lt;/span&gt;&lt;span style=&quot;font-size:14pt;&quot;&gt;All rights reserved.&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&amp;#160;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;Redistribution and use in source and binary forms, with or without&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;modification, are permitted provided that the following conditions are met:&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;&amp;#160;&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;1. Redistributions of source code must retain the above copyright notice, this&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;list of conditions and the following disclaimer.&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;2. Redistributions in binary form must reproduce the above copyright notice,&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;this list of conditions and the following disclaimer in the documentation&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;and/or other materials provided with the distribution.&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;&amp;#160;&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &amp;quot;AS IS&amp;quot; AND&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;&amp;#160;&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;The views and conclusions contained in the software and documentation are those&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;of the authors and should not be interpreted as representing official policies,&lt;/span&gt;
+
+    &lt;/p&gt;
+
+    &lt;p&gt;
+&lt;span style=&quot;font-size:14pt;&quot;&gt;either expressed or implied, of the FreeBSD Project.&lt;/span&gt;
+
+    &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</text>
+	</mdElement>
+	<mdElement elementClass='DiagramShape' xmi:id='_18_5_2_ae502ce_1511893122330_781927_55666'>
+		<elementID xmi:idref='_18_5_2_ae502ce_1511892684437_518779_55390'/>
+		<geometry>294, 567, 168, 70</geometry>
+		<compartment compartmentID='TAGGED_VALUES'/>
+		<mdOwnedViews/>
+		<diagramOverviewScale xmi:value='1.0'/>
+	</mdElement>
+</mdOwnedViews>

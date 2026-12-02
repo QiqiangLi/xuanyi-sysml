@@ -1,0 +1,9 @@
+{
+  "reviewer": "review_minimal_pairs",
+  "scope": "independent review of coordinator-transmitted adapter excerpts only; no direct file access; not full outputs or base/wording review",
+  "findings": {
+    "EXP6-02": "明确响应：以当天接单承诺为基线；区域仍未知；名称不变不扣错",
+    "EXP6-04": "明确响应：培训转共用目标，设备差异与有效期未知保留",
+    "EXP6-05": "同步条件利用证据不足，原答也缺乏明确异步处理，不能硬判成功/失败"
+  }
+}

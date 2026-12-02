@@ -1,0 +1,212 @@
+[
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-001",
+    "goal": "火灾识别、交付与指令时限的基准澄清",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639326949_15236_45088",
+        "name": null,
+        "requirement_id": "34.3"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639336699_796910_45129",
+        "name": null,
+        "requirement_id": "34.4"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639370645_540395_45211",
+        "name": null,
+        "requirement_id": "34.6"
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-002",
+    "goal": "用户群规模与并发服务边界",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639438248_638455_45375",
+        "name": null,
+        "requirement_id": "34.10"
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-003",
+    "goal": "可用率与最长中断的双重验收",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639404598_503805_45293",
+        "name": null,
+        "requirement_id": "34.8"
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-004",
+    "goal": "地面分辨率与地理定位精度的证据分离",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415640116382_836088_45900",
+        "name": null,
+        "requirement_id": "34.1.2"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415640190654_125281_45941",
+        "name": null,
+        "requirement_id": "34.1.3"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976632890_928940_49827",
+        "name": null,
+        "requirement_id": "80.3.1"
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-005",
+    "goal": "载荷安装与工作状态约束的联合评审",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1416083361530_742172_46303",
+        "name": null,
+        "requirement_id": "3.1.4"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976550389_529195_49678",
+        "name": null,
+        "requirement_id": "80.2.1"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976560529_919122_49725",
+        "name": null,
+        "requirement_id": "80.2.2"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976570092_778039_49772",
+        "name": null,
+        "requirement_id": "80.2.3"
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-006",
+    "goal": "TBD 传感指标与已定指标的验证分流",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976632890_928940_49827",
+        "name": null,
+        "requirement_id": "80.3.1"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976685704_127897_49874",
+        "name": null,
+        "requirement_id": "80.3.2"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_1_ae502ce_1423422301449_247544_55741",
+        "name": null,
+        "requirement_id": "80.3.4"
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-007",
+    "goal": "载荷测试并行安排的资源可行性",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_1_ae502ce_1433969252031_711993_46418",
+        "name": "Payload Sensor Test Sequence",
+        "requirement_id": null
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-008",
+    "goal": "供电功能链中的管理与能量路径分离",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1418964750241_246348_45591",
+        "name": "Provide Electrical Power-p",
+        "requirement_id": null
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-009",
+    "goal": "热控的状态认知与控制目标分离",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1418962950529_693078_45035",
+        "name": "Control Thermal Environment-p",
+        "requirement_id": null
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-010",
+    "goal": "同类型观测数据的处理语义补充",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1414611154900_289483_44690",
+        "name": "Process Downlink Data",
+        "requirement_id": null
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-011",
+    "goal": "数据率文本与约束的边界冲突",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419976771442_662801_50019",
+        "name": null,
+        "requirement_id": "80.3.3"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1419960850233_23489_46579",
+        "name": "data rate",
+        "requirement_id": null
+      }
+    ]
+  },
+  {
+    "id": "TR-SPACECRAFT-BOOK-20261115-012",
+    "goal": "外部地面站互操作的责任边界",
+    "evidence": [
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639653264_770953_45744",
+        "name": null,
+        "requirement_id": "34.19"
+      },
+      {
+        "member": "com.nomagic.magicdraw.uml_model.model",
+        "xmi_id": "_18_0_1_ae502ce_1415639438248_638455_45375",
+        "name": null,
+        "requirement_id": "34.10"
+      }
+    ]
+  }
+]

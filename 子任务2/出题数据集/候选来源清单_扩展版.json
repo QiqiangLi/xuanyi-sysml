@@ -1,0 +1,610 @@
+{
+  "generated": "2026-11-10",
+  "scope": "旧版来源资料全量筛选 + Open-MBEE/structured-use-cases 固定提交全量筛选",
+  "new_repository_commit": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+  "counts": {
+    "all_records": 28,
+    "case_model": 11,
+    "engineering_context": 6,
+    "supporting_schema": 2,
+    "method_reference": 9
+  },
+  "records": [
+    {
+      "id": "OLD1",
+      "category": "case_model",
+      "original_url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Vehicle%20Example/VehicleDefinitions.sysml",
+      "fixed_reference": "1852fda9820944b5b5f3f12f6953f0d31fcaa8c7",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD1_VehicleDefinitions.sysml",
+      "sha256": "f06b7ac4c0c31b39414d6770bdb127d4dfad2841f3a8da5d490ed00d27f00f3c",
+      "license": "对应仓库级许可证待核验，文件头未提供明确许可",
+      "model_facts": "结构定义、端口、接口和扭矩流",
+      "scenario_types": [
+        "结构/接口/流"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "PBSE",
+        "OPM"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD2",
+      "category": "case_model",
+      "original_url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemSpecification.sysml",
+      "fixed_reference": "f272d740b0a2a21dca2caeb06d13166922a28392",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD2_DeliveryDroneSystemSpecification.sysml",
+      "sha256": "9c9c6493f520776b5b81a0af44ad94d154a1cbf6e2af5b59bb99fb316da0ab7e",
+      "license": "Apache-2.0（文件头明确）",
+      "model_facts": "无人机系统边界、系统上下文、交付/充电/状态报告/紧急降落/健康监测用例",
+      "scenario_types": [
+        "需求/用例/系统边界"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "OPM",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD3",
+      "category": "case_model",
+      "original_url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemFunctionalArchitecture.sysml",
+      "fixed_reference": "f272d740b0a2a21dca2caeb06d13166922a28392",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD3_DeliveryDroneSystemFunctionalArchitecture.sysml",
+      "sha256": "99896fc255080cc04018a168b0434625c3e132d4a160e0fba109632bf676aa6a",
+      "license": "Apache-2.0（文件头明确）",
+      "model_facts": "无人机功能系统、功能块和用例承接，明确功能架构不依赖物理内部结构",
+      "scenario_types": [
+        "功能分解/功能架构"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD4",
+      "category": "case_model",
+      "original_url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemLogicalArchitecture.sysml",
+      "fixed_reference": "f272d740b0a2a21dca2caeb06d13166922a28392",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD4_DeliveryDroneSystemLogicalArchitecture.sysml",
+      "sha256": "1c0bd7f37f1bbb9bfd59c68f1917ed8e544622b22c168dbbcbb8ed6a5730c638",
+      "license": "Apache-2.0（文件头明确）",
+      "model_facts": "技术无关逻辑构件、逻辑系统和功能承接",
+      "scenario_types": [
+        "逻辑架构/系统分解"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD5",
+      "category": "case_model",
+      "original_url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemProductArchitecture.sysml",
+      "fixed_reference": "f272d740b0a2a21dca2caeb06d13166922a28392",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD5_DeliveryDroneSystemProductArchitecture.sysml",
+      "sha256": "cc53e7ec4fed5aed62edc38ac1389f7ff6b2534006e2cd406dc3d36bf0a6dcf7",
+      "license": "Apache-2.0（文件头明确）",
+      "model_facts": "具体物理构件、产品级实现和逻辑到产品映射",
+      "scenario_types": [
+        "产品架构/实现分配"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD6",
+      "category": "case_model",
+      "original_url": "https://github.com/GfSE/SysML-v2-Models/blob/ebbb0c39f4813b059e0bf14270ec58618aa012ca/models/SE_Models/DroneModelLogical.sysml",
+      "fixed_reference": "ebbb0c39f4813b059e0bf14270ec58618aa012ca",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD6_DroneModelLogical.sysml",
+      "sha256": "4f6d3f37989b6c920c5d508fd7c5ef3ce8dab08001714bfbb67063e11f14b1d4",
+      "license": "对应仓库级许可证待核验，文件头未提供明确许可",
+      "model_facts": "无人机部件、时间片、开关机/待机/充电/就绪/飞行状态、信号和转换",
+      "scenario_types": [
+        "状态机/时间片/事件/部件"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "OPM",
+        "JPL State Analysis",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD7",
+      "category": "case_model",
+      "original_url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Analysis%20Examples/Turbojet%20Stage%20Analysis.sysml",
+      "fixed_reference": "1852fda9820944b5b5f3f12f6953f0d31fcaa8c7",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD7_Turbojet_Stage_Analysis.sysml",
+      "sha256": "a7c04ba7f34884333923ac27509f94027f5612e5b2af40e75a6f16caf7d14752",
+      "license": "对应仓库级许可证待核验，文件头未提供明确许可",
+      "model_facts": "涡轮喷气发动机热力学计算定义、总压/总温/总焓和分析结构",
+      "scenario_types": [
+        "参数计算/分析模型/约束"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "OLD8",
+      "category": "case_model",
+      "original_url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Mass%20Roll-up%20Example/MassRollup.sysml",
+      "fixed_reference": "1852fda9820944b5b5f3f12f6953f0d31fcaa8c7",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "案例模型/OLD8_MassRollup.sysml",
+      "sha256": "380aab83552f64ed52a92d73c518d6b78aa227e1a6a2d7f60bad4583dcc9879d",
+      "license": "对应仓库级许可证待核验，文件头未提供明确许可",
+      "model_facts": "简单件、组合件、筛选质量件和递归总质量计算",
+      "scenario_types": [
+        "组成结构/参数汇总/约束计算"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "PBSE",
+        "OPM"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "文件包含可定位的 SysML 结构、行为、状态、参数或约束事实。"
+    },
+    {
+      "id": "LED",
+      "category": "engineering_context",
+      "original_url": "https://fprime.jpl.nasa.gov/v4.2.2/tutorials-led-blinker/docs/led-blinker/",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "工程背景/LED_web.json",
+      "sha256": "70794bbe47cbf334ae352d3f508162826387ac610abf29ab71a8893bf66df99e",
+      "license": "页面或仓库许可证需单独核验",
+      "model_facts": "LED 闪烁器教程中的组件、命令、事件和运行行为",
+      "scenario_types": [
+        "组件行为/事件/状态"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "JPL State Analysis",
+        "RePoSyD"
+      ],
+      "status": "可作为需求、约束和行为背景，不单独等同于 SysML 模型",
+      "basis": "内容包含可转化为需求、状态、故障、接口或分析约束的工程事实。"
+    },
+    {
+      "id": "GCS",
+      "category": "engineering_context",
+      "original_url": "https://ardupilot.org/copter/docs/gcs-failsafe.html",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "工程背景/GCS_web.json",
+      "sha256": "5079bac9db82374375381ca60fb7dbf61d928c6aaabedbb360fd763733bf82b1",
+      "license": "页面或仓库许可证需单独核验",
+      "model_facts": "地面站失联故障条件、超时和故障响应约束",
+      "scenario_types": [
+        "故障处理/状态转换/约束"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "JPL State Analysis",
+        "RePoSyD"
+      ],
+      "status": "可作为需求、约束和行为背景，不单独等同于 SysML 模型",
+      "basis": "内容包含可转化为需求、状态、故障、接口或分析约束的工程事实。"
+    },
+    {
+      "id": "RADIO",
+      "category": "engineering_context",
+      "original_url": "https://ardupilot.org/copter/docs/radio-failsafe.html",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "工程背景/RADIO_web.json",
+      "sha256": "072d01371918a0f95388a4fb3d828b4d7aef33fbbb7a771d23da54fbb4456832",
+      "license": "页面或仓库许可证需单独核验",
+      "model_facts": "遥控链路失联条件、恢复条件和故障保护行为",
+      "scenario_types": [
+        "故障处理/状态转换/约束"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "JPL State Analysis",
+        "RePoSyD"
+      ],
+      "status": "可作为需求、约束和行为背景，不单独等同于 SysML 模型",
+      "basis": "内容包含可转化为需求、状态、故障、接口或分析约束的工程事实。"
+    },
+    {
+      "id": "BATTERY",
+      "category": "engineering_context",
+      "original_url": "https://ardupilot.org/copter/docs/failsafe-battery.html",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "工程背景/BATTERY_web.json",
+      "sha256": "179c8e54825437ad33bea22dbcf2c3496bc7c1146f5773c1bf5bcf5aac2eadd0",
+      "license": "页面或仓库许可证需单独核验",
+      "model_facts": "电池低电量阈值、告警和保护动作",
+      "scenario_types": [
+        "约束/故障处理/保护行为"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "JPL State Analysis",
+        "RePoSyD"
+      ],
+      "status": "可作为需求、约束和行为背景，不单独等同于 SysML 模型",
+      "basis": "内容包含可转化为需求、状态、故障、接口或分析约束的工程事实。"
+    },
+    {
+      "id": "MISSION",
+      "category": "engineering_context",
+      "original_url": "https://mavlink.io/en/services/mission.html",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "工程背景/MISSION_web.json",
+      "sha256": "20079439144fa5ebfe1346fbaceffead318f24a3d70b94fe7a9071639659c99f",
+      "license": "页面或仓库许可证需单独核验",
+      "model_facts": "任务协议、任务项、上传/下载和任务执行状态",
+      "scenario_types": [
+        "接口/行为/任务状态"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "OPM",
+        "RePoSyD"
+      ],
+      "status": "可作为需求、约束和行为背景，不单独等同于 SysML 模型",
+      "basis": "内容包含可转化为需求、状态、故障、接口或分析约束的工程事实。"
+    },
+    {
+      "id": "MATH",
+      "category": "engineering_context",
+      "original_url": "https://raw.githubusercontent.com/mathworks/system-composer-rflp-reference-example/main/README.md",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "工程背景/MATH_web.json",
+      "sha256": "75c07c37fdb3c537808c5739af430f19a3ceee37c4763782626fd0c3223c02c0",
+      "license": "页面或仓库许可证需单独核验",
+      "model_facts": "RFLP 分层、需求/架构/行为/分析目录和架构权衡示例说明",
+      "scenario_types": [
+        "需求/功能/逻辑/物理/分析"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可作为需求、约束和行为背景，不单独等同于 SysML 模型",
+      "basis": "内容包含可转化为需求、状态、故障、接口或分析约束的工程事实。"
+    },
+    {
+      "id": "ARCADIA",
+      "category": "method_reference",
+      "original_url": "https://mbse-capella.org/arcadia",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "方法与语义支持/ARCADIA_web.json",
+      "sha256": "426876eec353bf92e89255cf5c4fbe6871fd053de42b8c4c429c05471eb83195",
+      "license": "网页/视频许可及再分发条件待核验",
+      "model_facts": "Arcadia 方法、系统与架构分析、架构评估和 IVVQ 说明",
+      "scenario_types": [
+        "方法说明/流程说明"
+      ],
+      "method_fit": [
+        "Arcadia"
+      ],
+      "status": "仅作方法和答案口径支持，不作为案例事实来源",
+      "basis": "内容主要是方法解释，没有可直接定位的独立 SysML 案例模型。"
+    },
+    {
+      "id": "SYSMOD",
+      "category": "method_reference",
+      "original_url": "https://mbse4u.com/sysmod/",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "方法与语义支持/SYSMOD.txt",
+      "sha256": "1afd4a982fe09f3b61ddd527fe2f1a8d612a5c5b79c6e57d12e983d812bef2e3",
+      "license": "网页/视频许可及再分发条件待核验",
+      "model_facts": "SYSMOD 从问题陈述、需求到架构和验证确认的工件链",
+      "scenario_types": [
+        "方法说明/流程说明"
+      ],
+      "method_fit": [
+        "SYSMOD"
+      ],
+      "status": "仅作方法和答案口径支持，不作为案例事实来源",
+      "basis": "内容主要是方法解释，没有可直接定位的独立 SysML 案例模型。"
+    },
+    {
+      "id": "O1",
+      "category": "method_reference",
+      "original_url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "方法与语义支持/O1_web.json",
+      "sha256": "6f77bba3026ade391e35f9dae0f7091cdaca20a3cae54f02ac86604a341db9ba",
+      "license": "网页/视频许可及再分发条件待核验",
+      "model_facts": "OOSEM、Harmony-SE 等方法说明",
+      "scenario_types": [
+        "方法说明/流程说明"
+      ],
+      "method_fit": [
+        "OOSEM"
+      ],
+      "status": "仅作方法和答案口径支持，不作为案例事实来源",
+      "basis": "内容主要是方法解释，没有可直接定位的独立 SysML 案例模型。"
+    },
+    {
+      "id": "R1",
+      "category": "method_reference",
+      "original_url": "https://www.3ds.com/fileadmin/Industries/High-Tech/Pdf/solution-briefs/collaborative-systems-engineering-high-tech-solution-brief.pdf",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "方法与语义支持/R1_web.json",
+      "sha256": "f2063fb4c91ac5824ad6443f323c32a2456f64d25a92e34a22ee3395f7ab4ca3",
+      "license": "网页/视频许可及再分发条件待核验",
+      "model_facts": "RFLP、多层抽象和验证说明",
+      "scenario_types": [
+        "方法说明/流程说明"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "PBSE"
+      ],
+      "status": "仅作方法和答案口径支持，不作为案例事实来源",
+      "basis": "内容主要是方法解释，没有可直接定位的独立 SysML 案例模型。"
+    },
+    {
+      "id": "F2",
+      "category": "method_reference",
+      "original_url": "https://www.youtube.com/watch?v=ZNnrGsVoOMM",
+      "fixed_reference": "2026-10-20 页面快照",
+      "retrieved_or_snapshot": "2026-10-20",
+      "local_path": "方法与语义支持/F2_web.json",
+      "sha256": "cc3c46af6a6199321009e91e0fae3fe71b3d803076fc13d7250e265137806bc4",
+      "license": "网页/视频许可及再分发条件待核验",
+      "model_facts": "功能架构和系统工程实践讲解",
+      "scenario_types": [
+        "方法说明/流程说明"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "PBSE"
+      ],
+      "status": "仅作方法和答案口径支持，不作为案例事实来源",
+      "basis": "内容主要是方法解释，没有可直接定位的独立 SysML 案例模型。"
+    },
+    {
+      "id": "SUC-ATM",
+      "category": "case_model",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/examples/WithdrawCash_ATM_Example.sysml",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "案例模型/SUC-ATM_WithdrawCash_ATM_Example.sysml",
+      "sha256": "d1c1d0a8e27cd538af0df68814f615593c83ecda66c4f72fade3541bf494ec75",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "结构化 ATM 取款用例，含前置条件、基本/备选/异常场景、有序步骤和后置状态",
+      "scenario_types": [
+        "需求/用例/行为/异常"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "OPM",
+        "PBSE",
+        "RePoSyD"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "固定提交下的文件内容可直接核对。"
+    },
+    {
+      "id": "SUC-ACTOR",
+      "category": "case_model",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/examples/ReusableActor_Example.sysml",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "案例模型/SUC-ACTOR_ReusableActor_Example.sysml",
+      "sha256": "3caaa6847f566c57486d2cfee2b361783547c7aed9c3217f42ba4cf495d0e9a0",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "同一外部客户参与取款、查余额和存款三个用例，展示参与者复用和连接",
+      "scenario_types": [
+        "参与者/用例关系"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "OPM"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "固定提交下的文件内容可直接核对。"
+    },
+    {
+      "id": "SUC-CONNECTIONS",
+      "category": "case_model",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/examples/UseCaseConnections_Example.sysml",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "案例模型/SUC-CONNECTIONS_UseCaseConnections_Example.sysml",
+      "sha256": "abcdae5e434dd3336bce0d598f853297261d1c832cb74748aabec035397b093b",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "用例之间的 include、extend、invoke 和 precede 关系",
+      "scenario_types": [
+        "用例依赖/行为顺序"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "OPM"
+      ],
+      "status": "可直接作为案例题事实来源",
+      "basis": "固定提交下的文件内容可直接核对。"
+    },
+    {
+      "id": "SUC-LIB",
+      "category": "supporting_schema",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/library/StructuredUseCases_Library.sysml",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "方法与语义支持/SUC-LIB_StructuredUseCases_Library.sysml",
+      "sha256": "f9388b717795123979effff9a1928e5b3df08976ddbdbae46582ad7d5f607ab8",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "结构化用例、场景、步骤、前置/后置条件和 successions 的语义定义",
+      "scenario_types": [
+        "用例元模型/行为顺序"
+      ],
+      "method_fit": [],
+      "status": "可作为结构和验证语义支持",
+      "basis": "固定提交下的文件内容可直接核对。"
+    },
+    {
+      "id": "SUC-TESTING",
+      "category": "supporting_schema",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/library/StructuredTesting.sysml",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "方法与语义支持/SUC-TESTING_StructuredTesting.sysml",
+      "sha256": "42ed34289f94855f8d40d67187e64ca09e8669e197ba327239e1827e3a930d99",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "测试步骤、测试场景、验证用例以及 VerifyUseCase/VerifyScenario 关系",
+      "scenario_types": [
+        "验证/测试/追踪"
+      ],
+      "method_fit": [
+        "OOSEM",
+        "SYSMOD",
+        "Arcadia",
+        "RePoSyD"
+      ],
+      "status": "可作为结构和验证语义支持",
+      "basis": "固定提交下的文件内容可直接核对。"
+    },
+    {
+      "id": "SUC-PDF07",
+      "category": "method_reference",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/docs/Structured_Use_Cases_OMG_Proposal_Draft_v0.7.pdf",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "方法与语义支持/SUC-PDF07_Structured_Use_Cases_OMG_Proposal_Draft_v0.7.pdf",
+      "sha256": "f91be9145d874cc40e805ede3fa040ebaf8e0df5ce618d00cfe3fb869cf3442f",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "结构化用例提案草案，补充用例、场景和步骤语义",
+      "scenario_types": [
+        "语义参考"
+      ],
+      "method_fit": [],
+      "status": "仅作语义/方法参考",
+      "basis": "文档解释语义或方法，不能替代独立案例模型。"
+    },
+    {
+      "id": "SUC-PDF08",
+      "category": "method_reference",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/docs/Structured_Use_Cases_OMG_Proposal_Draft_v0.8.pdf",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "方法与语义支持/SUC-PDF08_Structured_Use_Cases_OMG_Proposal_Draft_v0.8.pdf",
+      "sha256": "bcac9827566d7d5cc30bedc5ed452a202540b61bd63ebba8c12b9a7b9a107a3e",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "结构化用例提案草案，补充用例和验证语义",
+      "scenario_types": [
+        "语义参考/验证"
+      ],
+      "method_fit": [
+        "RePoSyD"
+      ],
+      "status": "仅作语义/方法参考",
+      "basis": "文档解释语义或方法，不能替代独立案例模型。"
+    },
+    {
+      "id": "SUC-PDF09",
+      "category": "method_reference",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/docs/Structured_Use_Cases_OMG_Proposal_Draft_v0.9.pdf",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "方法与语义支持/SUC-PDF09_Structured_Use_Cases_OMG_Proposal_Draft_v0.9.pdf",
+      "sha256": "be02f4ad67aabb27546d302c60ddd4be42667bd6b6f87298f015e4974c2894f9",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "结构化用例提案草案，补充结构化场景语义",
+      "scenario_types": [
+        "语义参考"
+      ],
+      "method_fit": [],
+      "status": "仅作语义/方法参考",
+      "basis": "文档解释语义或方法，不能替代独立案例模型。"
+    },
+    {
+      "id": "SUC-PPT",
+      "category": "method_reference",
+      "original_url": "https://github.com/Open-MBEE/structured-use-cases/blob/7170fcbb918386fc9e62eaf3703a1c1948689841/docs/Structured_Use_Cases_Overview.pptx",
+      "fixed_reference": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+      "retrieved_or_snapshot": "2026-11-10",
+      "local_path": "方法与语义支持/SUC-PPT_Structured_Use_Cases_Overview.pptx",
+      "sha256": "793f69a214d45e9f6f0182623f24e0887ad0125b9620898f0cb8582c078f3759",
+      "license": "Apache-2.0（固定提交仓库 LICENSE）",
+      "model_facts": "结构化用例概览演示文稿，补充项目概念和示例说明",
+      "scenario_types": [
+        "语义参考/示例说明"
+      ],
+      "method_fit": [],
+      "status": "仅作语义/方法参考",
+      "basis": "文档解释语义或方法，不能替代独立案例模型。"
+    }
+  ],
+  "excluded_files": [
+    "H1_web.json：抓取结果为空，无法提供事实",
+    "images/*：当前训练/测试格式没有图像输入字段",
+    "旧版来源资料/sources_v4/index.json：索引文件，不是案例资料"
+  ]
+}

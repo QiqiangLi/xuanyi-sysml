@@ -1,0 +1,42 @@
+{
+  "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+  "license": "EPL-2.0",
+  "files": [
+    {
+      "path": "kerml/src/examples/Packet Example/PacketUsage.kerml",
+      "sha256": "f04cfefc3ac6a67b2ba53b0ea3ecbb449cf5cbd8beca87cf4827b11fc33f695c",
+      "git_blob": "1c5e23252a01cafaa5a546149d9e9df13b2986c7",
+      "bytes": 362,
+      "tree_verified": true
+    },
+    {
+      "path": "kerml/src/examples/Packet Example/Packets.kerml",
+      "sha256": "8d88def9c2d59677c9dbf7bb0b16b94c1c39bf43b32f627d92dc201ae0e2c33b",
+      "git_blob": "7eb7df7ae0a2bd61f3a00097ac7e49ff252cf3b0",
+      "bytes": 966,
+      "tree_verified": true
+    },
+    {
+      "path": "sysml/src/examples/Packet Example/PacketUsage.sysml",
+      "sha256": "571a03119991b8e385cfaf99d93fa8c84fc5f71a07bd0c130f210951104dfbaf",
+      "git_blob": "39963799dda5afd40fbc6f0b06bd211d44e9593c",
+      "bytes": 366,
+      "tree_verified": true
+    },
+    {
+      "path": "sysml/src/examples/Packet Example/Packets.sysml",
+      "sha256": "101eb4e3c9163d0aacaeb293fd03b16d94616abb79cc04f63a7b94eb9242403d",
+      "git_blob": "11067e15a81231c1fb460eaf4d4a858103dae2d9",
+      "bytes": 996,
+      "tree_verified": true
+    },
+    {
+      "path": "sysml/src/examples/Room Model/RoomModel.sysml",
+      "sha256": "da4c197311bfcb7b40c670a28dc8289adcc147bf0b1f9c4533a6803c213b7fa1",
+      "git_blob": "e591fae87f493aa6c1ac996e2a4e31d6e9e444a3",
+      "bytes": 2846,
+      "tree_verified": true
+    }
+  ],
+  "verification": "pinned git tree blob and SHA256; no SysML parsing/execution"
+}

@@ -1,0 +1,96 @@
+{
+  "OLD1": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Vehicle%20Example/VehicleDefinitions.sysml",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "OLD2": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemSpecification.sysml",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "OLD3": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemFunctionalArchitecture.sysml",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "OLD4": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemLogicalArchitecture.sysml",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "OLD5": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemProductArchitecture.sysml",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "OLD6": {
+    "url": "https://github.com/GfSE/SysML-v2-Models/blob/ebbb0c39f4813b059e0bf14270ec58618aa012ca/models/SE_Models/DroneModelLogical.sysml",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "OLD7": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Analysis%20Examples/Turbojet%20Stage%20Analysis.sysml",
+    "download_url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Pilot-Implementation/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Analysis%20Examples/Turbojet%20Stage%20Analysis.sysml",
+    "sha256": "a7c04ba7f34884333923ac27509f94027f5612e5b2af40e75a6f16caf7d14752",
+    "retrieved": "2026-10-20",
+    "bytes": 4250,
+    "status": "read"
+  },
+  "OLD8": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Mass%20Roll-up%20Example/MassRollup.sysml",
+    "download_url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Pilot-Implementation/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Mass%20Roll-up%20Example/MassRollup.sysml",
+    "sha256": "380aab83552f64ed52a92d73c518d6b78aa227e1a6a2d7f60bad4583dcc9879d",
+    "retrieved": "2026-10-20",
+    "bytes": 605,
+    "status": "read"
+  },
+  "LED": {
+    "url": "https://fprime.jpl.nasa.gov/v4.2.2/tutorials-led-blinker/docs/led-blinker/",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "GCS": {
+    "url": "https://ardupilot.org/copter/docs/gcs-failsafe.html",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "RADIO": {
+    "url": "https://ardupilot.org/copter/docs/radio-failsafe.html",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "BATTERY": {
+    "url": "https://ardupilot.org/copter/docs/failsafe-battery.html",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "MISSION": {
+    "url": "https://mavlink.io/en/services/mission.html",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "CAPELLA": {
+    "url": "https://mbse-capella.org/resources",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "ARCADIA": {
+    "url": "https://mbse-capella.org/arcadia",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "MATH": {
+    "url": "https://raw.githubusercontent.com/mathworks/system-composer-rflp-reference-example/main/README.md",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "SYSMOD": {
+    "url": "https://mbse4u.com/sysmod/",
+    "download_url": "https://mbse4u.com/sysmod/",
+    "sha256": "d6e6e8fe03d553f95c78dbb69ba0a80c037a61c1b5865c4832f5f2888e1d8040",
+    "retrieved": "2026-10-20",
+    "bytes": 36659,
+    "status": "read"
+  }
+}

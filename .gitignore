@@ -1,0 +1,8 @@
+.env
+*.pem
+*.key
+__pycache__/
+*.safetensors
+*.bin
+checkpoint*/
+*.log

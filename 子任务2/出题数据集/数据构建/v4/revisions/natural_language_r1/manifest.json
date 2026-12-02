@@ -1,0 +1,10 @@
+{
+  "revision": "v4_nl_r1",
+  "utc": "2026-11-17T15:33:51.818690+00:00",
+  "changed_test_rows": 9,
+  "changed_train_rows": 0,
+  "baseline_sha256": "f16629072a780fbcd012d8e78877bb3ee84997ad8f0930b1b972624e26a43874",
+  "revised_test_sha256": "d2a9cf13c4db795b19b7683554526c4f5e09a87117d8561631a7af9641d45128",
+  "duplicate_002_016": "both kept, same prompt and acceptance; 016 marked duplicate_of; not deduplicated in scoring automatically",
+  "training_started": false
+}

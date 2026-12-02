@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-11-18T00:08:37.710488+00:00",
+  "reviewed_answers": 84,
+  "paired_questions": 42,
+  "checks": {
+    "messages_exact_pair_equal": 42,
+    "generation_params_exact_pair_equal": 42,
+    "input_generation_response_hashes_recomputed": 84,
+    "envelope_mapping_record_hashes_recomputed": 84,
+    "policy_and_rubric_hashes_recomputed": 84,
+    "frozen_test_ids_and_types_match": true,
+    "P_R_W_D_recalculated": 84,
+    "no_missing_or_truncated_generation": true,
+    "D_null": 0,
+    "formal_or_code_n": 0
+  },
+  "policy_sha256": [
+    "3102d6f9130e2af9350cfeb273f4137f12d4271e3306a218b0f3ee46d5a3e5b6"
+  ],
+  "test_file_sha256": "425d9b58d3cbd4858c3fd67bb524197787401c894bdb74c78c9c21f3a8cce02c",
+  "scores": {
+    "base": {
+      "all": {
+        "n": 42,
+        "M_n": 42,
+        "M_null": 0,
+        "M_observed": 0,
+        "M_lower": 0.0,
+        "M_upper": 0.0,
+        "W": 0.8090269965795176,
+        "D": 0.9827629568982953,
+        "D_n": 42
+      },
+      "plain_natural_requirement": {
+        "n": 22,
+        "M_n": 22,
+        "M_null": 0,
+        "M_observed": 0,
+        "M_lower": 0.0,
+        "M_upper": 0.0,
+        "W": 0.8072239703255746,
+        "D": 0.9866045066045066,
+        "D_n": 22
+      },
+      "model_grounded_prose": {
+        "n": 20,
+        "M_n": 20,
+        "M_null": 0,
+        "M_observed": 0,
+        "M_lower": 0.0,
+        "M_upper": 0.0,
+        "W": 0.8110103254588549,
+        "D": 0.9785372522214627,
+        "D_n": 20
+      },
+      "formal_or_code": {
+        "n": 0,
+        "M_n": 0,
+        "M_null": 0,
+        "M_observed": null,
+        "M_lower": null,
+        "M_upper": null,
+        "W": null,
+        "D": null,
+        "D_n": 0
+      }
+    },
+    "adapter": {
+      "all": {
+        "n": 42,
+        "M_n": 31,
+        "M_null": 11,
+        "M_observed": 1,
+        "M_lower": 0.7380952380952381,
+        "M_upper": 1.0,
+        "W": 0.8819047015199161,
+        "D": 0.9978354978354979,
+        "D_n": 42
+      },
+      "plain_natural_requirement": {
+        "n": 22,
+        "M_n": 14,
+        "M_null": 8,
+        "M_observed": 1,
+        "M_lower": 0.6363636363636364,
+        "M_upper": 1.0,
+        "W": 0.8784175420539057,
+        "D": 0.9958677685950413,
+        "D_n": 22
+      },
+      "model_grounded_prose": {
+        "n": 20,
+        "M_n": 17,
+        "M_null": 3,
+        "M_observed": 1,
+        "M_lower": 0.85,
+        "M_upper": 1.0,
+        "W": 0.8857405769325274,
+        "D": 1.0,
+        "D_n": 20
+      },
+      "formal_or_code": {
+        "n": 0,
+        "M_n": 0,
+        "M_null": 0,
+        "M_observed": null,
+        "M_lower": null,
+        "M_upper": null,
+        "W": null,
+        "D": null,
+        "D_n": 0
+      }
+    }
+  }
+}

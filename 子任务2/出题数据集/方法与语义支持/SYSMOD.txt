@@ -1,0 +1,148 @@
+SYSMOD v5 - Methodology using SysML v2 | MBSE4USkip to content
+Lean publishing
+for Model-Based Systems Engineering
+Blog
+Books
+Institutional Licensing
+Methods
+Craft of MBSE
+FAS – Functional Architectures for Systems (external link)
+SYSMOD v5 – Methodology using SysML v2
+VAMOS – Variant Modeling with SysML
+Consulting/Training
+Services
+Downloads
+MBSE Methodologies
+MBSE Tools
+SysML v2 Checker
+About us
+Browse
+Blog
+Books
+Institutional Licensing
+Methods
+Craft of MBSE
+FAS – Functional Architectures for Systems (external link)
+SYSMOD v5 – Methodology using SysML v2
+VAMOS – Variant Modeling with SysML
+Consulting/Training
+Services
+Downloads
+MBSE Methodologies
+MBSE Tools
+SysML v2 Checker
+About us
+MBSE4U::
+Methods::
+SYSMOD
+method
+SYSMOD
+The SYSMOD v5 methodology for SysML v2.
+SYSMOD is a pragmatic, lightweight method for Model-Based Systems Engineering (MBSE), created by Tim Weilkiens. Rather than prescribing a single fixed process, it works more like a toolbox: a set of essential, well-defined artifacts — from problem statement and stakeholder needs, through system requirements and solution architecture, to verification and validation — that a project can adopt, adapt, or extend as needed. Steps can be elaborated with more detail, skipped entirely if they don't add value, or supplemented with additional steps specific to a project's context, without breaking the overall traceability of the chain. SYSMOD is tool-agnostic and, in principle, language-agnostic — the method itself doesn't mandate any particular modeling language — but it provides a concrete mapping to SysML v2, which is intended to be the primary language for the current SYSMOD version. Each artifact also maps to established systems engineering concepts, including relevant activities of ISO/IEC/IEEE 15288, making it a full, standalone methodology capable of supporting projects of any scale, from small pragmatic efforts to large, complex systems engineering programs.
+Main SYSMOD products
+The steps
+step 01
+The Project
+Who owns this, and why does it matter?
+iso15288 = Project Planning Process
+step 02
+Problem Statement
+Why are we doing this at all?
+iso15288 = Business or Mission Analysis
+step 03
+Stakeholders
+Who has an interest in this?
+iso15288 = Stakeholder Needs & Requirements Definition
+step 04
+Stakeholder Needs
+What keeps them up at night?
+iso15288 = Stakeholder Needs & Requirements Definition
+step 05
+The Brownfield Architecture
+What do we already stand on?
+iso15288 = Business or Mission Analysis / Architecture Definition
+step 06
+The System Idea
+What if...?
+iso15288 = Business or Mission Analysis
+step 07
+The Specification System
+Where does the system end?
+iso15288 = System Requirements Definition
+step 08
+Use Cases
+Walk me through it, step by step
+iso15288 = System Requirements Definition
+step 09
+System Requirements
+Now the promises get specific
+iso15288 = System Requirements Definition
+step 10
+Functional, Logical, Product Architecture
+The idea becomes a real design
+iso15288 = Architecture Definition / Design Definition
+step 11
+Verification and Validation
+Does it work — for the right reasons?
+iso15288 = Verification Process / Validation Process
+summary
+Summary
+The story concludes, the full library and the complete AI workflow.
+The pages of SYSMOD show excerpts. Check the complete library and the Delivery Drone model with a SysML v2 parser in your browser, or check your own model against the library.
+Why a story
+Why tell this as a story at all?
+Each step that follows is told five times: as a story, as a formal definition, as a SysML v2 library element, as an example model, and as an AI skill. The story comes first because a method is easier to remember, teach, and defend in front of stakeholders when it’s carried by a concrete narrative rather than an abstract process description. Here, that narrative follows a fictional delivery-drone project at a company called Amperdrones — simple on purpose, so the sequence of thinking stays memorable rather than realistic.
+What SYSMOD is
+A brief definition, and where it sits in ISO 15288
+SYSMOD is a pragmatic, lightweight method for Model-Based Systems Engineering with SysML: a focused chain of artifacts, from problem statement to verification, that keeps a project traceable without demanding a full heavyweight process.
+ISO/IEC/IEEE 15288: SYSMOD is not a complete implementation of ISO/IEC/IEEE 15288. It touches several technical processes (Business or Mission Analysis, Stakeholder Needs & Requirements Definition, System Requirements Definition, Architecture Definition, Verification, Validation) but deliberately omits others, and does not implement every activity within the processes it does address.
+The SysML v2 library
+Where the real, versioned library lives
+SYSMOD concepts are covered by a SysML v2 library. Each step page shows the library elements for that step. The full, versioned SYSMOD SysML v2 library — every definition, package, and import — is maintained openly on GitHub.
+mbse4u/sysmod-sysmlv2 (GitHub)
+About the example
+Oversimplified on purpose
+The delivery drone example is deliberately oversimplified: a handful of stakeholders, some requirements, some use cases, and so forth. Real projects have much more. The simplification keeps the mapping between story, definition, and model easy to follow rather than realistic.
+The AI skills
+Delegating a step to an AI assistant
+Every main artifact in the SYSMOD SysML v2 library carries AI metadata: a machine-readable skill with a name, create_questions, a create_prompt, and a validation_prompt, plus a perform_prompt that runs all three as one ready-to-execute workflow. AIProject attaches one of these to each main artifact of Project, in SYSMOD order; an assistant matches a given artifact’s AI metadata (e.g. problemStatementAI) onto the identically-named feature of your own project — a real project stays a plain Project and never specializes AIProject. Two further prompts, story_prompt and slide_prompt, let an assistant explain any selected element to non-technical stakeholders. Each skill’s own doc comment also spells out exactly when to use it and when not to — the same trigger/skip framing an AI-assistant skill would use — so these elements can be turned directly into Claude Skills or equivalent definitions for other LLM platforms; see the full library for the complete text. Each step page shows that step’s skill, condensed from the library.
+metadata def AI {
+attribute name : ScalarValues::String {
+doc
+/* Unique identifier of the AI skill, for example, 'sysmod-problem-statement'. */
+}
+attribute create_prompt : ScalarValues::String {
+doc
+/* Step-by-step instructions for an AI assistant to create the annotated artifact. */
+}
+attribute create_questions : ScalarValues::String [*] {
+doc
+/* Questions the AI assistant can ask the user to elicit missing information. */
+}
+attribute validation_prompt : ScalarValues::String {
+doc
+/* Instructions for an AI assistant to verify and validate the annotated artifact against the SYSMOD rules. */
+}
+// plus perform_prompt, which runs create and validate as one workflow,
+// and story_prompt, slide_prompt for stakeholder-facing output
+}
+// e.g., inside AIProject, matched onto your project by feature identity:
+metadata problemStatementAI : AI about problemStatement {
+// name, create_questions, create_prompt, validation_prompt, ...
+}
+The SYSMOD book
+SYSMOD – The Systems Modeling Toolbox
+Buy eBookBuy print bookDownload plugins
+The book SYSMOD – Pragmatic MBSE with SysML and its figures:
+SYSMOD book figures
+Larger versions of figures from the SYSMOD book
+This pageSYSMOD v5 - Methodology using SysML v2/sysmod/
+Site revision2026-10-18
+WebsiteMBSE4UTim Weilkiens
+Contactinfo@mbse4u.com
+LegalImprint
+Privacy Statement
+ElsewhereLinkedIn
+MBSE Podcast
+RSS feed
+© 2026 MBSE4U. All rights reserved.

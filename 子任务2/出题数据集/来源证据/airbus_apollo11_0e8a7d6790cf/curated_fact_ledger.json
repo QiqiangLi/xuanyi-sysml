@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TR-APOLLO-20261115-001",
+    "goal": "任务系统边界与上下文分离",
+    "evidence": [
+      {
+        "path": "Technical/SystemPackage.sysml",
+        "lines": [
+          15,
+          26
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Technical/SystemPackage.sysml"
+      },
+      {
+        "path": "Logical/LogicalComponentsPackage.sysml",
+        "lines": [
+          45,
+          87
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Logical/LogicalComponentsPackage.sysml"
+      }
+    ],
+    "boundary": "场景目标为合成委托；未声称旧模型已经具备三个完整使用场景。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-002",
+    "goal": "登月下降的功能与人机分配",
+    "evidence": [
+      {
+        "path": "Purpose/MissionPhasesPackage.sysml",
+        "lines": [
+          81,
+          89
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Purpose/MissionPhasesPackage.sysml"
+      },
+      {
+        "path": "Logical/LogicalComponentsPackage.sysml",
+        "lines": [
+          23,
+          87
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Logical/LogicalComponentsPackage.sysml"
+      }
+    ],
+    "boundary": "不虚构通信时延、闭环控制律或自动介入条件。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-003",
+    "goal": "采样至回收的对象转变",
+    "evidence": [
+      {
+        "path": "Logical/LogicalComponentsPackage.sysml",
+        "lines": [
+          45,
+          51,
+          69,
+          87
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Logical/LogicalComponentsPackage.sysml"
+      }
+    ],
+    "boundary": "四个样品状态和交接需求均为题面明确新增，不冒充仓库已有状态机。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-004",
+    "goal": "服务舱脐带接口的供需契约",
+    "evidence": [
+      {
+        "path": "Technical/TechnicalPortsPackage.sysml",
+        "lines": [
+          40,
+          45
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Technical/TechnicalPortsPackage.sysml"
+      },
+      {
+        "path": "Technical/TechnicalComponentsPackage.sysml",
+        "lines": [
+          63,
+          97
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Technical/TechnicalComponentsPackage.sysml"
+      }
+    ],
+    "boundary": "第三项缺口直接由题面供给类别和明确缺失规格提出，不强加串行依赖；无阈值数值假设。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-005",
+    "goal": "满足关系与验证证据分离",
+    "evidence": [
+      {
+        "path": "Purpose/MissionSpecificationPackage.sysml",
+        "lines": [
+          62,
+          70
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Purpose/MissionSpecificationPackage.sysml"
+      }
+    ],
+    "boundary": "不补写原需求数值，不称验证已通过。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-006",
+    "goal": "稀疏座舱状态快照与安全判定边界",
+    "evidence": [
+      {
+        "path": "Execution/Apollo11MissionExecutionPackage.sysml",
+        "lines": [
+          33,
+          73
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Execution/Apollo11MissionExecutionPackage.sysml"
+      }
+    ],
+    "boundary": "监控目标是新增委托；没有把源快照当作真实遥测，不实施插值或编造阈值。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-007",
+    "goal": "火箭分级与制导连接的变更边界",
+    "evidence": [
+      {
+        "path": "Technical/TechnicalComponentsPackage.sysml",
+        "lines": [
+          159,
+          174
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Technical/TechnicalComponentsPackage.sysml"
+      },
+      {
+        "path": "Technical/TechnicalPortsPackage.sysml",
+        "lines": [
+          26,
+          38,
+          75,
+          79
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Technical/TechnicalPortsPackage.sysml"
+      }
+    ],
+    "boundary": "替换是新增目标；未选择发动机型号，也未认定源模型控制端口在其他级不存在。"
+  },
+  {
+    "id": "TR-APOLLO-20261115-008",
+    "goal": "速度增量计算契约缺陷审查",
+    "evidence": [
+      {
+        "path": "Analysis/CalculationsPackage.sysml",
+        "lines": [
+          104,
+          134
+        ],
+        "url": "https://github.com/airbus/apollo-11-sysml-v2/blob/0e8a7d6790cfa7e15b991eb745e9a38f9bed0474/Analysis/CalculationsPackage.sysml"
+      }
+    ],
+    "boundary": "缺陷作为审查对象而非正面工程真值；不改原文件、不补 g0 数值、不算结果。"
+  }
+]

@@ -1,0 +1,219 @@
+[
+  {
+    "member": "proxy.local__PROJECT$h66f2967d$h7023$h4926$hbd89$hde7e2f1a12ec_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 19439,
+    "sha256": "0bc962a3ea1272d63f6720bcae9a6d9f43e555521df1b755865b9d28da95e117",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "BINARY-14b8ce09-ff65-4c48-b45a-81321f5f1b34",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h595f5a46$h4bbd$h4126$h86a6$hec01f155cb67_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 10697,
+    "sha256": "d9c8b6cf177bb7990f09e692f4ea355f0b42f913abb89ef274385a52bcbf6e03",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "BINARY-599e22fe-582d-4bd5-9c12-48debd2f487e",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h275116e7$h5669$h4796$h8d65$h3c2c8c8d3f9e_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 18369,
+    "sha256": "edf171a0bf61e88286b228302d03b14797cdf64524e8d582b0e7ce003a693151",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h85720e28$hf005$h49ca$hbbce$h2546824beb19_resource_com$dnomagic$dmagicdraw$duml_umodel$dmodel$dsnapshot",
+    "bytes": 8710,
+    "sha256": "716e5b93788c7919046602f57753243b1a0ba70a1ef0fa9555e2eecc4ceb4fe2",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h9b4d2b1641e6203934d95e7bde5fe08_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 16269,
+    "sha256": "d6fba37b183583007f26c59bfb955b51105f82152da9ffe6c986ecf4a01edae3",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h275116e7$h5669$h4796$h8d65$h3c2c8c8d3f9e_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 9208,
+    "sha256": "059fd2c6afce350d8fb7f8de398789311f8873508483e046ca2bb998b2f2444e",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "personal-com.nomagic.magicdraw.core.project.options.personalprojectoptions",
+    "bytes": 25953,
+    "sha256": "f27b65446b3b64787f949f9be7925effe0ddd333cfe4c5bce4426ed4585e9312",
+    "root": "{http://www.nomagic.com/ns/magicdraw/core/project/options/1.0}UserProjectOptions",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "BINARY-82dec7de-c924-4b15-8243-73f155d5a3ac",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h9b4d2b1641e6203934d95e7bde5fe08_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 13904,
+    "sha256": "5f5a9f38a33a91bfe4e2fc923aa07c3dae83746f56b9ab1e30529af7a5bbdf51",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h595f5a46$h4bbd$h4126$h86a6$hec01f155cb67_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 25885,
+    "sha256": "df1256d44ef551ddc2251daa915e1300e227aa350c21ce2a0508da3fd8935e54",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "BINARY-c3d16ef7-1c9e-4469-9110-5dcffc9e4776",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h877558e9224f114d50dea1f39a1c119_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 4512,
+    "sha256": "d8223f18b04bd4e556732da0f2808268c33acc390093a2ba0514a26aab3348a3",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "BINARY-a3533ec4-b62f-42ee-9e5d-9dd0ad9c3a0c",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h66f2967d$h7023$h4926$hbd89$hde7e2f1a12ec_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 7716,
+    "sha256": "1668b64882a51af4a5e6ec071cb5762f77e91bfeab40af438516f48a6a834805",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "com.nomagic.ci.proxy.snapshot.descriptor.descriptors",
+    "bytes": 3961,
+    "sha256": "759ad7a658fd8b84da2ff6167181d05514ebbf6138038f62d842df923619e18a",
+    "root": "{http://www.nomagic.com/ns/cameo/client/snapshot/1.0}SnapshotInfoContainer",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "com.nomagic.ci.metamodel.project",
+    "bytes": 18766,
+    "sha256": "8336db6d3104e72fa31ded55508911ac0215c10f8068132308b80347dba87070",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "com.nomagic.magicdraw.ce.commoncodeengineering",
+    "bytes": 28283,
+    "sha256": "7ad399dbd28a6572ccab66f89ac6d6899aad4de4d19ff5be49e4270089728be4",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "com.nomagic.magicdraw.uml_model.model",
+    "bytes": 3246748,
+    "sha256": "051893e7e5beb9a62867df4698a1c8f10c95d5d54d511c58051ea9c807a85b84",
+    "root": "{http://www.omg.org/spec/XMI/20131001}XMI",
+    "xmi_id_count": 7919
+  },
+  {
+    "member": "BINARY-8e0476e6-726a-4984-9368-646c6d7ea41c",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$hedb2fcde1195d5cc896e52b035e111a_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 17853,
+    "sha256": "8a5e523dafa384cff5095b39020aa87cec78ac8cb994ec99cf8e3e78480b4b28",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h44892a3bf693c0a47eb2f3bf10930f_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 5881,
+    "sha256": "cbf543081a513897813d9e43937bcb9b311541eea2f104db723f47eb74694091",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "com.nomagic.magicdraw.core.project.options.commonprojectoptions",
+    "bytes": 1161090,
+    "sha256": "0fd9f6b276f2ebc4afc51f53e13a2b184b4f28f3bc583cf7890bed9dd6095431",
+    "root": "{http://www.nomagic.com/ns/magicdraw/core/project/options/1.0}CommonProjectOptions",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$hedb2fcde1195d5cc896e52b035e111a_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 5618,
+    "sha256": "cb2078f3e7094d7f22044865ef19e6b4e6947cead28445bda94d5e8aa67377ff",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "com.nomagic.ci.persistence.local.proxy.privatedependencylist",
+    "bytes": 40271,
+    "sha256": "138dd3947d614782e05c22d1736bfbc83ebf37227f55b01f73089ba2d10ee4da",
+    "root": "{http://www.nomagic.com/ns/cameo/client/snapshot/1.0}PrivateDependenciesContainer",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h2c4098f0$h277e$h4f82$h8a52$h7467315542d6_resource_com$dnomagic$dci$dmetamodel$dproject$dsnapshot",
+    "bytes": 7593,
+    "sha256": "bd0fe73f441c95021c37a81b7358ec5be03e32bbf21afe88b6d9199ac59ccd4f",
+    "root": "{http://www.nomagic.com/ns/cameo/client/project/1.0}Project",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "BINARY-121f15a1-385e-4c0d-aab3-50502d13ccbc",
+    "bytes": 55,
+    "sha256": "38e67416f9cd294c2db09b2ab793da8738f5e3931191c788156bdeb7042689d2",
+    "root": "mdOwnedViews",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h44892a3bf693c0a47eb2f3bf10930f_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 182185,
+    "sha256": "34ae7abf195a4c96472043bc75572eeee8194fe86beb81dddb0db454aca728b4",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h2c4098f0$h277e$h4f82$h8a52$h7467315542d6_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 6323,
+    "sha256": "136d1f99cde19a7ea5bb4227982cfa3e2d91df713cf77e1d29fbb0b478068376",
+    "root": "{http://www.omg.org/XMI}XMI",
+    "xmi_id_count": 0
+  },
+  {
+    "member": "proxy.local__PROJECT$h877558e9224f114d50dea1f39a1c119_resource_com$dnomagic$dmagicdraw$duml_umodel$dshared_umodel$dsnapshot",
+    "bytes": 56655,
+    "sha256": "af61b7c603b891c0dfaa989ed81269dc86ac6f96393aa3a57e42e13544987e59",
+    "root": "{http://www.nomagic.com/magicdraw/UML/2.5}Package",
+    "xmi_id_count": 0
+  }
+]

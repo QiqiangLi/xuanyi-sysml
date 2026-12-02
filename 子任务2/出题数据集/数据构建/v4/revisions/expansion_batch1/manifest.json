@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-17T15:50:39.886320+00:00",
+  "train_count": 92,
+  "test_count": 42,
+  "validation_count": 6,
+  "new_train": 20,
+  "new_test": 14,
+  "removed_test_ids": [
+    "HYB-OLD-T2-NEW-016"
+  ],
+  "training_started": false,
+  "train_target_counts": {
+    "OOSEM": 16,
+    "SYSMOD": 16,
+    "Arcadia": 12,
+    "OPM": 12,
+    "JPL State Analysis": 12,
+    "RePoSyD": 12,
+    "PBSE": 12
+  },
+  "test_acceptance_membership_counts": {
+    "OOSEM": 18,
+    "SYSMOD": 15,
+    "Arcadia": 9,
+    "OPM": 6,
+    "JPL State Analysis": 6,
+    "RePoSyD": 7,
+    "PBSE": 6
+  },
+  "test_counts_note": "acceptance memberships overlap; not mutually exclusive class counts",
+  "groups": {
+    "train": {
+      "model_grounded_prose": 72,
+      "plain_natural_requirement": 20
+    },
+    "test": {
+      "plain_natural_requirement": 22,
+      "model_grounded_prose": 20
+    }
+  },
+  "formal_or_code_count": 0,
+  "checks": "unique IDs; no exact/whitespace duplicate prompts within or across splits; validation distinct; all direct read edges exact and acyclic; these are not semantic guarantees",
+  "files": {
+    "train_balanced.json": "bce434b574a3e09ea64e506592c9c8faa2e77d64650c44c5141f7d7b83f74370",
+    "test_v3.json": "425d9b58d3cbd4858c3fd67bb524197787401c894bdb74c78c9c21f3a8cce02c"
+  },
+  "candidate_sha256": {
+    "candidate_a.json": "5511c5a647af8ad78ca3177d551c6d499961094c2568b36f460aacf2e4c5c0cb",
+    "candidate_b.json": "5c21e8249e5e89664a23db74bcceb4a9590ae9b7640979df392f2a10a4292419"
+  }
+}

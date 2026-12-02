@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-17T15:50:39.886320+00:00",
+  "train_count": 91,
+  "test_count": 42,
+  "validation_count": 4,
+  "new_train": 20,
+  "new_test": 14,
+  "removed_test_ids": [
+    "HYB-OLD-T2-NEW-016"
+  ],
+  "training_started": false,
+  "train_target_counts": {
+    "OOSEM": 16,
+    "SYSMOD": 16,
+    "Arcadia": 12,
+    "OPM": 12,
+    "JPL State Analysis": 12,
+    "RePoSyD": 11,
+    "PBSE": 12
+  },
+  "test_acceptance_membership_counts": {
+    "OOSEM": 18,
+    "SYSMOD": 15,
+    "Arcadia": 9,
+    "OPM": 6,
+    "JPL State Analysis": 6,
+    "RePoSyD": 7,
+    "PBSE": 6
+  },
+  "test_counts_note": "acceptance memberships overlap; not mutually exclusive class counts",
+  "groups": {
+    "train": {
+      "model_grounded_prose": 72,
+      "plain_natural_requirement": 19
+    },
+    "test": {
+      "plain_natural_requirement": 22,
+      "model_grounded_prose": 20
+    }
+  },
+  "formal_or_code_count": 0,
+  "checks": "unique IDs; no exact/whitespace duplicate prompts within or across splits; validation distinct; all direct read edges exact and acyclic; these are not semantic guarantees",
+  "files": {
+    "train_balanced.json": "2235c9509ffeee77421c975355e0af29bc6e75584e5eec06a22092790ef42ae4",
+    "test_v3.json": "425d9b58d3cbd4858c3fd67bb524197787401c894bdb74c78c9c21f3a8cce02c"
+  },
+  "candidate_sha256": {
+    "candidate_a.json": "5511c5a647af8ad78ca3177d551c6d499961094c2568b36f460aacf2e4c5c0cb",
+    "candidate_b.json": "5c21e8249e5e89664a23db74bcceb4a9590ae9b7640979df392f2a10a4292419"
+  },
+  "validation_file": "子任务2/验证集/验证集_v4.json",
+  "validation_sha256": "f9ff2457e04d3ee05a54ef4f1607d73050eae410831751e5623821484d5eb0be",
+  "prelaunch_removed_train_ids": [
+    "V4-NL-TRAIN-RePoSyD-003"
+  ],
+  "new_train_active": 19
+}

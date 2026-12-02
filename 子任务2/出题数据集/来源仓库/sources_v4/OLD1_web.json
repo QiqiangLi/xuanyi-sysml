@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Pilot-Implementation/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Vehicle%20Example/VehicleDefinitions.sysml",
+      "title": null,
+      "raw_content": "package VehicleDefinitions {\ndoc\n/\\\n\\ Example vehicle definitions model.\n\\/\nprivate import ScalarValues::\\;\nprivate import Quantities::\\;\nprivate import MeasurementReferences::\\;\nprivate import ISQ::\\;\nprivate import SI::\\;\n/\\ PART DEFINITIONS \\/\npart def Vehicle {\nattribute mass :> ISQ::mass;\n}\npart def Transmission;\npart def AxleAssembly;\npart def Axle {\nport leftMountingPoint: AxleMountIF;\nport rightMountingPoint: AxleMountIF;\n}\npart def Wheel {\nport hub: WheelHubIF;\n}\npart def Lugbolt {\nattribute tighteningTorque :> ISQ::torque;\n}\n/\\ PORT DEFINITIONS \\/\nport def DriveIF {\nin driveTorque :> ISQ::torque;\n}\nport def AxleMountIF {\nout transferredTorque :> ISQ::torque;\n}\nport def WheelHubIF {\nin appliedTorque :> ISQ::torque;\n}\n/\\ INTERFACE DEFINITIONS \\/\ninterface def Mounting {\ndoc /\\ The definition of the interface for mounting a Wheel to an Axle. \\/\nend axleMount: AxleMountIF;\nend hub: WheelHubIF;\nflow axleMount.transferredTorque to hub.appliedTorque;\n}\n}",
+      "images": []
+    }
+  ],
+  "failed_results": [],
+  "response_time": 0.28,
+  "request_id": "5a58ce01-0983-4b91-888e-03b892647d2d",
+  "auth_mode": "keyed"
+}

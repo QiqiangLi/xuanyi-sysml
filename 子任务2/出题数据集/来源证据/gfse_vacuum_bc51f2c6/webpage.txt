@@ -1,0 +1,62 @@
+!!Functions/VacuumingRoboterSystem/Solution Space/VaccuumRobot_view_tree.png
+
+This image depicts the high-level architecture of our robotic vacuum cleaner model.
+As shown, the modules within the architecture import pertinent information from other modules, facilitating the robot's operation.
+!!Functions/VacuumingRoboterSystem/Solution Space/RobotVacuum.sysml
+
+The depicted image shows the controller, which assumes responsibility for interfacing with external systems and relaying information to the various sub-systems.
+!!Functions/VacuumingRoboterSystem/Solution Space/ControllerSystem/Controller.png
+!!Functions/VacuumingRoboterSystem/Solution Space/ControllerSystem/ControllerSystem.sysml
+
+The energy supply sub-system controls electrical energy storage and management.
+!!Functions/VacuumingRoboterSystem/Solution Space/EnergySupplySystem/EnergySupply.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/EnergySupplySystem/Battery.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/EnergySupplySystem/BatteryLevelComputer.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/EnergySupplySystem/Charger.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/EnergySupplySystem/EnergySupplyTypes.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/EnergySupplySystem/VoltageRegulator.sysml
+
+This image portrays the high-level architecture of our navigation system.
+Similarly to the previous module, the architecture imports data from other modules to enable proper functionality
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/NavigationSystem.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/Navigation_BDD_compartments.jpg
+
+This image showcases the Bumber implementation.
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/Bumber/Bumber.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/Bumber/BDD_compartments.jpg
+
+This image showcases the DriveController implementation.
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/DriveController/DriveController.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/DriveController/BDD_compartments.jpg
+
+This image showcases the Engine implementation.
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/Engine/Engine.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/Engine/BDD_compartments.jpg
+
+This image showcases the LaserTower implementation.
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/LaserTower/LaserTower.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/LaserTower/BDD_compartments.jpg
+
+This image showcases the InfraredController implementation.
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/InfraredController/InfraredController.sysml
+!!Functions/VacuumingRoboterSystem/Solution Space/NavigationSystem/InfraredController/BDD_compartments.jpg
+
+This image showcases the public ports utilized in the system's operation.
+!!Functions/VacuumingRoboterSystem/Solution Space/Ports&Signals/Port.png
+!!Functions/VacuumingRoboterSystem/Solution Space/Ports&Signals/RobotPortDefs.sysml
+
+ToDo: add description.
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/VaccuumingSystem.png
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/VacuumingSystem.sysml
+
+ToDo: add description.
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/BrushSystem.png
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/BrushSystem.sysml
+
+ToDo: add description.
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/FilterSystem.png
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/FilterSystem.sysml
+
+ToDo: add description.
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/SuctionDevice.png
+!!Functions/VacuumingRoboterSystem/Solution Space/VacuumingSystem/SuctionDevice.sysml

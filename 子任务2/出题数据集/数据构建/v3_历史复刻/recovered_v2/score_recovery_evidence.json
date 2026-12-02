@@ -1,0 +1,45 @@
+{
+  "source_session_id": null,
+  "successful_write_line": 3438,
+  "successful_write_result_line": 3441,
+  "successful_patch_lines": [
+    3469,
+    3476
+  ],
+  "successful_patch_result_lines": [
+    3472,
+    3479
+  ],
+  "excluded_failed_patch_lines": [
+    3432,
+    3453
+  ],
+  "final_historical_run_line": 3483,
+  "historical_success_result_line": 3486,
+  "recovery_policy": "Extract exact PowerShell here-string from successful write then apply only two verified successful historical hunks. No logic edits. UTF-8 LF export, original Windows newline byte identity not asserted.",
+  "sha256": "560cd21342af3374c9368c223d13be0ca835a481ff4a7e0f8aa89fac9ef0600d",
+  "regression": [
+    {
+      "group": "base",
+      "equal_complete_json": true,
+      "differing_keys": [],
+      "count": 20,
+      "method_hit_rate": 0.0,
+      "work_f1": null,
+      "work_f1_all_zero_fill": 0.0,
+      "dependency_f1": null,
+      "dependency_f1_all_zero_fill": 0.0
+    },
+    {
+      "group": "adapter",
+      "equal_complete_json": true,
+      "differing_keys": [],
+      "count": 20,
+      "method_hit_rate": 0.75,
+      "work_f1": 0.711111111111111,
+      "work_f1_all_zero_fill": 0.711111111111111,
+      "dependency_f1": 0.8571428571428571,
+      "dependency_f1_all_zero_fill": 0.8571428571428571
+    }
+  ]
+}

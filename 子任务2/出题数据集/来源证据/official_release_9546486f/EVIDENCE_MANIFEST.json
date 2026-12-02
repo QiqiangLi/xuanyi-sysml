@@ -1,0 +1,161 @@
+{
+  "status": "evidence_verified_awaiting_family_split_freeze_no_samples_created",
+  "verified_at_utc": "2026-11-15T23:06:02.844692+00:00",
+  "repository": "Systems-Modeling/SysML-v2-Release",
+  "repository_url": "https://github.com/Systems-Modeling/SysML-v2-Release",
+  "commit": "9546486f49f704d1df092e3f252f4fcfbce534dd",
+  "origin_basis": "README identifies OMG Systems Modeling Community Reference Implementation Working Group as maintainer.",
+  "license": "EPL-2.0",
+  "license_evidence": "LICENSE",
+  "scope": "Fetched source text and license only; did not execute repository scripts or parser. Git blob hashes checked against pinned tree.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 14198,
+      "lines": 277,
+      "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303",
+      "git_blob_sha1": "e23ece2c852415800ac224b74ede6c5849f6f88d",
+      "git_tree_blob_verified": true,
+      "permalink": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7752,
+      "lines": 99,
+      "sha256": "e86a23b3cefc0835fffc34d2970028ed3e227121f65eab43ad2f314e46a778a7",
+      "git_blob_sha1": "ff728134e0718803260e350470fc60b024b01fb8",
+      "git_tree_blob_verified": true,
+      "permalink": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/README.md"
+    },
+    {
+      "path": "sysml/src/examples/Camera Example/Camera.sysml",
+      "bytes": 238,
+      "lines": 14,
+      "sha256": "6ad1fad43c0fee8ca64ce01f7efb7b0477984711f4e59db85f801a8e56bd33bf",
+      "git_blob_sha1": "28d9fd1f77c4e81fd8ea68d528fad94bf70f49a4",
+      "git_tree_blob_verified": true,
+      "permalink": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Camera%20Example/Camera.sysml"
+    },
+    {
+      "path": "sysml/src/examples/Camera Example/PictureTaking.sysml",
+      "bytes": 261,
+      "lines": 12,
+      "sha256": "355a83a27952516c71ff6eb5a4a56354cf2ae9433f0e2ae5cc272bf27c6656ed",
+      "git_blob_sha1": "3994a3a76fe06eb77ffd58fefcfa6e0abd6db780",
+      "git_tree_blob_verified": true,
+      "permalink": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Camera%20Example/PictureTaking.sysml"
+    },
+    {
+      "path": "sysml/src/examples/Flashlight Example/Flashlight Example.sysml",
+      "bytes": 1245,
+      "lines": 59,
+      "sha256": "0b90c2fa75f7ff82495418c3bc366802c6646f8618878845af0bc3975286f8f9",
+      "git_blob_sha1": "07c48aab8518bb9821a43c2be3f2b81732262039",
+      "git_tree_blob_verified": true,
+      "permalink": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/9546486f49f704d1df092e3f252f4fcfbce534dd/sysml/src/examples/Flashlight%20Example/Flashlight%20Example.sysml"
+    }
+  ],
+  "families": {
+    "camera": {
+      "independent_family": "camera_picture_taking",
+      "files": [
+        "sysml/src/examples/Camera Example/Camera.sysml",
+        "sysml/src/examples/Camera Example/PictureTaking.sysml"
+      ],
+      "facts": [
+        {
+          "file": "sysml/src/examples/Camera Example/PictureTaking.sysml",
+          "lines": [
+            2,
+            5
+          ],
+          "fact": "Exposure为part定义；Focus有一个Exposure输出xrsl，Shoot有一个Exposure输入xsf。"
+        },
+        {
+          "file": "sysml/src/examples/Camera Example/PictureTaking.sysml",
+          "lines": [
+            7,
+            11
+          ],
+          "fact": "takePicture包含focus:Focus[1]及shoot:Shoot[1]，显式Exposure流从focus.xrsl到shoot.xsf。"
+        },
+        {
+          "file": "sysml/src/examples/Camera Example/Camera.sysml",
+          "lines": [
+            4,
+            11
+          ],
+          "fact": "Camera执行takePicture[*]，focusingSubsystem执行focus，imagingSubsystem执行shoot。"
+        }
+      ],
+      "quantities": {
+        "source_files": 2,
+        "subsystems_named": 2,
+        "action_definitions": 2,
+        "explicit_typed_data_flows": 1,
+        "physical_numeric_parameters": 0
+      },
+      "limitations": [
+        "未展示具体Exposure属性、成像参数、焦距或曝光时间。",
+        "没有算法实现、实际相机实例、运行结果或性能验证。",
+        "普通flow不应被改写为额外已存在的时序/成功保证。"
+      ]
+    },
+    "flashlight": {
+      "independent_family": "flashlight_illumination",
+      "files": [
+        "sysml/src/examples/Flashlight Example/Flashlight Example.sysml"
+      ],
+      "facts": [
+        {
+          "file": "sysml/src/examples/Flashlight Example/Flashlight Example.sysml",
+          "lines": [
+            3,
+            12
+          ],
+          "fact": "定义OnOffCmd和Light两个attribute类型；命令端口和光端口各声明一个输出。"
+        },
+        {
+          "file": "sysml/src/examples/Flashlight Example/Flashlight Example.sysml",
+          "lines": [
+            14,
+            44
+          ],
+          "fact": "context中user、flashlight、reflectingSource分别分配发送命令、产生定向光及反射光动作；flashlight命令端口与reflectingSource光端口使用共轭方向。"
+        },
+        {
+          "file": "sysml/src/examples/Flashlight Example/Flashlight Example.sysml",
+          "lines": [
+            22,
+            24
+          ],
+          "fact": "userToFlashlight显式连接用户命令端口和手电命令端口，并执行onOffCmdFlow。"
+        },
+        {
+          "file": "sysml/src/examples/Flashlight Example/Flashlight Example.sysml",
+          "lines": [
+            45,
+            55
+          ],
+          "fact": "illuminateRegion通过两个succession flow依次传命令和Light给三个动作。"
+        }
+      ],
+      "quantities": {
+        "source_files": 1,
+        "context_parts_named": 3,
+        "port_definitions": 2,
+        "explicit_interfaces": 1,
+        "actions_in_illumination": 3,
+        "succession_flows": 2,
+        "physical_numeric_parameters": 0
+      },
+      "limitations": [
+        "OnOffCmd只是attribute定义，未给开关枚举值、状态机或消抖策略。",
+        "不存在电池容量、光强数值、功耗或照明距离等数值要求。",
+        "行为层存在lightFlow，但结构层只显式定义userToFlashlight接口，未展示flashlight到reflectingSource的光端口连接。",
+        "没有实际执行或照度验证结果。"
+      ]
+    }
+  },
+  "split_warning": "Freeze by entire family before creating samples. Camera training/example derivatives are same family; flashlight variants/tutorial descendants same family. Do not split by filename or prompt rewrite."
+}

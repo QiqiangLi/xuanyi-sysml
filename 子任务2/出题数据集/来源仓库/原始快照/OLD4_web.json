@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "url": "https://raw.githubusercontent.com/MBSE4U/sysmod-sysmlv2/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemLogicalArchitecture.sysml",
+      "title": null,
+      "raw_content": "package  DeliveryDroneSystemLogicalArchitecture {\ndoc\n/\\\n\\ SYSMOD Example Model: Delivery Drone\n\\\n\\ Definition of the Delivery Drone Logical Architecture,\n\\\n\\ Licensed under the Apache License, Version 2.0 (the \"License\");\n\\ you may not use this file except in compliance with the License.\n\\ You may obtain a copy of the License at\n\\\n\\ \n\\\n\\ Unless required by applicable law or agreed to in writing, software\n\\ distributed under the License is distributed on an \"AS IS\" BASIS,\n\\ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n\\ See the License for the specific language governing permissions and\n\\ limitations under the License.\n\\\n\\ Copyright 2026, MBSE4U, Tim Weilkiens\n\\/\nprivate import SYSMOD::\\;\nsystemContext part def DeliveryDroneLogicalContext :> DD\\_SPECIFICATION::DeliveryDroneSystemContext {\ndoc\n/\\ The context of the logical architecture. \\/\nsystem part :>> deliveryDroneSystem : DeliveryDroneLogicalSystem;\nuse case :>> deliverPackage : DD\\_SPECIFICATION::UseCases::DeliverPackage {\nsubject :>> droneSystem :> deliveryDroneSystem;\n}\nuse case :>> chargeDrone : DD\\_SPECIFICATION::UseCases::ChargeDrone {\nsubject :>> droneSystem :> deliveryDroneSystem;\n}\nuse case :>> reportFleetStatus : DD\\_SPECIFICATION::UseCases::ReportFleetStatus {\nsubject :>> droneSystem :> deliveryDroneSystem;\n}\nuse case :>> handleEmergencyLanding : DD\\_SPECIFICATION::UseCases::HandleEmergencyLanding {\nsubject :>> droneSystem :> deliveryDroneSystem;\n}\nuse case :>> monitorDroneHealth : DD\\_SPECIFICATION::UseCases::MonitorDroneHealth {\nsubject :>> droneSystem :> deliveryDroneSystem;\n}\n}\npart def DeliveryDroneLogicalSystem :> DD\\_SPECIFICATION::DeliveryDroneSystem {\ndoc\n/\\ The logical architecture: technology-independent building blocks that\n\\ realize the functional architecture. \\/\npart flightControl {\ndoc\n/\\ Keeps each drone on its route, including the air charging rendezvous. \\/\n}\npart fleetCoordination {\ndoc\n/\\ Assigns deliveries and pairs charger drones with low-battery drones. \\/\n}\npart energyManagement {\ndoc\n/\\ Monitors batteries and decides when a drone needs an air charge. \\/\n}\n}\n}",
+      "images": []
+    }
+  ],
+  "failed_results": [],
+  "response_time": 0.34,
+  "request_id": "dda6e486-6a64-4840-ae1a-87b3488a0f64",
+  "auth_mode": "keyed"
+}

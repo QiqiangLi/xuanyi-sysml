@@ -1,0 +1,2060 @@
+[
+  {
+    "id": "HYB-OLD-T2-NEW-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划配送无人机系统，需要界定配送无人机系统需求与场景。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。当前只给出了这个任务目标，具体需求、设计细节和已有记录尚未提供；请把需要了解的信息及获取、确认工作列出来，不要假定已经知道具体部件、接口、状态或参数。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于场景的需求工程与系统上下文界定方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并分析现有项目背景资料、行业法规及利益相关者初步期望\",\n      \"读取\": [\n        \"项目章程草案\",\n        \"行业无人机配送法规汇编\",\n        \"利益相关者访谈记录\"\n      ],\n      \"产出\": [\n        \"系统背景与约束分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"识别并定义配送无人机系统的核心利益相关者及其具体需求\",\n      \"读取\": [\n        \"系统背景与约束分析报告\"\n      ],\n      \"产出\": [\n        \"利益相关者需求清单\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"构建配送无人机系统的高层使用场景（Use Cases）与操作场景（Operational Scenarios）\",\n      \"读取\": [\n        \"利益相关者需求清单\"\n      ],\n      \"产出\": [\n        \"系统场景描述文档\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"界定系统边界，识别系统与环境（如空域、地面站、用户）的交互接口\",\n      \"读取\": [\n        \"系统场景描述文档\",\n        \"系统背景与约束分析报告\"\n      ],\n      \"产出\": [\n        \"系统上下文定义文档\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"将场景需求转化为系统级功能需求与非功能需求\",\n      \"读取\": [\n        \"系统场景描述文档\",\n        \"系统上下文定义文档\"\n      ],\n      \"产出\": [\n        \"系统需求规格说明书\"\n      ]\n    },\n    {\n      \"id\": \"W6\",\n      \"内容\": \"组织需求评审会议，确认需求完整性、一致性与可追溯性\",\n      \"读取\": [\n        \"系统需求规格说明书\",\n        \"利益相关者需求清单\"\n      ],\n      \"产出\": [\n        \"已确认的系统需求基线\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"系统背景与约束分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"利益相关者需求清单\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"系统场景描述文档\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"系统背景与约束分析报告\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"系统场景描述文档\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"系统上下文定义文档\"\n    },\n    {\n      \"from\": \"W5\",\n      \"to\": \"W6\",\n      \"产出\": \"系统需求规格说明书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W6\",\n      \"产出\": \"利益相关者需求清单\"\n    }\n  ]\n}",
+    "input_fingerprint": "b96faf3c70683ef0e2b4bb57b01c64901845d5f4d0edfd201768266c33161812",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "ca10fe985244d2c3c4889450bc9cb78d00e762af384bcdb8551dd834c2d37950",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 257,
+    "output_tokens": 802
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-003",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划无人机系统，需要梳理无人机任务和环境约束。给定的模型摘录中，应急降落任务的 identifyLandingSite 活动读取 envData，其中包括用于评估候选降落点的地形与障碍物资料。摘录没有说明候选点的可接受条件，也没有说明由谁确认这些资料适用于本次任务。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。请把还需了解的信息及获取、确认工作列出来。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求驱动的模型分解与约束显式化方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并梳理无人机任务场景中的环境约束需求，明确应急降落任务对地形与障碍物的具体可接受条件（如坡度、净空高度、地面承重等）。\",\n      \"读取\": [\n        \"无人机系统总体需求规格说明书\",\n        \"任务操作手册（草案）\",\n        \"相关航空安全法规与标准\"\n      ],\n      \"产出\": [\n        \"应急降落环境约束需求清单\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析现有模型摘录中 envData 的数据结构，识别缺失的元数据定义，并确定负责确认数据适用性的角色或系统组件。\",\n      \"读取\": [\n        \"现有 SysML 模型摘录（包含 identifyLandingSite 活动与 envData 定义）\",\n        \"无人机系统架构上下文图\"\n      ],\n      \"产出\": [\n        \"envData 数据完整性分析报告\",\n        \"数据确认责任矩阵\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"基于 W1 产出的约束清单，定义候选降落点的评估逻辑与判定规则，并补充至模型中。\",\n      \"读取\": [\n        \"应急降落环境约束需求清单\"\n      ],\n      \"产出\": [\n        \"降落点评估规则定义文档\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"基于 W2 产出的责任矩阵，在模型中明确 envData 的确认流程与数据源验证机制。\",\n      \"读取\": [\n        \"数据确认责任矩阵\"\n      ],\n      \"产出\": [\n        \"数据确认流程模型片段\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"整合 W3 和 W4 的产出，更新 identifyLandingSite 活动模型，确保其输入（envData）与处理逻辑（评估规则）及确认机制完整闭环。\",\n      \"读取\": [\n        \"降落点评估规则定义文档\",\n        \"数据确认流程模型片段\",\n        \"现有 SysML 模型摘录\"\n      ],\n      \"产出\": [\n        \"完善后的应急降落任务模型规划方案\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"应急降落环境约束需求清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"数据确认责任矩阵\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"降落点评估规则定义文档\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"数据确认流程模型片段\"\n    }\n  ]\n}",
+    "input_fingerprint": "e119361f2178f9792316aa57edfb501e71400e91f6aa5f7e8586ade6774cb04f",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "1944cf0d2d29e09f40f16cbfe8aa2b42552975bb5e866d04d0b6445b766eb796",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 275,
+    "output_tokens": 710
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-008",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划车辆系统，需要建立需求到车辆结构的追踪关系。给定的模型摘录声明紧固件类型 Lugbolt 具有 tighteningTorque 属性。新增题设：项目拟订一条检修要求，针对一次车轮安装，应能查到该次实际使用的紧固件及对应的紧固扭矩记录。摘录未给出具体安装实例、该次的紧固扭矩记录或合格限值。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。请把还需了解的信息及获取、确认工作列出来。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求驱动的系统架构分解与属性映射规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"调研并确认车辆检修流程中关于‘单次车轮安装’的具体业务定义、数据记录规范及合格扭矩限值标准\",\n      \"读取\": [\n        \"车辆检修作业指导书\",\n        \"紧固件质量验收标准\",\n        \"现有维修记录数据库 schema\"\n      ],\n      \"产出\": [\n        \"检修业务需求规格说明书（含单次安装定义与限值）\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析现有 SysML 模型中 Lugbolt 类定义，确认 tighteningTorque 属性的数据类型、单位及是否支持实例化记录\",\n      \"读取\": [\n        \"现有车辆系统 SysML 模型（含 Lugbolt 类定义）\"\n      ],\n      \"产出\": [\n        \"Lugbolt 类属性适配性分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"定义‘车轮安装事件’（WheelAssemblyEvent）概念模型，建立其与具体紧固件实例及扭矩记录值的关联关系\",\n      \"读取\": [\n        \"检修业务需求规格说明书\",\n        \"Lugbolt 类属性适配性分析报告\"\n      ],\n      \"产出\": [\n        \"车轮安装事件概念模型定义\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"规划从‘检修需求’到‘车轮安装事件’再到‘紧固件实例及扭矩属性’的追踪路径与数据流\",\n      \"读取\": [\n        \"检修业务需求规格说明书\",\n        \"车轮安装事件概念模型定义\"\n      ],\n      \"产出\": [\n        \"需求至结构追踪映射方案\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"制定模型扩展计划，明确需在 SysML v2 中新增的包、类、关联及属性约束以支持上述追踪\",\n      \"读取\": [\n        \"需求至结构追踪映射方案\",\n        \"现有车辆系统 SysML 模型\"\n      ],\n      \"产出\": [\n        \"SysML 模型扩展实施计划\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"检修业务需求规格说明书（含单次安装定义与限值）\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"Lugbolt 类属性适配性分析报告\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"检修业务需求规格说明书（含单次安装定义与限值）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"车轮安装事件概念模型定义\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"需求至结构追踪映射方案\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"Lugbolt 类属性适配性分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "1e2a740d245cf21d86c91abb648b638940a2b9834789da8fb1382ef641338c15",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "480662676f02673935aa2902034b39f66d6f261e5f9e80d0e23085876cc3b2c8",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 288,
+    "output_tokens": 780
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-010",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划车辆系统，需要界定车辆系统边界与组成。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。当前只给出了这个任务目标，具体需求、设计细节和已有记录尚未提供；请把需要了解的信息及获取、确认工作列出来，不要假定已经知道具体部件、接口、状态或参数。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求驱动的边界界定与系统分解规划法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并分析车辆系统的高层需求文档、法规标准及利益相关者期望，以明确系统功能范围。\",\n      \"读取\": [\n        \"高层需求文档\",\n        \"行业法规标准\",\n        \"利益相关者访谈记录\"\n      ],\n      \"产出\": [\n        \"已确认的系统功能需求列表\",\n        \"系统边界初步定义草案\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"识别并梳理车辆系统的外部环境、交互对象及物理约束，界定系统与环境的接口。\",\n      \"读取\": [\n        \"已确认的系统功能需求列表\",\n        \"系统边界初步定义草案\",\n        \"环境约束描述文档\"\n      ],\n      \"产出\": [\n        \"系统环境交互矩阵\",\n        \"系统物理边界定义\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"基于功能需求与物理边界，规划车辆系统的顶层逻辑分解结构（子系统划分）。\",\n      \"读取\": [\n        \"已确认的系统功能需求列表\",\n        \"系统物理边界定义\",\n        \"系统环境交互矩阵\"\n      ],\n      \"产出\": [\n        \"车辆系统顶层逻辑分解方案\",\n        \"子系统功能分配草案\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"组织专家评审会议，确认系统边界、接口定义及顶层分解方案的合理性与完整性。\",\n      \"读取\": [\n        \"系统物理边界定义\",\n        \"系统环境交互矩阵\",\n        \"车辆系统顶层逻辑分解方案\",\n        \"子系统功能分配草案\"\n      ],\n      \"产出\": [\n        \"系统边界与组成确认报告\",\n        \"修订后的系统分解架构基线\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"已确认的系统功能需求列表\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"系统边界初步定义草案\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"系统物理边界定义\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"系统环境交互矩阵\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"车辆系统顶层逻辑分解方案\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"子系统功能分配草案\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"系统物理边界定义\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"系统环境交互矩阵\"\n    }\n  ]\n}",
+    "input_fingerprint": "5af1bac18fcf1260544446e083c7afb6d928f97cf53e2a6a9cb7bc2674ab6d8c",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "c366a2f5d8d61a6d1423934c2935d1a8b3ac03decb0cf1e667c12010269ce408",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 255,
+    "output_tokens": 747
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-011",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划无人机系统，需要整理无人机系统接口与状态关系。材料中，pollDrones 接收 StatusRequest 并输出 DroneStatus；reportDroneStatus 读取 SensorData 和 TaskData，输出 DroneStatus。无人机状态定义另列 flying，表示无人机在空中。本次摘录未提供进入或离开 flying 的触发条件。团队希望弄清收到状态报告时，对无人机的飞行状态能作出哪些有依据的判断。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于行为与状态机协同的接口分析\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析 pollDrones 接口定义，明确 StatusRequest 输入与 DroneStatus 输出的数据契约\",\n      \"读取\": [\"pollDrones 接口规范文档\"],\n      \"产出\": [\"pollDrones 接口数据流图\"]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"解析 reportDroneStatus 接口定义，梳理 SensorData 和 TaskData 输入与 DroneStatus 输出的映射逻辑\",\n      \"读取\": [\"reportDroneStatus 接口规范文档\"],\n      \"产出\": [\"reportDroneStatus 接口数据流图\"]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"定义无人机系统状态机，明确 flying 状态及其属性，并标注当前缺失的进入/离开触发条件\",\n      \"读取\": [\"无人机状态定义文档\"],\n      \"产出\": [\"无人机状态机模型（含 flying 状态）\"]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"建立接口数据流与状态机状态的关联映射，分析 DroneStatus 输出字段对 flying 状态的支撑能力\",\n      \"读取\": [\"pollDrones 接口数据流图\", \"reportDroneStatus 接口数据流图\", \"无人机状态机模型（含 flying 状态）\"],\n      \"产出\": [\"接口 - 状态关联分析矩阵\"]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"基于关联分析矩阵，推导在收到状态报告时可对 flying 状态作出的有依据判断，并识别因缺失触发条件导致的判断盲区\",\n      \"读取\": [\"接口 - 状态关联分析矩阵\"],\n      \"产出\": [\"飞行状态判断依据报告\"]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"pollDrones 接口数据流图\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"reportDroneStatus 接口数据流图\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"无人机状态机模型（含 flying 状态）\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"接口 - 状态关联分析矩阵\"\n    }\n  ]\n}",
+    "input_fingerprint": "e4ad518a9054e30127fe0fcaab6c50655a32513a550750385c0a494e53a0f063",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "1d8fdabe431c1dcf6df5c9976727be0ded021c772f953ea61e727aa86d6251f3",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 291,
+    "output_tokens": 592
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-012",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划无人机系统，需要整理功能到逻辑部件的分配关系。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。当前只给出了这个任务目标，具体需求、设计细节和已有记录尚未提供；请把需要了解的信息及获取、确认工作列出来，不要假定已经知道具体部件、接口、状态或参数。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求驱动的功能分解与逻辑分配方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并分析无人机系统的高层需求文档，识别关键功能需求\",\n      \"读取\": [\n        \"系统需求规格说明书\",\n        \"项目背景资料\"\n      ],\n      \"产出\": [\n        \"已识别的功能需求列表\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"梳理现有无人机系统架构记录，确认已定义的逻辑部件及其接口\",\n      \"读取\": [\n        \"现有系统架构文档\",\n        \"逻辑部件定义记录\"\n      ],\n      \"产出\": [\n        \"逻辑部件清单及接口描述\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"将识别出的功能需求分解为可分配的子功能，并建立功能层级结构\",\n      \"读取\": [\n        \"已识别的功能需求列表\"\n      ],\n      \"产出\": [\n        \"功能分解树及子功能定义\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"分析功能与逻辑部件的匹配关系，初步建立功能到逻辑部件的分配映射\",\n      \"读取\": [\n        \"功能分解树及子功能定义\",\n        \"逻辑部件清单及接口描述\"\n      ],\n      \"产出\": [\n        \"功能-逻辑部件初步分配矩阵\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"验证分配映射的完整性与一致性，确认是否存在未分配功能或部件过载\",\n      \"读取\": [\n        \"功能-逻辑部件初步分配矩阵\",\n        \"系统约束条件文档\"\n      ],\n      \"产出\": [\n        \"分配关系验证报告\"\n      ]\n    },\n    {\n      \"id\": \"W6\",\n      \"内容\": \"根据验证结果调整分配方案，形成最终的功能到逻辑部件分配关系\",\n      \"读取\": [\n        \"分配关系验证报告\",\n        \"功能-逻辑部件初步分配矩阵\"\n      ],\n      \"产出\": [\n        \"最终功能-逻辑部件分配关系文档\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"已识别的功能需求列表\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"逻辑部件清单及接口描述\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"功能分解树及子功能定义\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"功能-逻辑部件初步分配矩阵\"\n    },\n    {\n      \"from\": \"W5\",\n      \"to\": \"W6\",\n      \"产出\": \"分配关系验证报告\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W6\",\n      \"产出\": \"功能-逻辑部件初步分配矩阵\"\n    }\n  ]\n}",
+    "input_fingerprint": "8f3a0435cbc821e793e19a8a3b6641973b23a02c9fa6e0c0846b8680222acf03",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "335148cf0b08b4791f65578701f57253f3519c4d64a48d319a39821b6a11038f",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 257,
+    "output_tokens": 754
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-013",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划无人机系统，需要分析两处逻辑部件连接能够支持什么结论。材料声明 powerManagementModule 的 ctrlPort 输出 status，droneControlUnit 的 powerCtrlPort 输入 batteryStatus，两项属性的类型均为 BatteryCapacityKind，两个端口之间有连接。材料还声明 battery 与 powerManagementModule 相连，这处连接没有注明端口、交换项或方向。本次只交付这两处连接的接口说明，尚未提供运行记录。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求与约束的接口一致性分析\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析 powerManagementModule 与 droneControlUnit 之间的连接定义，提取端口名称、方向及交换数据类型\",\n      \"读取\": [\n        \"powerManagementModule.ctrlPort 输出 status 的声明\",\n        \"droneControlUnit.powerCtrlPort 输入 batteryStatus 的声明\",\n        \"BatteryCapacityKind 类型定义\",\n        \"两处端口间的连接关系声明\"\n      ],\n      \"产出\": [\n        \"PMU-DCU 接口规范文档\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析 battery 与 powerManagementModule 之间的连接，识别缺失的端口、交换项及方向信息\",\n      \"读取\": [\n        \"battery 与 powerManagementModule 的连接声明\"\n      ],\n      \"产出\": [\n        \"Battery-PMU 接口缺口分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"综合两处连接分析结果，生成无人机系统逻辑部件接口说明汇总\",\n      \"读取\": [\n        \"PMU-DCU 接口规范文档\",\n        \"Battery-PMU 接口缺口分析报告\"\n      ],\n      \"产出\": [\n        \"无人机系统逻辑部件接口说明汇总\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"PMU-DCU 接口规范文档\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"Battery-PMU 接口缺口分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "2b9b305c01b1798251abf8810cb840b763b6ffe1ffc31196f7502bfc29b3674e",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "d3e9167fce6b3d7bb6278d507a2efdc3680314d9a7f5b44b90435ed4ea93c420",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 294,
+    "output_tokens": 420
+  },
+  {
+    "id": "HYB-OLD-T2-NEW-014",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "我们正在规划无人机系统，需要建立需求到无人机系统记录的追踪关系。请自主选择适合的主导MBSE方法，规划为完成这项任务需要开展的工作、读取材料、产出和直接依赖。当前只给出了这个任务目标，具体需求、设计细节和已有记录尚未提供；请把需要了解的信息及获取、确认工作列出来，不要假定已经知道具体部件、接口、状态或参数。这里只做工作规划，不生成代码，不声称已经完成建模或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求驱动的迭代式MBSE规划法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并确认无人机系统的高层业务需求与系统级功能需求文档\",\n      \"读取\": [\n        \"项目章程\",\n        \"初步需求规格说明书（草案）\",\n        \"利益相关者访谈记录\"\n      ],\n      \"产出\": [\n        \"已确认的需求清单（含唯一标识符）\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"梳理现有无人机系统架构记录，识别已定义的子系统、组件及接口\",\n      \"读取\": [\n        \"现有系统架构文档\",\n        \"历史设计记录\",\n        \"组件接口定义表\"\n      ],\n      \"产出\": [\n        \"系统架构元素清单（含唯一标识符）\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"定义需求与系统架构元素之间的追踪映射规则与粒度标准\",\n      \"读取\": [\n        \"已确认的需求清单\",\n        \"系统架构元素清单\",\n        \"企业建模标准规范\"\n      ],\n      \"产出\": [\n        \"需求-架构追踪映射规则文档\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定SysML v2模型中需求追踪关系的建模策略与视图规划\",\n      \"读取\": [\n        \"需求-架构追踪映射规则文档\",\n        \"SysML v2标准规范\",\n        \"目标建模工具能力说明\"\n      ],\n      \"产出\": [\n        \"SysML v2需求追踪建模策略文档\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"建立需求到系统记录的初步追踪关系草案并验证逻辑一致性\",\n      \"读取\": [\n        \"已确认的需求清单\",\n        \"系统架构元素清单\",\n        \"SysML v2需求追踪建模策略文档\"\n      ],\n      \"产出\": [\n        \"需求-系统记录追踪关系草案\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"已确认的需求清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"系统架构元素清单\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"需求-架构追踪映射规则文档\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"SysML v2需求追踪建模策略文档\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W5\",\n      \"产出\": \"已确认的需求清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"系统架构元素清单\"\n    }\n  ]\n}",
+    "input_fingerprint": "637834112c40ec12a0b9a0230915a50dfa00093a3cd2ddfa23c51015b0ce2428",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "03d847562a95887404f5eb10dfa4e288d92e66a125076e78e4ffb840d6f4ab89",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 257,
+    "output_tokens": 722
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：Spacecraft承担ExecuteDescentBurn，GroundSupportSystem承担MonitorDescent，Crew承担ManuallyPilotLander。三项功能都读取VehicleStatus，分别输出descentStatus、monitoredStatus和pilotedStatus；监测说明涉及高度速度，人工驾驶说明涉及避障。材料没有指挥权转移和遥测交换绑定。\n本次任务：降落期间，自动推力、地面监测与人工避障应如何协调？团队需要了解三方之间哪些信息和操作权限尚待明确。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于行为交互与接口差距分析的方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析给定事实，提取Spacecraft、GroundSupportSystem和Crew的功能定义及其输入输出数据流\",\n      \"读取\": [\n        \"模型材料事实：Spacecraft承担ExecuteDescentBurn，GroundSupportSystem承担MonitorDescent，Crew承担ManuallyPilotLander\"\n      ],\n      \"产出\": \"功能与数据流映射表\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析VehicleStatus作为共享输入在三个功能中的具体使用场景及语义差异\",\n      \"读取\": [\n        \"模型材料事实：三项功能都读取VehicleStatus\"\n      ],\n      \"产出\": \"VehicleStatus语义分析文档\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"识别自动推力、地面监测与人工避障在高度速度及避障逻辑上的潜在冲突点\",\n      \"读取\": [\n        \"模型材料事实：监测说明涉及高度速度，人工驾驶说明涉及避障\"\n      ],\n      \"产出\": \"功能冲突与协调需求清单\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"基于冲突清单，推导三方之间缺失的指挥权转移机制与遥测交换绑定需求\",\n      \"读取\": [\n        \"模型材料事实：材料没有指挥权转移和遥测交换绑定\"\n      ],\n      \"产出\": \"待明确信息与操作权限需求规格\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"功能与数据流映射表\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"功能与数据流映射表\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"VehicleStatus语义分析文档\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"功能冲突与协调需求清单\"\n    }\n  ]\n}",
+    "input_fingerprint": "7f97fd4facb4ad0a0cdb83d82bb93672569ca8424a9f3adfcf815a76595cb042",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "78fb561c8704abb12f1dbfed15e8a331704d788bef97cf1260b60417037ecaa8",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 308,
+    "output_tokens": 522
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：Crew执行ConnectSpacecraft和TransferCrewAndMaterials，后者读取currentStatus及samples并输出postTransferVehicle；Spacecraft执行DiscardAscentStage，输入currentStatus输出finalVehicle。材料没有转移完成到抛弃许可的绑定。\n本次任务：检查对接、人员物料转移和抛弃上升级的逻辑责任交接，提出避免提前抛弃所需确认的接口需求，不能补写已有联锁。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于事实的逻辑责任流分析与接口缺口识别\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析 Crew 执行 ConnectSpacecraft 和 TransferCrewAndMaterials 的行为逻辑，提取输入输出数据流\",\n      \"读取\": [\n        \"Crew 执行 ConnectSpacecraft 和 TransferCrewAndMaterials 的事实描述\",\n        \"TransferCrewAndMaterials 读取 currentStatus 及 samples 并输出 postTransferVehicle 的事实描述\"\n      ],\n      \"产出\": \"Crew 侧转移操作逻辑与数据流分析表\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"解析 Spacecraft 执行 DiscardAscentStage 的行为逻辑，提取输入输出数据流\",\n      \"读取\": [\n        \"Spacecraft 执行 DiscardAscentStage 的事实描述\",\n        \"DiscardAscentStage 输入 currentStatus 输出 finalVehicle 的事实描述\"\n      ],\n      \"产出\": \"Spacecraft 侧抛弃操作逻辑与数据流分析表\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"对比 Crew 侧输出与 Spacecraft 侧输入，识别逻辑责任交接点及缺失的绑定关系\",\n      \"读取\": [\n        \"Crew 侧转移操作逻辑与数据流分析表\",\n        \"Spacecraft 侧抛弃操作逻辑与数据流分析表\",\n        \"材料没有转移完成到抛弃许可的绑定的事实描述\"\n      ],\n      \"产出\": \"逻辑责任交接缺口分析报告\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"基于缺口分析，定义避免提前抛弃所需的接口需求（确认机制）\",\n      \"读取\": [\n        \"逻辑责任交接缺口分析报告\"\n      ],\n      \"产出\": \"避免提前抛弃的接口需求规格说明\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"Crew 侧转移操作逻辑与数据流分析表\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"Spacecraft 侧抛弃操作逻辑与数据流分析表\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"逻辑责任交接缺口分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "fca3551106db598f623d8ae25921215747a182d6f375391e031f493f9c6741a6",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "fdf44392a0a989b2d471a2d1683062009b1398cc3ef01a1245673dc749253f4a",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 291,
+    "output_tokens": 567
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-003",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：ProvideTranslunarInjectionThrust及ControlTranslunarInjectionBurn分配给LaunchSystem；ExecuteTransearthBurn分配给Spacecraft。前两项细化ExecuteTLIBurn，后者细化ExecuteTEIBurn。材料没有给出两阶段硬件组件或燃料容量。\n本次任务：团队需要能追溯两段转移服务各自的要求、所需功能和承担责任的系统。现有材料能否支持由同一系统承担两段推力任务？请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于分配关系的追溯与一致性分析\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"提取并记录 ExecuteTLIBurn 的细化关系及其分配目标 LaunchSystem\",\n      \"读取\": [\n        \"ProvideTranslunarInjectionThrust 分配给 LaunchSystem\",\n        \"ControlTranslunarInjectionBurn 分配给 LaunchSystem\",\n        \"ProvideTranslunarInjectionThrust 细化 ExecuteTLIBurn\",\n        \"ControlTranslunarInjectionBurn 细化 ExecuteTLIBurn\"\n      ],\n      \"产出\": [\n        \"ExecuteTLIBurn 分配至 LaunchSystem 的追溯记录\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"提取并记录 ExecuteTEIBurn 的细化关系及其分配目标 Spacecraft\",\n      \"读取\": [\n        \"ExecuteTransearthBurn 分配给 Spacecraft\",\n        \"ExecuteTransearthBurn 细化 ExecuteTEIBurn\"\n      ],\n      \"产出\": [\n        \"ExecuteTEIBurn 分配至 Spacecraft 的追溯记录\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"对比两段转移服务的分配目标，分析是否由同一系统承担\",\n      \"读取\": [\n        \"ExecuteTLIBurn 分配至 LaunchSystem 的追溯记录\",\n        \"ExecuteTEIBurn 分配至 Spacecraft 的追溯记录\"\n      ],\n      \"产出\": [\n        \"两段转移服务分配一致性分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"评估现有材料中关于硬件组件和燃料容量的缺失对同一系统承担任务的影响\",\n      \"读取\": [\n        \"材料未提供两阶段硬件组件信息\",\n        \"材料未提供燃料容量信息\",\n        \"两段转移服务分配一致性分析报告\"\n      ],\n      \"产出\": [\n        \"基于现有事实的可行性结论\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"ExecuteTLIBurn 分配至 LaunchSystem 的追溯记录\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"ExecuteTEIBurn 分配至 Spacecraft 的追溯记录\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"两段转移服务分配一致性分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "6d38478d313264fd0efc3273c46cfcbec8fa36f7df3364fbebb1f2186f29efa1",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "d3a60424003ac32756f6900aa08a61b80256a5e37afdad4ae11507220f49a845",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 292,
+    "output_tokens": 596
+  },
+  {
+    "id": "V3-ADD-ARCADIA-TEST-004",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：PerformLunarMission输入MissionPlan及CrewStatus；Crew执行ManageCrewSchedules，其输入currentStatus和输出restedStatus均为CrewStatus，说明涉及工作、睡眠与用餐。材料没有MissionPlan如何影响作息安排的端口或约束。\n本次任务：为使乘员在任务期间能够持续工作，团队需要明确谁负责安排作息、安排作息时需要从任务计划获得什么，以及现有材料能说明多少。工时与睡眠标准尚未给定。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于现有行为交互事实的缺口分析与角色职责推导\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析 PerformLunarMission 行为与 MissionPlan 及 CrewStatus 的输入输出关系，确认任务计划对乘员状态的直接依赖\",\n      \"读取\": [\n        \"PerformLunarMission 输入 MissionPlan 及 CrewStatus 的事实\",\n        \"Crew 执行 ManageCrewSchedules 的输入输出定义\"\n      ],\n      \"产出\": [\n        \"PerformLunarMission 与 CrewStatus 的交互分析记录\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"解析 ManageCrewSchedules 行为中 currentStatus 到 restedStatus 的转换逻辑，推导作息安排（工作、睡眠、用餐）的隐含规则\",\n      \"读取\": [\n        \"Crew 执行 ManageCrewSchedules 的输入输出定义\"\n      ],\n      \"产出\": [\n        \"ManageCrewSchedules 作息转换逻辑推导报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"识别现有材料中关于 MissionPlan 如何影响作息安排的缺失信息，明确需要补充的端口或约束定义\",\n      \"读取\": [\n        \"PerformLunarMission 与 CrewStatus 的交互分析记录\",\n        \"ManageCrewSchedules 作息转换逻辑推导报告\",\n        \"材料没有 MissionPlan 如何影响作息安排的端口或约束的事实\"\n      ],\n      \"产出\": [\n        \"MissionPlan 与作息安排关联的缺口分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"基于行为执行主体（Crew）推导负责安排作息的角色职责，并界定其所需从任务计划获取的信息类型\",\n      \"读取\": [\n        \"Crew 执行 ManageCrewSchedules 的输入输出定义\",\n        \"MissionPlan 与作息安排关联的缺口分析报告\"\n      ],\n      \"产出\": [\n        \"作息安排角色职责与信息需求定义\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"PerformLunarMission 与 CrewStatus 的交互分析记录\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"ManageCrewSchedules 作息转换逻辑推导报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"ManageCrewSchedules 作息转换逻辑推导报告\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"MissionPlan 与作息安排关联的缺口分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "3ad37b93773cf5b4ee4ec1af9baee56f64b66ea8e609a9f64a71caa1dbbfeec7",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "0488c357836be7506165f1fa563d98a4b35c6337aabdf8ff120a6b9406d76bbd",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 305,
+    "output_tokens": 671
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：RetrieveVehicleAndCrew输出recoveredCrew:CrewStatus及recoveredVehicle:VehicleStatus；ExecuteQuarantine读取crew:CrewStatus且没有输出端口；SecureReturnedSamples读取samples并输出finalSamples，类型均LunarSamples。材料没有隔离完成状态或样品检测结果。\n本次任务：回收后，团队希望说清乘员、飞行器和样品分别经历了什么。根据材料，乘员的隔离进展和样品的检测情况各能确认到什么程度？请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于给定事实的模型缺口分析与状态流追溯\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析 RetrieveVehicleAndCrew 接口的输出端口定义，确认 recoveredCrew 和 recoveredVehicle 的数据类型及语义。\",\n      \"读取\": [\"模型材料事实：RetrieveVehicleAndCrew 输出 recoveredCrew:CrewStatus 及 recoveredVehicle:VehicleStatus\"],\n      \"产出\": \"乘员与飞行器回收状态定义分析\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析 ExecuteQuarantine 接口的输入端口定义，确认其读取的 crew 数据类型及是否存在输出端口。\",\n      \"读取\": [\"模型材料事实：ExecuteQuarantine 读取 crew:CrewStatus 且没有输出端口\"],\n      \"产出\": \"乘员隔离过程状态流分析\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"分析 SecureReturnedSamples 接口的输入输出定义，确认 samples 和 finalSamples 的数据类型及转换关系。\",\n      \"读取\": [\"模型材料事实：SecureReturnedSamples 读取 samples 并输出 finalSamples，类型均 LunarSamples\"],\n      \"产出\": \"样品处理过程状态流分析\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"综合 W2 和 W3 的分析结果，结合材料中关于‘无隔离完成状态’和‘无样品检测结果’的缺失事实，界定当前模型对乘员隔离进展和样品检测情况的确认程度。\",\n      \"读取\": [\"模型材料事实：材料没有隔离完成状态或样品检测结果\", \"乘员隔离过程状态流分析\", \"样品处理过程状态流分析\"],\n      \"产出\": \"乘员与样品状态确认程度评估报告\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"乘员隔离过程状态流分析\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"样品处理过程状态流分析\"\n    }\n  ]\n}",
+    "input_fingerprint": "37b4b35f3935578df8570b379fc8b89fbc172a512bbcbd067b92861babe1c2de",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "700144d8f114ce1e706e26da4acf149f2ea82fa1f4e4f10763350351ffb93d64",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 304,
+    "output_tokens": 501
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料声明Publish消息有topic以及ref publication，Deliver消息也有ref publication；Subscribe包含topic和subscriber引用，交互中服务器接收订阅和发布后发出投递消息。材料没有规定消息与publication的生命周期或多消费者投递方式。\n题设新增：拟设计一次发布向两个消费者分别投递同一发布内容的概念模型。团队需要能分别识别两次投递，查清各次投递产生了什么、指向哪份发布内容，以及第一次读取后第二个消费者还能否读取同一份内容。哪些关系能从现有声明中确认，哪些还需要实例证据？请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不实现消息服务器，不生成SysML代码或声称已验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求差距分析的增量概念建模法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析现有材料中 Publish、Deliver 和 Subscribe 消息的结构定义，提取 topic、ref publication 及 subscriber 引用等核心属性。\",\n      \"读取\": [\n        \"材料声明：Publish 消息结构\",\n        \"材料声明：Deliver 消息结构\",\n        \"材料声明：Subscribe 消息结构\"\n      ],\n      \"产出\": [\n        \"消息结构属性清单\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"基于题设新增场景（一次发布向两个消费者投递），分析现有声明中关于消息与 publication 生命周期及多消费者投递方式的缺失点。\",\n      \"读取\": [\n        \"消息结构属性清单\",\n        \"材料声明：交互流程描述\",\n        \"题设新增：多消费者投递场景需求\"\n      ],\n      \"产出\": [\n        \"概念模型差距分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"设计概念模型扩展方案，定义区分两次投递的标识机制、投递实例与发布内容的关联关系，以及内容读取后的状态保持逻辑。\",\n      \"读取\": [\n        \"概念模型差距分析报告\"\n      ],\n      \"产出\": [\n        \"扩展概念模型设计草案\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"评估扩展设计草案，明确哪些关系可直接从现有声明推导，哪些需要具体的实例证据（如时序图或状态机实例）来验证。\",\n      \"读取\": [\n        \"扩展概念模型设计草案\",\n        \"材料声明：交互流程描述\"\n      ],\n      \"产出\": [\n        \"关系确认与实例需求清单\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"消息结构属性清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"概念模型差距分析报告\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"扩展概念模型设计草案\"\n    }\n  ]\n}",
+    "input_fingerprint": "282cd8daefdff0d551e511ca7bf024678f3560cbcee8a675c984b997fff133c5",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "bd763a313453a208612866de2dc170f3e96ffe1accc082e7f5e80a1dcaa88f83",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 310,
+    "output_tokens": 551
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-003",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：ExecuteDescentBurn输入currentStatus输出descentStatus，说明管理下降发动机点火；MonitorDescent输入currentStatus输出monitoredStatus，说明跟踪降落高度和速度遥测。类型都为VehicleStatus，但没有说明监测会改变飞行轨迹。\n本次任务：团队要解释下降点火与监测对实际飞行各有什么影响，以及两个状态输出各能证明什么。闭环控制设计和组件分配均在本次委托之外。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于事实的功能影响与状态语义分析\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析 ExecuteDescentBurn 的输入输出关系，推导其对飞行轨迹的实际影响及 descentStatus 的证明意义\",\n      \"读取\": [\n        \"ExecuteDescentBurn 输入 currentStatus 输出 descentStatus\",\n        \"ExecuteDescentBurn 管理下降发动机点火\"\n      ],\n      \"产出\": [\n        \"下降点火对飞行轨迹的影响分析\",\n        \"descentStatus 状态证明意义\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析 MonitorDescent 的输入输出关系，推导其对飞行轨迹的实际影响及 monitoredStatus 的证明意义\",\n      \"读取\": [\n        \"MonitorDescent 输入 currentStatus 输出 monitoredStatus\",\n        \"MonitorDescent 跟踪降落高度和速度遥测\",\n        \"监测不会改变飞行轨迹\"\n      ],\n      \"产出\": [\n        \"监测行为对飞行轨迹的影响分析\",\n        \"monitoredStatus 状态证明意义\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"综合对比下降点火与监测行为的影响差异，并总结两个状态输出在飞行管理中的不同证明作用\",\n      \"读取\": [\n        \"下降点火对飞行轨迹的影响分析\",\n        \"descentStatus 状态证明意义\",\n        \"监测行为对飞行轨迹的影响分析\",\n        \"monitoredStatus 状态证明意义\"\n      ],\n      \"产出\": [\n        \"下降点火与监测影响对比结论\",\n        \"状态输出证明作用综合报告\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"下降点火对飞行轨迹的影响分析\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"descentStatus 状态证明意义\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"监测行为对飞行轨迹的影响分析\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"monitoredStatus 状态证明意义\"\n    }\n  ]\n}",
+    "input_fingerprint": "6f524045ce45efeb204df1563358b52e3e7c35f2b09b0f60bc9197b22c8925c1",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "2883022c5143f0e62fbc9d9a52f2ca250bf94a8856524ba916c74422f11bc30f",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 293,
+    "output_tokens": 553
+  },
+  {
+    "id": "V3-ADD-OPM-TEST-004",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "以下是给定的模型材料事实：TransferCrewAndMaterials读取currentStatus与samples，输出postTransferVehicle，说明把乘员和已收集样品从上升级移到主飞行器；DiscardAscentStage读取currentStatus输出finalVehicle，说明抛弃上升级。材料没有样品转移后的独立输出端口或身份标识。\n本次任务：团队需要说明转移和抛弃后，样品各在何处、飞行器由哪些部分组成，以及材料能否确认转移前后是同一批样品。本次不讨论逻辑组件职责。请自主选择适合的主导方法，规划必要工作、读取材料、产出和直接读取依赖；只使用题面给定事实，不生成SysML代码，不声称已经实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于行为流与状态演化的物料追踪分析\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析 TransferCrewAndMaterials 行为，提取输入 currentStatus 与 samples 及输出 postTransferVehicle 的语义，明确样品在转移操作中的流向与载体变化。\",\n      \"读取\": [\n        \"TransferCrewAndMaterials 行为定义\",\n        \"currentStatus 状态描述\",\n        \"samples 物料定义\"\n      ],\n      \"产出\": [\n        \"转移后样品位置与载体分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析 DiscardAscentStage 行为，提取输入 currentStatus 及输出 finalVehicle 的语义，明确抛弃上升级后剩余飞行器的组成结构。\",\n      \"读取\": [\n        \"DiscardAscentStage 行为定义\",\n        \"currentStatus 状态描述\"\n      ],\n      \"产出\": [\n        \"抛弃后飞行器组成结构报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"综合 W1 与 W2 的产出，对比转移前后的物料标识与载体状态，评估材料事实是否足以确认样品为同一批次。\",\n      \"读取\": [\n        \"转移后样品位置与载体分析报告\",\n        \"抛弃后飞行器组成结构报告\"\n      ],\n      \"产出\": [\n        \"样品同一性确认结论\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"转移后样品位置与载体分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"抛弃后飞行器组成结构报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "2dc2c9afbf22e081788820298f8aafb50f9bb084191fd4026a328c86f82e06f5",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "a4b9df1f4a233e31e90fe4cc4dea70135c8190cf1883eeac559b2c084aee4d38",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 304,
+    "output_tokens": 436
+  },
+  {
+    "id": "V3-TEST-JPL-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料中用户发送OnOffCmd，手电接收命令并产生Light，reflectingSource接收光。新增题设：需要改成根据实际照明状态判断是否达到照明目标；开命令不保证灯确已亮，材料没有光照传感器和灯故障检测。怎样判断手电实际提供的照明是否需要调整，又凭什么确认调整后达标？目标亮度和响应时间尚未确定。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于差距分析与需求分解的迭代规划法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有材料中 OnOffCmd、手电、Light 及 reflectingSource 的交互逻辑，识别当前模型在‘实际照明状态反馈’与‘故障检测’方面的缺失。\",\n      \"读取\": [\n        \"原始需求文档\",\n        \"现有 SysML 模型事实\"\n      ],\n      \"产出\": [\n        \"现有模型差距分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义缺失的感知与反馈机制需求，包括光照传感器功能、灯故障检测逻辑及状态反馈接口。\",\n      \"读取\": [\n        \"现有模型差距分析报告\"\n      ],\n      \"产出\": [\n        \"新增感知与反馈需求规格\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"制定照明目标判定逻辑，明确‘实际照明状态’与‘照明目标’的对比算法，并定义目标亮度与响应时间的参数化约束。\",\n      \"读取\": [\n        \"新增感知与反馈需求规格\"\n      ],\n      \"产出\": [\n        \"照明目标判定逻辑与参数约束定义\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"设计闭环控制流程，规划从命令下发、状态感知、偏差计算到调整指令生成的完整数据流。\",\n      \"读取\": [\n        \"照明目标判定逻辑与参数约束定义\",\n        \"新增感知与反馈需求规格\"\n      ],\n      \"产出\": [\n        \"闭环控制流程设计方案\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"基于闭环控制方案，规划 SysML v2 模型的结构扩展，包括新增传感器组件、状态机更新及接口定义。\",\n      \"读取\": [\n        \"闭环控制流程设计方案\"\n      ],\n      \"产出\": [\n        \"SysML v2 模型扩展规划书\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"现有模型差距分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"新增感知与反馈需求规格\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"照明目标判定逻辑与参数约束定义\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"新增感知与反馈需求规格\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"闭环控制流程设计方案\"\n    }\n  ]\n}",
+    "input_fingerprint": "046b88130906b69b7d09048c0367a503a2e1957b58a94d15329c0e75aec9dffd",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "6266d9261057e800d2c32bdc7dc6a7cdb0a78ef0cd9667b5b1bf57073e5e12b6",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 270,
+    "output_tokens": 680
+  },
+  {
+    "id": "V3-TEST-JPL-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "模型中Focus输出Exposure并传给Shoot，但没有对焦质量或失效说明。新增要求是只有对焦状态可信且满足拍摄目标才允许拍摄；Exposure对象到达可能只是数据传递完成，不证明清晰。团队需要判断何时可以拍摄，以及对焦失败或无法确认时应如何处理。材料未给出质量传感器或判定阈值。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求差距分析与状态机增强的 SysML v2 建模规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有 Focus 与 Shoot 交互模型，识别缺失的对焦质量判定逻辑与失效处理机制\",\n      \"读取\": [\n        \"现有 SysML v2 模型文件\",\n        \"需求规格说明书（含新增拍摄约束）\"\n      ],\n      \"产出\": [\n        \"模型差距分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义对焦状态可信度评估逻辑及拍摄目标匹配规则，明确‘无法确认’与‘失败’的边界条件\",\n      \"读取\": [\n        \"模型差距分析报告\",\n        \"系统操作约束文档\"\n      ],\n      \"产出\": [\n        \"对焦判定逻辑规范\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"设计 Focus 模块的状态机，增加‘可信’、‘不可信’、‘失败’及‘等待确认’状态，并定义状态转换触发条件\",\n      \"读取\": [\n        \"对焦判定逻辑规范\"\n      ],\n      \"产出\": [\n        \"Focus 状态机设计图\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"重构 Focus 到 Shoot 的交互序列，将 Exposure 数据传递与‘允许拍摄’信号解耦，增加基于状态机的门控逻辑\",\n      \"读取\": [\n        \"Focus 状态机设计图\",\n        \"现有 SysML v2 模型文件\"\n      ],\n      \"产出\": [\n        \"更新后的交互序列设计\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"定义对焦失败或状态不可信时的系统响应流程（如重试、报警或终止拍摄请求）\",\n      \"读取\": [\n        \"对焦判定逻辑规范\",\n        \"系统操作约束文档\"\n      ],\n      \"产出\": [\n        \"异常处理流程规范\"\n      ]\n    },\n    {\n      \"id\": \"W6\",\n      \"内容\": \"整合状态机、交互序列与异常处理逻辑，生成完整的 SysML v2 模型更新方案\",\n      \"读取\": [\n        \"Focus 状态机设计图\",\n        \"更新后的交互序列设计\",\n        \"异常处理流程规范\"\n      ],\n      \"产出\": [\n        \"SysML v2 模型更新方案\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"模型差距分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"对焦判定逻辑规范\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"对焦判定逻辑规范\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"Focus 状态机设计图\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W6\",\n      \"产出\": \"更新后的交互序列设计\"\n    },\n    {\n      \"from\": \"W5\",\n      \"to\": \"W6\",\n      \"产出\": \"异常处理流程规范\"\n    }\n  ]\n}",
+    "input_fingerprint": "ba4be205a311cdd914da69d9393f3346a4d9938671f31b27d287712584b3e5ab",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "29ec8de9e1002f5db88425595203f389969dbc55a129407495eccc75e9117434",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 263,
+    "output_tokens": 815
+  },
+  {
+    "id": "V3-TEST-JPL-003",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料StagingPort有双向结构载荷和向上级输出的commands，StagingInterface连接source和target。新增题设要求在级间分离确认后才允许下一个推进阶段；分离命令记录不能代表结构已断开，载荷观测可能含噪。材料未定义分离传感器或确认阈值。团队需要明确哪些证据足以放行下一阶段，以及目前能否确认分离已经完成。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于证据链的分离确认逻辑推导与缺口分析\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析 StagingPort 的双向结构载荷与 commands 输出机制，以及 StagingInterface 的源目标连接拓扑\",\n      \"读取\": [\n        \"材料：StagingPort 结构载荷与命令定义\",\n        \"材料：StagingInterface 连接关系\"\n      ],\n      \"产出\": \"级间分离物理与逻辑接口现状分析\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析分离命令记录与结构实际断开状态之间的逻辑差异，评估命令作为分离证据的充分性\",\n      \"读取\": [\n        \"材料：分离命令记录特性\",\n        \"材料：结构断开状态定义\"\n      ],\n      \"产出\": \"命令记录作为分离证据的局限性评估\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"评估载荷观测数据中的噪声特性，分析其作为分离确认依据的可靠性及阈值缺失影响\",\n      \"读取\": [\n        \"材料：载荷观测噪声特性\",\n        \"材料：分离确认阈值缺失说明\"\n      ],\n      \"产出\": \"载荷观测数据可靠性与阈值缺口分析\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"综合现有证据缺口，推导并定义足以放行下一推进阶段的分离确认证据链（含传感器需求或逻辑组合）\",\n      \"读取\": [\n        \"材料：W2 产出\",\n        \"材料：W3 产出\",\n        \"材料：题设：级间分离确认后才允许下一阶段\"\n      ],\n      \"产出\": \"分离确认证据链定义与传感器需求规格\"\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"基于当前材料状态，判定是否具备确认分离完成的条件，并输出当前确认能力结论\",\n      \"读取\": [\n        \"材料：W1 产出\",\n        \"材料：W4 产出\",\n        \"材料：题设：目前能否确认分离完成\"\n      ],\n      \"产出\": \"当前分离确认能力判定结论\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"命令记录作为分离证据的局限性评估\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"载荷观测数据可靠性与阈值缺口分析\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W5\",\n      \"产出\": \"级间分离物理与逻辑接口现状分析\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"分离确认证据链定义与传感器需求规格\"\n    }\n  ]\n}",
+    "input_fingerprint": "a4879c0f3e4dbfaa93e022c7b883e346a89a5539e4b34d89d643d6c35a5d4975",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "baef729a9b56b17a14cc0cd53a3c7fa8cf71ee5e2b2ec95687a09d89220d459a",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 267,
+    "output_tokens": 676
+  },
+  {
+    "id": "V3-TEST-JPL-004",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料中服务舱通过UmbilicalPort向指令舱提供生命保障流、电力和控制信息。新增题设要求规划返航时舱内可居住状态的监控与维持：供给接口存在不等于舱内状态合格，环境观测可能失效。当前没有给出环境测量、阀门控制或人员安全阈值。返航途中，团队怎样判断舱内是否仍适合人员居住？如果现有信息不足以作出判断，应为维持人员安全安排哪些工作？ 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于差距分析的迭代需求细化与系统架构规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有服务舱与指令舱接口定义，识别生命保障流、电力及控制信息的具体参数与协议\",\n      \"读取\": [\n        \"服务舱与指令舱接口定义文档\",\n        \"UmbilicalPort 接口规范\"\n      ],\n      \"产出\": [\n        \"接口参数与协议分析表\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义返航阶段舱内可居住状态的关键指标（如温度、气压、氧气浓度、CO2 浓度）及人员安全阈值\",\n      \"读取\": [\n        \"任务安全标准文档\",\n        \"宇航员生理耐受极限数据\"\n      ],\n      \"产出\": [\n        \"舱内可居住状态指标与安全阈值定义\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"识别环境观测失效风险场景，规划冗余传感器配置与故障检测逻辑\",\n      \"读取\": [\n        \"现有传感器故障率数据\",\n        \"舱内环境观测系统架构\"\n      ],\n      \"产出\": [\n        \"环境观测冗余与故障检测策略\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"设计基于接口供给与内部状态差异的决策逻辑，明确何时触发阀门控制或应急程序\",\n      \"读取\": [\n        \"接口参数与协议分析表\",\n        \"舱内可居住状态指标与安全阈值定义\",\n        \"环境观测冗余与故障检测策略\"\n      ],\n      \"产出\": [\n        \"返航居住状态监控与维持决策逻辑规范\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"规划缺失的阀门控制执行器需求及与指令舱的协同控制接口\",\n      \"读取\": [\n        \"返航居住状态监控与维持决策逻辑规范\",\n        \"现有阀门控制系统架构\"\n      ],\n      \"产出\": [\n        \"阀门控制执行器需求与协同接口定义\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"接口参数与协议分析表\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"舱内可居住状态指标与安全阈值定义\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"环境观测冗余与故障检测策略\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"返航居住状态监控与维持决策逻辑规范\"\n    }\n  ]\n}",
+    "input_fingerprint": "9b1d295393726b40c8f9eea0d93c941b4dda7ea4834f6571f6f1f1069645bee6",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "a716fa1cca1e52e6e3dd04de6e243265aad4e9e6a568e9996f23e5257f6c1c69",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 288,
+    "output_tokens": 676
+  },
+  {
+    "id": "V3-TEST-REP-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料有PostFlightDataArchiving需求hlr-R060，关联到recoveryQuarantineOperations。新增题设：回收后数据归档由多个团队交付，尚未规定目录规则、责任人和验收凭据；需把归档需求、信息设计与每个交付任务连起来，不能把操作关联当成归档完成。请规划可以逐项验收和跟踪变更的工作。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与接口契约的迭代式建模规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析PostFlightDataArchiving需求(hlr-R060)及recoveryQuarantineOperations上下文，识别多团队交付的边界与缺失的目录规则、责任人及验收凭据定义。\",\n      \"读取\": [\"hlr-R060\", \"recoveryQuarantineOperations\"],\n      \"产出\": \"归档需求分解与缺失项清单\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"基于缺失项清单，定义归档目录结构规则、各团队责任矩阵及验收凭据标准，形成信息设计草案。\",\n      \"读取\": [\"归档需求分解与缺失项清单\"],\n      \"产出\": \"归档信息设计与责任契约规范\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"将归档信息设计拆解为具体的交付任务，并建立每个任务与特定需求条款及验收凭据的显式关联。\",\n      \"读取\": [\"归档信息设计与责任契约规范\", \"hlr-R060\"],\n      \"产出\": \"交付任务与需求/验收关联映射表\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"构建变更跟踪机制，定义当目录规则或责任人变更时，如何自动更新关联的交付任务与验收状态。\",\n      \"读取\": [\"交付任务与需求/验收关联映射表\", \"归档信息设计与责任契约规范\"],\n      \"产出\": \"归档变更跟踪与验收状态模型\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"归档需求分解与缺失项清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"归档信息设计与责任契约规范\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"交付任务与需求/验收关联映射表\"\n    }\n  ]\n}",
+    "input_fingerprint": "4a7a9500429d4585f101570cc4e9d5d9d1027d32b0e853f86a3a93c038caa354",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "e09980de03d1140841eb54192e655c7605cd7ac660c2d4c5a7b03eaef5e20601",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 271,
+    "output_tokens": 500
+  },
+  {
+    "id": "V3-TEST-REP-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料将ManualOverrideResponseTime需求hlr-R047关联到performManualPiloting。题设新增：人工介入规程修订需要同步更新界面提示设计、培训材料和验收场景，但没有批准新的响应指标。项目负责人希望所有交付追溯到同一要求，明确变更影响和验收责任。请给出规划，不计算或声称响应已达标。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求追溯的变更影响分析与模型同步规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析 hlr-R047 需求与 performManualPiloting 行为模型的当前关联状态，识别人工介入规程修订的具体范围\",\n      \"读取\": [\n        \"hlr-R047 需求文档\",\n        \"performManualPiloting 行为模型\",\n        \"人工介入规程修订草案\"\n      ],\n      \"产出\": [\n        \"需求-行为关联分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"基于关联分析报告，识别并列出受规程修订影响的界面提示设计、培训材料及验收场景清单\",\n      \"读取\": [\n        \"需求-行为关联分析报告\",\n        \"现有界面提示设计文档\",\n        \"现有培训材料\",\n        \"现有验收场景定义\"\n      ],\n      \"产出\": [\n        \"变更影响范围清单\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"制定界面提示设计、培训材料和验收场景的同步更新方案，确保所有交付物均追溯至 hlr-R047\",\n      \"读取\": [\n        \"变更影响范围清单\",\n        \"hlr-R047 需求文档\"\n      ],\n      \"产出\": [\n        \"多交付物同步更新方案\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"定义变更后的验收责任矩阵，明确各交付物更新后的验收标准与责任人，确认不引入新的响应指标\",\n      \"读取\": [\n        \"多交付物同步更新方案\",\n        \"hlr-R047 需求文档\",\n        \"项目责任分配矩阵\"\n      ],\n      \"产出\": [\n        \"更新后的验收责任矩阵\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"需求-行为关联分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"变更影响范围清单\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"多交付物同步更新方案\"\n    }\n  ]\n}",
+    "input_fingerprint": "e888a5b6c3a07a091104e5a9343291ffdc9f28575cd815df6740dc46b2fe4067",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "c1f46b529ccc8903bb00a11203bd8ee9f5944ce77ab17bb3ab119ac413028692",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 265,
+    "output_tokens": 560
+  },
+  {
+    "id": "V3-TEST-REP-003",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料DockingPort定义双向loads、power、data，DockingInterface有vehicle1与vehicle2。新增委托：两航天器团队对同一对接数据契约各维护一份文档，字段变更尚未评审；要求建立统一需求、设计关系和交付验收追踪，不允许以复制另一份文档作为完成。两方都需要知道这次字段变更应由谁批准、各自要交付什么，以及凭什么验收。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于契约的协同需求工程与双向追踪规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有 DockingPort 定义及两方独立维护的文档，识别字段变更差异与冲突点\",\n      \"读取\": [\"DockingPort 定义文档\", \"Vehicle1 对接数据契约文档\", \"Vehicle2 对接数据契约文档\"],\n      \"产出\": \"字段差异分析报告\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"制定统一对接数据契约需求规范，明确 loads、power、data 字段的最终定义及变更审批流程\",\n      \"读取\": [\"字段差异分析报告\", \"DockingInterface 定义\"],\n      \"产出\": \"统一对接数据契约需求规范\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"构建需求追踪矩阵，建立统一需求与两方设计文档的映射关系，定义验收标准\",\n      \"读取\": [\"统一对接数据契约需求规范\", \"Vehicle1 对接数据契约文档\", \"Vehicle2 对接数据契约文档\"],\n      \"产出\": \"需求 - 设计 - 验收追踪矩阵\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"定义两方团队在字段变更中的具体交付物清单及审批责任归属\",\n      \"读取\": [\"统一对接数据契约需求规范\", \"需求 - 设计 - 验收追踪矩阵\"],\n      \"产出\": \"变更交付与审批责任说明书\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"字段差异分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"统一对接数据契约需求规范\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"需求 - 设计 - 验收追踪矩阵\"\n    }\n  ]\n}",
+    "input_fingerprint": "09e15b9273c34a553515fef434f527d5427c549a46250d0e41b16ad6958e4f3d",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "55f16b0de7a415f1e0b7323aa3d9337ca3fec56d3343be2345db88a4d380a7f8",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 277,
+    "output_tokens": 474
+  },
+  {
+    "id": "V3-TEST-REP-004",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料把用户命令传给手电，再把光传给reflectingSource。新增题设：委托方拟把手电用于指定使用场景，需要确认该场景的照明需求，并交付接口说明、使用说明与验收计划；目前没有亮度数值和场景验收证据。项目要按需求追踪设计及交付责任，不能把存在Light端口等同需求满足。请组织工作及直接读取关系。 请自主选择适合的主导方法，规划必要工作、读取材料、产出及直接读取依赖；不生成SysML代码，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于场景的需求工程与接口定义方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析委托方指定使用场景，识别并定义具体的照明需求（如照度范围、光束角、持续时间等），明确当前缺失的亮度数值和验收证据。\",\n      \"读取\": [\n        \"委托方指定使用场景描述\",\n        \"现有手电与reflectingSource连接事实\"\n      ],\n      \"产出\": [\n        \"场景照明需求规格书\",\n        \"缺失数据清单\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"基于场景照明需求，定义手电与reflectingSource之间的接口规范，明确光信号传递的协议、物理约束及性能指标，确保不将端口存在等同于需求满足。\",\n      \"读取\": [\n        \"场景照明需求规格书\",\n        \"缺失数据清单\"\n      ],\n      \"产出\": [\n        \"接口说明文档\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"制定针对指定场景的验收计划，定义具体的测试用例、验收标准及证据收集方法，以填补当前缺乏场景验收证据的空白。\",\n      \"读取\": [\n        \"场景照明需求规格书\",\n        \"接口说明文档\"\n      ],\n      \"产出\": [\n        \"验收计划\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"编写手电使用说明，指导用户如何在指定场景下正确操作手电以满足照明需求，并关联需求追踪信息。\",\n      \"读取\": [\n        \"场景照明需求规格书\",\n        \"接口说明文档\"\n      ],\n      \"产出\": [\n        \"使用说明\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"建立需求追踪矩阵，将场景照明需求、接口定义、使用说明及验收计划进行关联，确保设计交付责任可追溯。\",\n      \"读取\": [\n        \"场景照明需求规格书\",\n        \"接口说明文档\",\n        \"使用说明\",\n        \"验收计划\"\n      ],\n      \"产出\": [\n        \"需求追踪矩阵\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"场景照明需求规格书\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"场景照明需求规格书\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"场景照明需求规格书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"接口说明文档\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"接口说明文档\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"接口说明文档\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"验收计划\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"使用说明\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W5\",\n      \"产出\": \"场景照明需求规格书\"\n    }\n  ]\n}",
+    "input_fingerprint": "a1e322732872063655a9feb68455ec83bd43333d611c93c41c1a78cc785b14ce",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "c7dc543a569ba22c17d631d798903dc24f1df176cb59d7ca19324f9a0691e511",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 271,
+    "output_tokens": 838
+  },
+  {
+    "id": "V3ADD-PBSE-TEST-009",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料中Camera包含focusingSubsystem和imagingSubsystem，分别承担takePicture.focus与takePicture.shoot。Focus输出Exposure，Shoot读取Exposure，两动作之间存在该类型的流。没有给出对焦算法、成像质量或时限。\n本题设定某相机型号配置只提供成像实现，暂未选定对焦实现，但想沿用参考资产发布“完整拍照配置”。在对焦实现仍未选定时，哪些配置记录可以保留，这个型号能否作为“完整拍照配置”发布？自主选择适合的主导方法，提出必要工作、读取材料、产出和直接读取依赖；不生成SysML代码，不声称已实施。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于配置约束的完整性缺口分析与条件化发布规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析相机型号配置材料，识别已选定的成像实现与缺失的对焦实现状态\",\n      \"读取\": [\n        \"相机型号配置材料\",\n        \"Camera 系统架构描述（含 focusingSubsystem 与 imagingSubsystem 定义）\"\n      ],\n      \"产出\": [\n        \"配置实现状态清单\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析 takePicture 动作流依赖，评估缺失对焦实现（focusingSubsystem）对 Exposure 流及完整拍照功能的影响\",\n      \"读取\": [\n        \"配置实现状态清单\",\n        \"Camera 系统架构描述\",\n        \"takePicture 动作流定义（focus 与 shoot 的依赖关系）\"\n      ],\n      \"产出\": [\n        \"功能完整性缺口分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"判定当前型号是否满足“完整拍照配置”发布标准，并确定可保留的配置记录范围\",\n      \"读取\": [\n        \"功能完整性缺口分析报告\",\n        \"发布标准定义（完整拍照配置要求）\"\n      ],\n      \"产出\": [\n        \"发布可行性结论与可保留配置记录列表\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"配置实现状态清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"功能完整性缺口分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "b96e74efd89b6e6befc87590a841dcd68c79686e9ae9c55301c9eaacb82865dc",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "ff66f55a4d57e95e2502df74ac58afc656873de48918c7d5a86db1a29ade7b85",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 289,
+    "output_tokens": 409
+  },
+  {
+    "id": "V3ADD-PBSE-TEST-010",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料定义教室入口允许student、teacher、furniture、air，储物间入口允许furniture、air，走廊具有相应共轭端口。roomContext有一间教室、一间储物间和走廊，并分别列明这些对象从走廊到房间的流。没有容量、消防或反向通行规定。\n本题设定某配置清单把储物间绑定为EntryWay_to_Storageroom，却又要求走廊向它传递teacher。团队要决定是配置错误还是公共模式新增能力请求，不能把该人员流偷偷加进已有模式。请规划分流处理与追溯。自主选择适合的主导方法，提出必要工作、读取材料、产出和直接读取依赖；不生成SysML代码，不声称已实施。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于约束冲突的追溯与分流决策法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析 roomContext 模型事实，提取教室、储物间及走廊的端口定义与允许流列表\",\n      \"读取\": [\n        \"材料定义：教室入口允许流（student, teacher, furniture, air）\",\n        \"材料定义：储物间入口允许流（furniture, air）\",\n        \"材料定义：roomContext 对象实例及流连接描述\"\n      ],\n      \"产出\": \"已解析的模型事实清单（含各房间允许流集合）\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"分析配置清单，提取 EntryWay_to_Storageroom 绑定关系及走廊向该入口传递 teacher 的流要求\",\n      \"读取\": [\n        \"配置清单：EntryWay_to_Storageroom 绑定\",\n        \"配置清单：走廊向储物间传递 teacher 的流要求\"\n      ],\n      \"产出\": \"配置冲突详情报告（绑定对象与流要求的不匹配点）\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"对比模型事实与配置要求，判定冲突性质（配置错误 vs 公共模式能力缺失）\",\n      \"读取\": [\n        \"W1 产出：已解析的模型事实清单\",\n        \"W2 产出：配置冲突详情报告\"\n      ],\n      \"产出\": \"冲突性质判定结论（明确是配置错误还是需新增模式能力）\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定分流处理方案：若为配置错误则修正绑定；若为能力缺失则规划公共模式扩展路径\",\n      \"读取\": [\n        \"W3 产出：冲突性质判定结论\"\n      ],\n      \"产出\": \"分流处理与追溯执行方案\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"已解析的模型事实清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"配置冲突详情报告\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"冲突性质判定结论\"\n    }\n  ]\n}",
+    "input_fingerprint": "bb4c45ad4170dd8b995e781eff457af980b8896240608870eab09bf5ded9fc29",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "dcfd822c2a5cc3215203ee8f280ed91be54922940f0a08f97802b0c6129c374f",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 310,
+    "output_tokens": 564
+  },
+  {
+    "id": "V3ADD-PBSE-TEST-011",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料中用户通过OnOffCmdPort发送OnOffCmd，手电筒以共轭命令端口接收并产生Light，反射源以共轭LightPort接收。行为由sendOnOffCmd、produceDirectedLight、reflectLight及两段流组成；没有定义电源、亮度、故障或执行时限。\n本题设定项目希望在现有照明模式增加亮度选择，但现有OnOffCmd没有给出调光语义。团队希望新产品能够选择亮度，原来只能开关的产品也能继续使用已有设计。评审需要知道，怎样判断新增的亮度选择真的有了相应的命令含义。自主选择适合的主导方法，提出必要工作、读取材料、产出和直接读取依赖；不生成SysML代码，不声称已实施。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求差异分析的接口语义扩展规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有 OnOffCmd 命令端口定义及 sendOnOffCmd 行为，确认其仅包含开关语义且缺乏亮度参数。\",\n      \"读取\": [\n        \"现有 OnOffCmd 端口定义\",\n        \"sendOnOffCmd 行为描述\"\n      ],\n      \"产出\": [\n        \"现有命令语义分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义新增的 DimmableCmd 命令类型，明确亮度选择参数及其与原有开关逻辑的兼容性映射。\",\n      \"读取\": [\n        \"现有命令语义分析报告\",\n        \"新增亮度选择需求\"\n      ],\n      \"产出\": [\n        \"扩展命令接口规范\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"规划 produceDirectedLight 行为的修改方案，使其能够解析扩展命令中的亮度参数并调整 Light 流属性。\",\n      \"读取\": [\n        \"扩展命令接口规范\",\n        \"produceDirectedLight 行为描述\"\n      ],\n      \"产出\": [\n        \"行为逻辑修改方案\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定语义验证策略，定义评审标准以确认新增亮度参数在命令流中的有效传递与解析。\",\n      \"读取\": [\n        \"扩展命令接口规范\",\n        \"行为逻辑修改方案\"\n      ],\n      \"产出\": [\n        \"语义验证评审标准\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"现有命令语义分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"扩展命令接口规范\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"扩展命令接口规范\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"行为逻辑修改方案\"\n    }\n  ]\n}",
+    "input_fingerprint": "84d232a67cf0eacc0834f4b46584971ba9c58c41f0d88b68c6239f4f335dcf82",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "954ca82879c5bccb2ba340d99cda2fcc80f3a23a1f1c7006a54f9ce8843e6cc0",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 307,
+    "output_tokens": 539
+  },
+  {
+    "id": "V3ADD-PBSE-TEST-012",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "材料定义Data Packet的主头包含版本号、标识和数据长度。Thermal Data Packet特化它，次头有时间戳与遥测类型，用户数据有timestamp和temperature。packet1、packet2为Thermal Data Packet；packet3重定义数据域并增加special data。未给出字段编码宽度、温度单位或数据长度计算规则。\n本题设定两个项目分别对用户数据扩展提出相同名称但不同含义的专用字段，希望将它们收入遥测公共模式。材料中的special data只是一个局部字段例子。团队需要判断这两项字段能否收入公共模式，两个项目对同名字段的定义该如何处理。自主选择适合的主导方法，提出必要工作、读取材料、产出和直接读取依赖；不生成SysML代码，不声称已实施。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求冲突分析与特化/重定义语义评估的决策规划法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"解析材料中 Data Packet、Thermal Data Packet 及 packet1/2/3 的结构定义，提取主头、次头、用户数据及 special data 的字段语义与继承/重定义关系。\",\n      \"读取\": [\n        \"材料定义：Data Packet 主头结构\",\n        \"材料定义：Thermal Data Packet 特化结构\",\n        \"材料定义：packet1、packet2 实例\",\n        \"材料定义：packet3 重定义与 special data\"\n      ],\n      \"产出\": \"数据包结构语义分析报告\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"收集并对比两个项目中同名字段的具体定义、数据类型、业务含义及约束条件，识别语义冲突点。\",\n      \"读取\": [\n        \"项目A专用字段定义文档\",\n        \"项目B专用字段定义文档\"\n      ],\n      \"产出\": \"同名字段语义冲突对比表\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"评估将冲突字段纳入遥测公共模式的可行性，分析 SysML v2 中重定义（Redefinition）与特化（Specialization）机制对公共模式一致性的影响。\",\n      \"读取\": [\n        \"数据包结构语义分析报告\",\n        \"同名字段语义冲突对比表\"\n      ],\n      \"产出\": \"公共模式纳入可行性评估结论\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定同名字段在公共模式中的处理策略（如：保留歧义、强制统一、或采用多态/子类型区分），并规划相应的模型结构调整方案。\",\n      \"读取\": [\n        \"公共模式纳入可行性评估结论\"\n      ],\n      \"产出\": \"字段冲突处理策略与模型调整方案\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"数据包结构语义分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"同名字段语义冲突对比表\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"公共模式纳入可行性评估结论\"\n    }\n  ]\n}",
+    "input_fingerprint": "9be32b5c8250338680d6e962714aec8922e9cca95ef227fd6739809a56f5e8e0",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "eac98dc6f4544396f43dec32679c06bcbc10b3db0d87b0b94d6caca8c5800336",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 318,
+    "output_tokens": 582
+  },
+  {
+    "id": "V4-NL-TEST-ARCADIA-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "社区计划在高温天开放临时避暑点，街道决定开放哪些点，物业提供场地，志愿者接待居民。现阶段各点可电话联系，但没有统一的满员和临时关闭通报。目标是居民到达前知道能否接待，临时关闭后能获得替代地点信息。请比较街道集中协调与服务点相互转介的组织方案，说明信息与责任如何衔接。各点容量、开放阈值和交通安排未确定，不得自行填数。 请自主选择适合的主导MBSE方法，规划工作、读取材料、产出及直接读取依赖。只输出约定的JSON；不生成代码，不声称已实施或验证，未提供的条件列为待确认。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与系统架构设计的MBSE方法（Requirements-Driven Architecture Design）\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析社区避暑点开放需求，明确居民获取状态信息与替代方案的核心目标，识别当前电话沟通模式的痛点。\",\n      \"读取\": [\"社区避暑点开放计划草案\", \"现有各点联系方式列表\"],\n      \"产出\": \"避暑点服务需求规格说明书（含待确认项：容量、阈值、交通）\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义街道集中协调方案的组织架构，明确街道作为信息枢纽的职责、数据流及决策逻辑。\",\n      \"读取\": [\"避暑点服务需求规格说明书\"],\n      \"产出\": \"集中协调方案架构模型（含待确认项：容量、阈值、交通）\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"定义服务点相互转介方案的组织架构，明确各点间信息交互协议、责任边界及转介逻辑。\",\n      \"读取\": [\"避暑点服务需求规格说明书\"],\n      \"产出\": \"相互转介方案架构模型（含待确认项：容量、阈值、交通）\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"对比两种方案在信息衔接效率、责任归属清晰度及实施复杂度上的差异，分析待确认参数对方案可行性的影响。\",\n      \"读取\": [\"集中协调方案架构模型\", \"相互转介方案架构模型\"],\n      \"产出\": \"方案对比分析报告与推荐建议\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"避暑点服务需求规格说明书\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"避暑点服务需求规格说明书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"集中协调方案架构模型\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"相互转介方案架构模型\"\n    }\n  ]\n}",
+    "input_fingerprint": "97b76864001e85e711c702eb050eebb3f693116fafb8cf1d543835df38e95057",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "410de3c3d7e024ea2a7a4de3ba0dfad98f98ed560efc0ec583eb2e2c5dcff4fc",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 293,
+    "output_tokens": 531
+  },
+  {
+    "id": "V4-NL-TEST-ARCADIA-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "企业拟开通旧家具上门回收。客服接单，运输队上门，翻新车间判断能否修复；目前运输队只能在到场后电话询问车间，造成拒收时责任不清。希望在预约时初步判断可接收性，同时保留现场发现描述不符后的退回安排。请规划由谁提供判断、何时交换哪些依据，并比较客服预审与车间预审两种方案；未提供家具判定标准和费用，不要擅自给结论。 请自主选择适合的主导MBSE方法，规划工作、读取材料、产出及直接读取依赖。只输出约定的JSON；不生成代码，不声称已实施或验证，未提供的条件列为待确认。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与方案权衡的MBSE规划方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"梳理旧家具回收业务流程现状，识别客服、运输队、翻新车间的角色交互及当前电话询问导致的责任不清痛点\",\n      \"读取\": [\n        \"企业旧家具回收业务现状描述\",\n        \"当前客服接单与运输队上门流程记录\"\n      ],\n      \"产出\": [\n        \"业务流程现状分析报告\",\n        \"当前交互痛点清单\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义家具可接收性判定的输入依据（如家具类型、损坏程度描述、图片要求）及输出结果（可接收、需现场复核、拒收）\",\n      \"读取\": [\n        \"业务流程现状分析报告\",\n        \"当前交互痛点清单\"\n      ],\n      \"产出\": [\n        \"家具可接收性判定依据定义草案\",\n        \"判定结果状态机定义\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"构建方案A（客服预审）的SysML行为模型，定义客服在预约阶段依据判定依据进行初步判断的交互序列\",\n      \"读取\": [\n        \"家具可接收性判定依据定义草案\",\n        \"判定结果状态机定义\"\n      ],\n      \"产出\": [\n        \"方案A：客服预审行为模型\",\n        \"方案A：数据交换接口定义\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"构建方案B（车间预审）的SysML行为模型，定义预约阶段将信息流转至车间进行专业判断的交互序列\",\n      \"读取\": [\n        \"家具可接收性判定依据定义草案\",\n        \"判定结果状态机定义\"\n      ],\n      \"产出\": [\n        \"方案B：车间预审行为模型\",\n        \"方案B：数据交换接口定义\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"建立方案权衡分析模型，对比客服预审与车间预审在响应时效、判定准确率、责任归属清晰度及系统复杂度上的差异\",\n      \"读取\": [\n        \"方案A：客服预审行为模型\",\n        \"方案A：数据交换接口定义\",\n        \"方案B：车间预审行为模型\",\n        \"方案B：数据交换接口定义\"\n      ],\n      \"产出\": [\n        \"方案权衡分析报告\",\n        \"待确认条件清单（家具判定标准、费用结构）\"\n      ]\n    },\n    {\n      \"id\": \"W6\",\n      \"内容\": \"规划现场发现描述不符后的退回流程，定义触发条件、责任判定逻辑及逆向物流交互\",\n      \"读取\": [\n        \"业务流程现状分析报告\",\n        \"方案权衡分析报告\"\n      ],\n      \"产出\": [\n        \"现场退回流程交互模型\",\n        \"责任判定逻辑定义\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"业务流程现状分析报告\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"当前交互痛点清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"家具可接收性判定依据定义草案\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"判定结果状态机定义\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"家具可接收性判定依据定义草案\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"判定结果状态机定义\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"方案A：客服预审行为模型\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"方案A：数据交换接口定义\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"方案B：车间预审行为模型\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"方案B：数据交换接口定义\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W6\",\n      \"产出\": \"业务流程现状分析报告\"\n    },\n    {\n      \"from\": \"W5\",\n      \"to\": \"W6\",\n      \"产出\": \"方案权衡分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "6084b32e386a278182664f394646f78561b1cf275342002caf1a90e6b412eff3",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "734570ab73bfbe10c9118bb087f89b7af187f0bdd65453a9c56b52eb3d6a1820",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 294,
+    "output_tokens": 1139
+  },
+  {
+    "id": "V4-NL-TEST-OPM-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "回收厂收到一车混合废纸，称重后按纸种分到不同料堆；称重记录需要保留，夹杂物另行收集，暂未决定其处置。团队需要从称重记录查明这车来料分到了哪些纸堆、夹杂物去了哪里，并能核对称重和分选前后的物料数量。重量、分类标准和损耗未提供。请规划概念模型及核查事项，不分配厂内岗位。 请自主选择适合的主导MBSE方法，规划工作、读取材料、产出及直接读取依赖。只输出约定的JSON；不生成代码，不声称已实施或验证，未提供的条件列为待确认。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与行为建模的MBSE方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"定义系统边界与外部接口，明确回收厂接收混合废纸及输出分选后物料的上下文环境\",\n      \"读取\": [\n        \"需求描述：回收厂收到一车混合废纸，称重后按纸种分到不同料堆\",\n        \"需求描述：夹杂物另行收集，暂未决定其处置\"\n      ],\n      \"产出\": \"系统上下文图（Context Diagram）\"\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"识别并定义核心实体（混合废纸、纸种、料堆、夹杂物、称重记录）及其属性，标记未提供的重量、分类标准和损耗为待确认项\",\n      \"读取\": [\n        \"需求描述：按纸种分到不同料堆\",\n        \"需求描述：重量、分类标准和损耗未提供\"\n      ],\n      \"产出\": \"待确认属性列表与初步块定义图（Block Definition Diagram）\"\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"构建物料流转行为模型，描述从称重、分选到料堆归集及夹杂物收集的动态过程\",\n      \"读取\": [\n        \"系统上下文图（Context Diagram）\",\n        \"待确认属性列表与初步块定义图（Block Definition Diagram）\"\n      ],\n      \"产出\": \"物料流转活动图（Activity Diagram）\"\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"定义数据追溯逻辑，建立称重记录与分选结果（纸堆、夹杂物去向）的关联关系\",\n      \"读取\": [\n        \"物料流转活动图（Activity Diagram）\",\n        \"需求描述：从称重记录查明这车来料分到了哪些纸堆、夹杂物去了哪里\"\n      ],\n      \"产出\": \"数据追溯关系图（Traceability Diagram）\"\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"制定物料平衡核查方案，定义分选前后数量核对的逻辑规则及待确认的损耗计算方式\",\n      \"读取\": [\n        \"物料流转活动图（Activity Diagram）\",\n        \"需求描述：核对称重和分选前后的物料数量\",\n        \"待确认属性列表与初步块定义图（Block Definition Diagram）\"\n      ],\n      \"产出\": \"物料平衡核查规则表\"\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"系统上下文图（Context Diagram）\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"待确认属性列表与初步块定义图（Block Definition Diagram）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"物料流转活动图（Activity Diagram）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"物料流转活动图（Activity Diagram）\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"待确认属性列表与初步块定义图（Block Definition Diagram）\"\n    }\n  ]\n}",
+    "input_fingerprint": "c6eabc7fa5ec0aaeae86ed3a1c6d3824cce077e53f7128ebcbe8b0e0d6b89c7b",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "0b9ce6b2e02ab39aca20654db67a4daf02dacf0f5afcc4e768684e145d4cf502",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 289,
+    "output_tokens": 782
+  },
+  {
+    "id": "V4-NL-TEST-OPM-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "档案室扫描纸质原件形成电子影像，再对影像识别文字，校对后形成文字版本。原件继续保存；识别文本可能有误，重新校对只修改文字版本，不会改变纸质原件或早先影像。工作人员要能从一份校对后的文字追溯到所依据的影像和纸质原件。没有提供识别准确率和保管期限，不设计存储平台。 请自主选择适合的主导MBSE方法，规划工作、读取材料、产出及直接读取依赖。只输出约定的JSON；不生成代码，不声称已实施或验证，未提供的条件列为待确认。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与追溯链构建的SysML v2规划方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"定义档案数字化与校对系统的顶层需求，明确扫描、识别、校对及追溯的核心功能边界\",\n      \"读取\": [\n        \"项目需求说明书\",\n        \"档案室现有业务流程描述\"\n      ],\n      \"产出\": [\n        \"系统顶层需求规格书\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"构建系统架构块图，定义纸质原件、电子影像、校对文本及工作人员等核心块及其静态关系\",\n      \"读取\": [\n        \"系统顶层需求规格书\"\n      ],\n      \"产出\": [\n        \"系统架构块图\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"建立数据流与状态机模型，描述从扫描到校对完成的数据流转及版本控制逻辑\",\n      \"读取\": [\n        \"系统架构块图\"\n      ],\n      \"产出\": [\n        \"数据流与状态机模型\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"设计追溯性矩阵，建立校对文本与对应影像及纸质原件的显式追溯链接\",\n      \"读取\": [\n        \"数据流与状态机模型\",\n        \"系统架构块图\"\n      ],\n      \"产出\": [\n        \"追溯性矩阵模型\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"识别并记录未提供的约束条件（如识别准确率、保管期限）作为待确认项\",\n      \"读取\": [\n        \"系统顶层需求规格书\"\n      ],\n      \"产出\": [\n        \"待确认约束清单\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"系统顶层需求规格书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"系统架构块图\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"系统架构块图\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"数据流与状态机模型\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W5\",\n      \"产出\": \"系统顶层需求规格书\"\n    }\n  ]\n}",
+    "input_fingerprint": "49362192d6da4db199681b868e14ed01e47616c60ff0ae7c556519200aeaefce",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "13e5402220b8d25321adb379e5d89d6872ce32161a16a0ff9473015a44b2cd3b",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 278,
+    "output_tokens": 626
+  },
+  {
+    "id": "V4-NL-TEST-JPL-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "陶瓷窑的温度探头可能漂移，开关加热的记录不能证明热量确已输入；窑壁蓄热还会让停热后温度继续变化。工艺负责人想确认保温阶段在要求的温区持续足够时间，而非第一次显示到温就宣布完成。允许温区、持续时间、探头校验办法和加热响应未确定。请规划如何判断工艺进展、调整加热及处理证据不足，不给具体烧制参数。 请自主选择适合的主导MBSE方法，规划工作、读取材料、产出及直接读取依赖。只输出约定的JSON；不生成代码，不声称已实施或验证，未提供的条件列为待确认。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于行为与需求追溯的迭代建模法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"定义保温阶段工艺需求，明确温区范围、最小持续时间及探头漂移容忍度，标记未确定的加热响应参数为待确认\",\n      \"读取\": [\n        \"工艺负责人需求描述\",\n        \"现有加热控制逻辑文档\"\n      ],\n      \"产出\": [\n        \"保温阶段需求规格说明书（含待确认项列表）\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"构建系统行为模型，描述温度探头信号采集、加热开关控制及窑壁蓄热效应的动态交互，区分显示温度与实际输入热量\",\n      \"读取\": [\n        \"保温阶段需求规格说明书（含待确认项列表）\",\n        \"陶瓷窑物理特性描述\"\n      ],\n      \"产出\": [\n        \"系统行为状态机与活动图模型\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"设计探头校验与数据补偿策略，定义基于多源数据或历史校准的漂移修正逻辑，以解决单一探头证据不足问题\",\n      \"读取\": [\n        \"系统行为状态机与活动图模型\",\n        \"探头漂移历史数据（如有）\"\n      ],\n      \"产出\": [\n        \"探头校验与数据补偿策略方案\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定工艺进展判断逻辑，定义基于修正后温度曲线在温区内持续时间的判定算法，替代简单的首次到温判定\",\n      \"读取\": [\n        \"探头校验与数据补偿策略方案\",\n        \"保温阶段需求规格说明书（含待确认项列表）\"\n      ],\n      \"产出\": [\n        \"工艺进展判定逻辑规范\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"规划加热调整控制策略，定义在蓄热效应下如何动态调整加热功率以维持温区，并处理证据不足时的保守控制模式\",\n      \"读取\": [\n        \"工艺进展判定逻辑规范\",\n        \"系统行为状态机与活动图模型\"\n      ],\n      \"产出\": [\n        \"加热调整控制策略规范\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"保温阶段需求规格说明书（含待确认项列表）\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"系统行为状态机与活动图模型\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"探头校验与数据补偿策略方案\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"保温阶段需求规格说明书（含待确认项列表）\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"工艺进展判定逻辑规范\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"系统行为状态机与活动图模型\"\n    }\n  ]\n}",
+    "input_fingerprint": "7e545432ea3af9e0feb0d41b9d13fcd3f6dccfd1c1211fa1fe533c6ad9cbe6ed",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "7e73d5ba3d769828f278dd68ebd0a171b589381751cf6a76395530aff5eb53d9",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 292,
+    "output_tokens": 788
+  },
+  {
+    "id": "V4-NL-TEST-JPL-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "仓库输送带入口计数器会漏检，出口上报有延迟；“已发出停止进料”不证明上游真的停下，带上货物还会继续前移。管理方希望在下游暂时受阻时限制积料并在疏通后恢复，不把计数差直接当成准确库存。最大容纳量、运动规律和停止确认方式尚未知。管理方需要知道，凭现有信息能否判断带上还有多少货、什么时候可以恢复进料。仓库岗位分工不在本次委托范围内。 请自主选择适合的主导MBSE方法，规划工作、读取材料、产出及直接读取依赖。只输出约定的JSON；不生成代码，不声称已实施或验证，未提供的条件列为待确认。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与行为建模的MBSE方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有问题描述，识别计数器漏检、上报延迟及停止确认失效等核心需求与约束\",\n      \"读取\": [\n        \"需求描述文档\"\n      ],\n      \"产出\": [\n        \"问题域需求规格说明书\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义输送带系统的边界、接口及未知参数（最大容纳量、运动规律、停止确认方式）的待确认清单\",\n      \"读取\": [\n        \"问题域需求规格说明书\"\n      ],\n      \"产出\": [\n        \"系统边界与未知参数清单\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"构建输送带物料流动的行为模型，包含入口计数、出口上报及中间积料状态逻辑\",\n      \"读取\": [\n        \"系统边界与未知参数清单\"\n      ],\n      \"产出\": [\n        \"物料流动行为模型\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"设计基于状态机的控制逻辑，实现下游受阻时的进料限制与疏通后的恢复机制\",\n      \"读取\": [\n        \"物料流动行为模型\"\n      ],\n      \"产出\": [\n        \"进料控制状态机模型\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"评估现有信息对库存估算的可行性，定义库存估算的置信度模型及恢复进料判定条件\",\n      \"读取\": [\n        \"进料控制状态机模型\",\n        \"系统边界与未知参数清单\"\n      ],\n      \"产出\": [\n        \"库存估算可行性分析报告\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"问题域需求规格说明书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"系统边界与未知参数清单\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"物料流动行为模型\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"进料控制状态机模型\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"系统边界与未知参数清单\"\n    }\n  ]\n}",
+    "input_fingerprint": "66cfb3cad51e73d4249998c79293980dd842f3e31b3bb364965323866a0d0481",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "e3cb490091cc4c498bf6b1dcc3f44baf1cafc2b95b6394f629629dcf60c9a6ee",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 299,
+    "output_tokens": 621
+  },
+  {
+    "id": "V4-NL-TEST-PBSE-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "仓储企业以前要求货物交接时收货方必须当面确认。两个仓库各自改出了新做法：甲允许收货方稍后远程确认，乙仍要求当面确认但增加见证人，两者都把自己的记录称为“交接完成”。总部想把两种做法整理进供各仓库选用的共同设计，同时保留正在按旧规则工作的仓库。现在没有决定远程确认是否可替代当面确认，也没有批准两种做法的适用条件。请规划如何处理这些规则分歧、决定哪些能共用或必须分开，以及旧仓库改用新规则前应核查什么；不能因为记录名字一样就认为两种完成状态相同。请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与差异分析的模块化设计规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并形式化描述甲、乙两仓库的新做法及旧规则，明确‘交接完成’在不同场景下的具体定义与执行流程\",\n      \"读取\": [\n        \"甲仓库新流程文档\",\n        \"乙仓库新流程文档\",\n        \"旧版交接规则手册\"\n      ],\n      \"产出\": [\n        \"多版本交接规则形式化描述集\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"对比分析不同规则下的‘交接完成’状态语义，识别远程确认与当面确认在业务逻辑、风险承担及证据链上的本质差异\",\n      \"读取\": [\n        \"多版本交接规则形式化描述集\"\n      ],\n      \"产出\": [\n        \"交接状态语义差异分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"基于语义差异分析，定义通用交接框架中的抽象接口与可选策略模式，区分必须共用的核心逻辑与必须分开的实现策略\",\n      \"读取\": [\n        \"交接状态语义差异分析报告\"\n      ],\n      \"产出\": [\n        \"通用交接框架设计草案（含策略接口定义）\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定旧仓库向新规则迁移的核查清单，明确在切换前需验证的硬件、人员资质及数据兼容性条件\",\n      \"读取\": [\n        \"通用交接框架设计草案（含策略接口定义）\",\n        \"旧版交接规则手册\"\n      ],\n      \"产出\": [\n        \"旧仓库规则迁移核查清单\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"规划待决事项（远程确认替代性、适用条件）的决策输入模型，定义需总部审批的关键参数与约束边界\",\n      \"读取\": [\n        \"通用交接框架设计草案（含策略接口定义）\",\n        \"交接状态语义差异分析报告\"\n      ],\n      \"产出\": [\n        \"规则决策输入模型与待决事项清单\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"多版本交接规则形式化描述集\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"交接状态语义差异分析报告\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"通用交接框架设计草案（含策略接口定义）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"通用交接框架设计草案（含策略接口定义）\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"交接状态语义差异分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "64440c03c294b72ac9bb2fe0cdbc3e0e9b31a4d0e83da74657c885e386aa747f",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "a43a03b4de5ab1a38364885a4d50ce2f24e40ed4c3ff14713d5c9f3e718940b9",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 328,
+    "output_tokens": 729
+  },
+  {
+    "id": "V4-NL-TEST-PBSE-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "校方计划将多栋教学楼的实验室预约统一设计：都需要预约、授权和进出记录，但化学实验室还要求安全培训资格，普通计算机实验室暂不要求。各楼可以选择门禁设备。现在有人建议给所有房间复制化学实验室配置，校方担心错误限制使用者。请规划如何组织共用要求和房间差异，并检查新楼的配置；培训资格的具体有效期尚未规定。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与差异化的 SysML v2 建模规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析校方需求，识别通用预约/授权/记录功能与化学实验室特有安全培训要求的差异，明确门禁设备可选性约束。\",\n      \"读取\": [\n        \"校方实验室预约统一设计需求文档\",\n        \"现有各教学楼实验室配置清单\",\n        \"门禁设备选型目录\"\n      ],\n      \"产出\": [\n        \"实验室功能需求差异分析报告\",\n        \"待确认项清单（含培训资格有效期）\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"构建 SysML v2 需求图（Requirement Diagram），定义通用实验室需求包与化学实验室专用需求包，建立继承与约束关系。\",\n      \"读取\": [\n        \"实验室功能需求差异分析报告\"\n      ],\n      \"产出\": [\n        \"SysML v2 需求模型（含通用与专用需求层级）\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"设计 SysML v2 块定义图（BDD），定义“实验室房间”基类块，通过泛化关系派生“化学实验室”和“普通计算机实验室”子类，配置门禁设备为可选端口。\",\n      \"读取\": [\n        \"SysML v2 需求模型（含通用与专用需求层级）\"\n      ],\n      \"产出\": [\n        \"SysML v2 块定义图（含房间类型层级与设备端口）\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"在 SysML v2 中建立需求与块的追溯关系，验证化学实验室子类是否强制关联安全培训资格需求，普通实验室是否排除该需求。\",\n      \"读取\": [\n        \"SysML v2 需求模型（含通用与专用需求层级）\",\n        \"SysML v2 块定义图（含房间类型层级与设备端口）\"\n      ],\n      \"产出\": [\n        \"需求 - 块追溯矩阵\",\n        \"配置逻辑验证报告（确认无错误限制）\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"基于块定义图生成新楼实验室配置实例图（Instance Diagram），模拟不同房间类型的配置组合，标记培训资格有效期为待确认参数。\",\n      \"读取\": [\n        \"SysML v2 块定义图（含房间类型层级与设备端口）\",\n        \"待确认项清单（含培训资格有效期）\"\n      ],\n      \"产出\": [\n        \"新楼实验室配置实例图\",\n        \"配置参数待确认清单\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"实验室功能需求差异分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"SysML v2 需求模型（含通用与专用需求层级）\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"SysML v2 需求模型（含通用与专用需求层级）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"SysML v2 块定义图（含房间类型层级与设备端口）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"SysML v2 块定义图（含房间类型层级与设备端口）\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W5\",\n      \"产出\": \"待确认项清单（含培训资格有效期）\"\n    }\n  ]\n}",
+    "input_fingerprint": "40b181e802db95c63274fff48a15671c608e067c74bfd96d6e01dc5f89e85d8b",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "9ff3b716f99019b5c5ae8c1b36b3fbf37746c14d1e3dcd69a52d9fd8497290bd",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 282,
+    "output_tokens": 914
+  },
+  {
+    "id": "V4-NL-TEST-RePoSyD-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "某博物馆要改变馆藏借展归还流程，新增对运输损伤的共同确认。保管部门负责状态记录，运输方负责交接凭据，保险联络人负责申报材料。确认内容和签收权限还没有批准。馆方需要逐项知道新要求影响哪些记录、谁负责交付、谁验收，以及哪些材料不得提前按旧流程结案。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与流程差异分析的MBSE规划方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并分析现有借展归还流程文档、角色职责定义及待批准的确认内容与签收权限草案\",\n      \"读取\": [\n        \"现有借展归还流程SOP\",\n        \"部门职责矩阵\",\n        \"待批准的确认内容草案\",\n        \"待批准的签收权限草案\"\n      ],\n      \"产出\": [\n        \"流程现状与变更需求分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"基于变更需求，识别受影响的记录类型、交付责任方及验收责任方\",\n      \"读取\": [\n        \"流程现状与变更需求分析报告\"\n      ],\n      \"产出\": [\n        \"受影响的记录与职责映射表\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"定义新增运输损伤共同确认环节的活动序列，明确保管部门、运输方及保险联络人的交互逻辑\",\n      \"读取\": [\n        \"受影响的记录与职责映射表\",\n        \"待批准的确认内容草案\"\n      ],\n      \"产出\": [\n        \"新增确认环节活动序列草案\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"识别并列出不得按旧流程提前结案的材料清单及判定条件\",\n      \"读取\": [\n        \"受影响的记录与职责映射表\",\n        \"新增确认环节活动序列草案\"\n      ],\n      \"产出\": [\n        \"禁止提前结案材料清单及条件定义\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"整合所有分析结果，生成馆藏借展归还流程变更影响评估总表\",\n      \"读取\": [\n        \"受影响的记录与职责映射表\",\n        \"新增确认环节活动序列草案\",\n        \"禁止提前结案材料清单及条件定义\"\n      ],\n      \"产出\": [\n        \"馆藏借展归还流程变更影响评估总表\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"流程现状与变更需求分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"受影响的记录与职责映射表\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"受影响的记录与职责映射表\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"新增确认环节活动序列草案\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"受影响的记录与职责映射表\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"新增确认环节活动序列草案\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"禁止提前结案材料清单及条件定义\"\n    }\n  ]\n}",
+    "input_fingerprint": "eccdff91cca4cd6ad6b84714fe395efd9256077f33de2e64dad24ef299014e25",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "7119c2a8b352c9c5d4671205411458423acb37fa9a5aedde92889dd7bd423ad8",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 271,
+    "output_tokens": 771
+  },
+  {
+    "id": "V4-NL-TEST-RePoSyD-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "公交枢纽打算更换站台到达信息的发布规则。数据团队提供预计到达时间，显示设备供应商负责呈现，运营方维护广播和故障告知。新的延误解释尚未批准，三个团队交付日期也不一致。项目需要避免屏幕和广播使用不同口径，并能追踪批准条款到相关设计、交付物和验收证据，暂不要求实现预测算法。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求追溯的架构分解与接口定义方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并分析现有发布规则、数据团队接口规范、显示设备能力文档及运营方广播流程，识别当前口径不一致的根因。\",\n      \"读取\": [\n        \"现有站台信息发布规则文档\",\n        \"数据团队预计到达时间接口规范\",\n        \"显示设备供应商技术手册\",\n        \"运营方广播与故障告知流程文档\"\n      ],\n      \"产出\": [\n        \"现状差距分析报告\",\n        \"多源数据口径差异清单\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义新的统一发布规则需求，明确延误解释的待批准条款占位符，并建立需求与未来交付物的追溯矩阵框架。\",\n      \"读取\": [\n        \"现状差距分析报告\",\n        \"多源数据口径差异清单\",\n        \"项目约束说明（三个团队交付日期不一致）\"\n      ],\n      \"产出\": [\n        \"统一发布规则需求规格说明书（含待批准条款占位符）\",\n        \"需求追溯矩阵框架\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"基于统一规则分解系统架构，定义数据团队、显示设备、运营广播三个子系统的逻辑接口与数据流，确保口径一致性。\",\n      \"读取\": [\n        \"统一发布规则需求规格说明书（含待批准条款占位符）\"\n      ],\n      \"产出\": [\n        \"系统架构分解图（逻辑视图）\",\n        \"跨团队统一数据接口定义\",\n        \"延误解释逻辑状态机（含待批准状态）\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"制定分阶段交付计划，协调三个团队的不一致交付日期，定义各阶段验收证据的生成标准与追溯路径。\",\n      \"读取\": [\n        \"系统架构分解图（逻辑视图）\",\n        \"跨团队统一数据接口定义\",\n        \"需求追溯矩阵框架\"\n      ],\n      \"产出\": [\n        \"分阶段交付与集成计划\",\n        \"验收证据生成标准与追溯路径定义\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"现状差距分析报告\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"多源数据口径差异清单\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"统一发布规则需求规格说明书（含待批准条款占位符）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"系统架构分解图（逻辑视图）\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"跨团队统一数据接口定义\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"需求追溯矩阵框架\"\n    }\n  ]\n}",
+    "input_fingerprint": "4ba9305239615c1c5ef89d9d40795eb09e7d5c92af746df173c87207144f90a9",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "8bada5871f0e7e64d71589bb96955f124372133e20c521b9dfc0b78dbb8d2b29",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 275,
+    "output_tokens": 765
+  },
+  {
+    "id": "V4-NL-TEST-OOSEM-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "一款移动巡检设备准备更换定位单元。现有规划把位置提供、路线选择和运动执行分为独立职责；新定位单元能够提供位置，但更新频率和误差尚未确认。团队想保留路线选择和运动执行部分，比较直接替换与加入信息转换单元两种方案，需要弄清替换会影响谁提供或使用位置信息、信息能否接得上，以及更换后如何确认原有路线选择和运动执行仍可用。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求与架构影响的迭代式 MBSE 规划\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"梳理现有移动巡检设备的系统架构，明确位置提供、路线选择和运动执行三个独立职责的边界及接口定义。\",\n      \"读取\": [\n        \"现有系统架构模型\",\n        \"现有接口规范文档\"\n      ],\n      \"产出\": [\n        \"现有系统架构与接口分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"收集新定位单元的技术规格，重点记录其位置数据格式、更新频率范围及误差范围，标记未确认参数。\",\n      \"读取\": [\n        \"新定位单元技术规格书\",\n        \"供应商初步评估报告\"\n      ],\n      \"产出\": [\n        \"新定位单元能力与约束清单\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"基于现有架构和新单元能力，识别直接替换方案下受影响的上下游组件，分析位置信息流的兼容性缺口。\",\n      \"读取\": [\n        \"现有系统架构与接口分析报告\",\n        \"新定位单元能力与约束清单\"\n      ],\n      \"产出\": [\n        \"直接替换方案影响分析与兼容性缺口报告\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"设计加入信息转换单元的方案，定义转换逻辑以适配新定位单元输出与现有路线选择/运动执行模块的输入需求。\",\n      \"读取\": [\n        \"现有系统架构与接口分析报告\",\n        \"新定位单元能力与约束清单\",\n        \"直接替换方案影响分析与兼容性缺口报告\"\n      ],\n      \"产出\": [\n        \"信息转换单元架构设计方案\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"对比直接替换与加入转换单元两种方案，评估对路线选择和运动执行功能的影响及实施风险。\",\n      \"读取\": [\n        \"直接替换方案影响分析与兼容性缺口报告\",\n        \"信息转换单元架构设计方案\"\n      ],\n      \"产出\": [\n        \"方案对比与推荐决策报告\"\n      ]\n    },\n    {\n      \"id\": \"W6\",\n      \"内容\": \"制定验证计划，定义针对选定方案中路线选择和运动执行模块的测试场景，以确认其在接收新位置信息后的可用性。\",\n      \"读取\": [\n        \"方案对比与推荐决策报告\",\n        \"现有系统架构与接口分析报告\"\n      ],\n      \"产出\": [\n        \"系统功能验证计划草案\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"现有系统架构与接口分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"新定位单元能力与约束清单\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"现有系统架构与接口分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"新定位单元能力与约束清单\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"直接替换方案影响分析与兼容性缺口报告\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"直接替换方案影响分析与兼容性缺口报告\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"信息转换单元架构设计方案\"\n    },\n    {\n      \"from\": \"W5\",\n      \"to\": \"W6\",\n      \"产出\": \"方案对比与推荐决策报告\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W6\",\n      \"产出\": \"现有系统架构与接口分析报告\"\n    }\n  ]\n}",
+    "input_fingerprint": "0e87abbcd17ba480811bc645b366b21877c9872c98a15ad94c7cb5733da702c5",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "292ee157245f8c9c1bb6694e8c98a91d6eee4b8556ea504f54892d4a9f5d781d",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 286,
+    "output_tokens": 961
+  },
+  {
+    "id": "V4-NL-TEST-OOSEM-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "某舞台控制设备计划将灯光控制模块与机械幕布控制模块分开，便于单独更换。两者都接收演出指令，但幕布运动还受操作员许可限制；现阶段没有确定控制硬件、通信协议或运动限值。团队需要弄清两个模块各应响应哪些指令、何时需要许可，以及怎样确认单独更换一个模块时另一个模块不会被误触发。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与接口定义的模块化架构规划方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析现有舞台控制需求，识别灯光与幕布模块的独立功能边界及交互点\",\n      \"读取\": [\n        \"原始需求文档\",\n        \"现有系统架构描述\"\n      ],\n      \"产出\": [\n        \"模块功能边界定义\",\n        \"初步交互场景列表\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义灯光控制模块与幕布控制模块的指令集及响应逻辑\",\n      \"读取\": [\n        \"模块功能边界定义\",\n        \"初步交互场景列表\"\n      ],\n      \"产出\": [\n        \"灯光模块指令响应规范\",\n        \"幕布模块指令响应规范\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"分析幕布运动控制中的操作员许可逻辑及触发条件\",\n      \"读取\": [\n        \"幕布模块指令响应规范\",\n        \"安全操作约束说明\"\n      ],\n      \"产出\": [\n        \"幕布许可逻辑定义\",\n        \"许可触发条件清单\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"设计模块间通信接口规范，确保指令隔离与防误触发机制\",\n      \"读取\": [\n        \"灯光模块指令响应规范\",\n        \"幕布模块指令响应规范\",\n        \"许可触发条件清单\"\n      ],\n      \"产出\": [\n        \"模块间通信接口草案\",\n        \"防误触发机制设计\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"制定模块独立更换时的系统状态保持与隔离验证策略\",\n      \"读取\": [\n        \"模块间通信接口草案\",\n        \"防误触发机制设计\"\n      ],\n      \"产出\": [\n        \"模块更换隔离策略\",\n        \"状态保持验证方案\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"模块功能边界定义\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"初步交互场景列表\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"幕布模块指令响应规范\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"灯光模块指令响应规范\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"幕布模块指令响应规范\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"许可触发条件清单\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"模块间通信接口草案\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"防误触发机制设计\"\n    }\n  ]\n}",
+    "input_fingerprint": "79c68ac376eb47c10fa6d7e8fba6ffd4c6c1ef03bbc1c3dc21fee5b905a42118",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "0526e700affdd82969137560502fefcf2149904f222c661ef333be750803f562",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 279,
+    "output_tokens": 779
+  },
+  {
+    "id": "V4-NL-TEST-SYSMOD-001",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "社区活动中心准备提供无人值守的场地借用服务。居民认为收到预约确认就能使用场地，工作人员认为还要完成身份核验和钥匙领取；遇到场地临时关闭时，取消和通知由谁负责也没说清。中心需要明确服务负责到哪里、居民在什么条件下可以实际使用场地，以及临时关闭时谁负责取消和通知。本次不选门锁品牌或手机应用方案。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与行为建模的MBSE方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"分析社区活动中心无人值守服务的模糊需求，识别居民与工作人员在‘预约确认’、‘身份核验’、‘钥匙领取’及‘临时关闭通知’上的认知差异，明确服务边界与责任主体。\",\n      \"读取\": [\n        \"社区活动中心服务现状描述\",\n        \"居民与工作人员访谈记录\",\n        \"现有场地借用流程文档\"\n      ],\n      \"产出\": [\n        \"服务边界与责任定义需求规格书\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"基于服务边界定义，构建无人值守场地借用的顶层用例模型，明确‘预约’、‘核验’、‘入场’、‘临时关闭处理’等核心用例的参与者与前置/后置条件。\",\n      \"读取\": [\n        \"服务边界与责任定义需求规格书\"\n      ],\n      \"产出\": [\n        \"无人值守服务顶层用例图\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"细化‘临时关闭’场景的行为逻辑，定义系统自动取消预约、通知居民及通知工作人员的触发条件与执行流程，明确责任归属。\",\n      \"读取\": [\n        \"无人值守服务顶层用例图\",\n        \"服务边界与责任定义需求规格书\"\n      ],\n      \"产出\": [\n        \"临时关闭场景活动图\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"细化‘正常借用’场景的行为逻辑，定义从预约确认到身份核验、钥匙领取及实际使用场地的完整状态流转，明确居民可实际使用场地的具体条件。\",\n      \"读取\": [\n        \"无人值守服务顶层用例图\",\n        \"服务边界与责任定义需求规格书\"\n      ],\n      \"产出\": [\n        \"正常借用场景活动图\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"整合正常借用与临时关闭场景，构建完整的无人值守服务状态机模型，定义系统在不同状态下的行为约束与转换条件。\",\n      \"读取\": [\n        \"正常借用场景活动图\",\n        \"临时关闭场景活动图\"\n      ],\n      \"产出\": [\n        \"无人值守服务状态机图\"\n      ]\n    },\n    {\n      \"id\": \"W6\",\n      \"内容\": \"基于状态机与活动图，定义系统功能需求与接口需求，明确各模块（如预约系统、门禁系统、通知系统）的交互逻辑，保留具体技术实现方案待确认。\",\n      \"读取\": [\n        \"无人值守服务状态机图\",\n        \"正常借用场景活动图\",\n        \"临时关闭场景活动图\"\n      ],\n      \"产出\": [\n        \"无人值守服务功能需求规格书\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W2\",\n      \"产出\": \"服务边界与责任定义需求规格书\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"服务边界与责任定义需求规格书\"\n    },\n    {\n      \"from\": \"W1\",\n      \"to\": \"W4\",\n      \"产出\": \"服务边界与责任定义需求规格书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"无人值守服务顶层用例图\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W4\",\n      \"产出\": \"无人值守服务顶层用例图\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W5\",\n      \"产出\": \"临时关闭场景活动图\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"正常借用场景活动图\"\n    },\n    {\n      \"from\": \"W5\",\n      \"to\": \"W6\",\n      \"产出\": \"无人值守服务状态机图\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W6\",\n      \"产出\": \"临时关闭场景活动图\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W6\",\n      \"产出\": \"正常借用场景活动图\"\n    }\n  ]\n}",
+    "input_fingerprint": "7fc4725f3cbb1ea1470a4f885bc39b4d440077b08a070648ccb30ab7ef29ef7f",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "4a99baa0959c005f496811f875de2ee1e0a4b2dce58c1eca0ea9ab57ff731327",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 283,
+    "output_tokens": 1067
+  },
+  {
+    "id": "V4-NL-TEST-SYSMOD-002",
+    "model_identity": {
+      "kind": "base",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你负责SysML v2建模规划。根据需求、模型事实、约束和完成条件，自主选择一个适合的主导方法，自主生成完成任务所需的工作步骤、读取材料、产出和直接依赖。只输出一个JSON对象，字段固定为方法、工作、依赖。工作必须是对象数组，每项包含id、内容、读取、产出。id由你从W1开始连续生成。依赖必须是对象数组，每项包含from、to、产出，方向为上游工作产出被下游读取。只写直接读取关系，不按时间顺序自动连边，不补传递边，不重复边。不得生成SysML代码，不得声称已经完成建模、实施、仿真或验证。"
+      },
+      {
+        "role": "user",
+        "content": "一家维修中心拟推出上门取回小家电的服务。客户说“当天处理好”，客服理解为当天接单，运输团队理解为当天取走，维修团队认为还需检测后才能承诺修复。当前没有批准时限或覆盖区域。请规划如何把这些不同理解整理成可确认的服务要求，考虑客户不在场和检测后无法维修的情况，但不决定车辆路线或维修技术。 请选一个适合的主导MBSE方法，规划工作、读取材料、产出和直接依赖。这里只做规划，未给出的数值或实现须保留待确认，不声称已实施或验证。"
+      }
+    ],
+    "generation_params": {
+      "bits": 4,
+      "training_bits": 8,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "dtype": "bfloat16",
+      "do_sample": false,
+      "num_beams": 1,
+      "enable_thinking": false,
+      "max_new_tokens": 2048,
+      "max_input_tokens": 4096,
+      "device_map": "single visible GPU",
+      "base_manifest_sha256": "237d6cf5910ee987b225b8ea7f8e12f94e21acebcd51c66507564d522696229e",
+      "tokenizer_files_sha256": "0756ac9b9343d39ddeda2767a3a18574f4f25cbb6281d0cf2c77572ed82ba9e9",
+      "system_sha256": "43b0ad3463435b132f07434fa63599bc8401635ede01e0341825ceaf2babf8f9",
+      "runtime_versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.17.0",
+        "peft": "0.21.2",
+        "bitsandbytes": "0.50.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "response": "{\n  \"方法\": \"基于需求分解与场景分析的MBSE规划方法\",\n  \"工作\": [\n    {\n      \"id\": \"W1\",\n      \"内容\": \"收集并分析客户、客服、运输及维修团队对'当天处理好'的原始理解差异，识别语义歧义点。\",\n      \"读取\": [\n        \"客户原始反馈记录\",\n        \"客服内部沟通日志\",\n        \"运输团队操作规范草案\",\n        \"维修团队技术流程说明\"\n      ],\n      \"产出\": [\n        \"利益相关者需求歧义分析报告\"\n      ]\n    },\n    {\n      \"id\": \"W2\",\n      \"内容\": \"定义服务边界条件，明确当前未批准的时限标准与覆盖区域范围，标记为待确认参数。\",\n      \"读取\": [\n        \"公司现有服务政策文档\",\n        \"区域运营能力评估初稿\"\n      ],\n      \"产出\": [\n        \"服务边界与约束条件定义表\"\n      ]\n    },\n    {\n      \"id\": \"W3\",\n      \"内容\": \"构建关键服务场景用例，涵盖客户不在场、检测后无法维修等异常流程分支。\",\n      \"读取\": [\n        \"利益相关者需求歧义分析报告\",\n        \"服务边界与约束条件定义表\"\n      ],\n      \"产出\": [\n        \"服务场景用例描述集\"\n      ]\n    },\n    {\n      \"id\": \"W4\",\n      \"内容\": \"将场景用例转化为可验证的功能需求，明确各阶段（接单、取件、检测、修复/反馈）的输入输出与责任主体。\",\n      \"读取\": [\n        \"服务场景用例描述集\"\n      ],\n      \"产出\": [\n        \"结构化服务功能需求规格书\"\n      ]\n    },\n    {\n      \"id\": \"W5\",\n      \"内容\": \"整合功能需求与约束条件，生成待确认的服务要求草案，保留未决数值与区域参数。\",\n      \"读取\": [\n        \"结构化服务功能需求规格书\",\n        \"服务边界与约束条件定义表\"\n      ],\n      \"产出\": [\n        \"待确认服务要求草案\"\n      ]\n    }\n  ],\n  \"依赖\": [\n    {\n      \"from\": \"W1\",\n      \"to\": \"W3\",\n      \"产出\": \"利益相关者需求歧义分析报告\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W3\",\n      \"产出\": \"服务边界与约束条件定义表\"\n    },\n    {\n      \"from\": \"W3\",\n      \"to\": \"W4\",\n      \"产出\": \"服务场景用例描述集\"\n    },\n    {\n      \"from\": \"W4\",\n      \"to\": \"W5\",\n      \"产出\": \"结构化服务功能需求规格书\"\n    },\n    {\n      \"from\": \"W2\",\n      \"to\": \"W5\",\n      \"产出\": \"服务边界与约束条件定义表\"\n    }\n  ]\n}",
+    "input_fingerprint": "48b78980b1f4c6a0c6c06fbdac5904b5b1e367d59ef89479d6a9512b9acc497c",
+    "generation_fingerprint": "3dbbba185968a991d4148d38b4b31e0629f1d8ec5935c440aeacc00ceb59c756",
+    "response_sha256": "8d87a60c6b6ec1c4668edc694c1b8614cde7d4eece2afecafbf211f7c8e74492",
+    "status": "generated",
+    "input_truncated": false,
+    "truncated": false,
+    "input_tokens": 280,
+    "output_tokens": 703
+  }
+]

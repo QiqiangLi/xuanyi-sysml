@@ -1,0 +1,171 @@
+{
+  "OLD1": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Vehicle%20Example/VehicleDefinitions.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "f06b7ac4c0c31b39414d6770bdb127d4dfad2841f3a8da5d490ed00d27f00f3c",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD2": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemSpecification.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "9c9c6493f520776b5b81a0af44ad94d154a1cbf6e2af5b59bb99fb316da0ab7e",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD3": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemFunctionalArchitecture.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "99896fc255080cc04018a168b0434625c3e132d4a160e0fba109632bf676aa6a",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD4": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemLogicalArchitecture.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "1c0bd7f37f1bbb9bfd59c68f1917ed8e544622b22c168dbbcbb8ed6a5730c638",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD5": {
+    "url": "https://github.com/MBSE4U/sysmod-sysmlv2/blob/f272d740b0a2a21dca2caeb06d13166922a28392/examples/DeliveryDroneSystemProductArchitecture.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "cc53e7ec4fed5aed62edc38ac1389f7ff6b2534006e2cd406dc3d36bf0a6dcf7",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD6": {
+    "url": "https://github.com/GfSE/SysML-v2-Models/blob/ebbb0c39f4813b059e0bf14270ec58618aa012ca/models/SE_Models/DroneModelLogical.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "4f6d3f37989b6c920c5d508fd7c5ef3ce8dab08001714bfbb67063e11f14b1d4",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD7": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Analysis%20Examples/Turbojet%20Stage%20Analysis.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "a7c04ba7f34884333923ac27509f94027f5612e5b2af40e75a6f16caf7d14752",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "OLD8": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/1852fda9820944b5b5f3f12f6953f0d31fcaa8c7/sysml/src/examples/Mass%20Roll-up%20Example/MassRollup.sysml",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "380aab83552f64ed52a92d73c518d6b78aa227e1a6a2d7f60bad4583dcc9879d",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "LED": {
+    "url": "https://fprime.jpl.nasa.gov/v4.2.2/tutorials-led-blinker/docs/led-blinker/",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "8e6eb14961fd15e36d03ba2e825524bc40ceda434a80d3d5fc41c0c3de96a6d8",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "GCS": {
+    "url": "https://ardupilot.org/copter/docs/gcs-failsafe.html",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "62c67129113c0b066095924503f26e81bbcba2e04a9afc009556ac149f3a9ddd",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "RADIO": {
+    "url": "https://ardupilot.org/copter/docs/radio-failsafe.html",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "305e9772b4f51028cedda4c7b934d78a2c01d2429c79dccf84ea9124c7c425eb",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "BATTERY": {
+    "url": "https://ardupilot.org/copter/docs/failsafe-battery.html",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "f99d09987f5c40d2887b79540c6b75ada6cd4a79c3c94d0684870affeabf7655",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "MISSION": {
+    "url": "https://mavlink.io/en/services/mission.html",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "f63fd4e4e487ffbf09102e165f328557ada5125f98cf0d8ffa414041d40f5f69",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "ARCADIA": {
+    "url": "https://mbse-capella.org/arcadia",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "4872d8118212a93d5cb5c624c5bfac7379be931874fddd55a8979d2e6002bda5",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。"
+  },
+  "MATH": {
+    "url": "https://raw.githubusercontent.com/mathworks/system-composer-rflp-reference-example/main/README.md",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "76615143054aba72a3adffc2d79fc0e2bad6463d9067bdeb6258dd315052b3f8",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。",
+    "locator": "README: How the RFLP layers relate; Model inventory"
+  },
+  "SYSMOD": {
+    "url": "https://mbse4u.com/sysmod/",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "1bc5ea6f6b8385a63e396bdab7e8cb8d5582d5ee2c337ab9a6f29335472ff52e",
+    "status": "已读取原始页面或代码",
+    "note": "哈希对应本地提取文本；动态网页按检索日冻结，非上游文件字节哈希。",
+    "locator": "Main SYSMOD products; steps07–11; About the example"
+  },
+  "F2": {
+    "url": "https://www.youtube.com/watch?v=ZNnrGsVoOMM",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "852bed8c8170dcaba9bf563f0d132f5e3ba2edf76ffdadb8f47433c1bb5d1bac",
+    "status": "已读取原始页面或代码",
+    "locator": "FAS authors webinar 09:18–12:14, 14:19–17:17"
+  },
+  "O1": {
+    "url": "https://www.omgsysml.org/MBSE_Methodology_Survey_RevB.pdf",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "d5adcc93a60de4506fbaf25ec894cebfeb23bd0cb8265b62563c5f7bc97de005",
+    "status": "已读取原始页面或代码",
+    "locator": "3.1 Harmony-SE pp15–19; 3.2 OOSEM pp19–24"
+  },
+  "H1": {
+    "url": "https://www.ibm.com/support/pages/model-based-systems-engineering-rational-rhapsody-and-rational-harmony-systems-engineering-deskbook-312",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "2ebf8eace53b3bd5d96e2f8885a906c6d1d97416c9972d28f44ab21cedb7401a",
+    "status": "已读取原始页面或代码"
+  },
+  "R1": {
+    "url": "https://www.3ds.com/fileadmin/Industries/High-Tech/Pdf/solution-briefs/collaborative-systems-engineering-high-tech-solution-brief.pdf",
+    "retrieved": "2026-10-20",
+    "extracted_text_sha256": "04af00ad0675a46d310b805cb3735fa8defbca42eebc26a72dcb259eed04c1ba",
+    "status": "已读取原始页面或代码",
+    "locator": "RFLP multi-abstraction design and validation"
+  },
+  "NASA": {
+    "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+    "locator": "6.8.1.2 decision criteria and evaluation",
+    "retrieved": "2026-10-20",
+    "note": "支持加权决策矩阵与记录不确定性；不规定本项目的指标和数值。"
+  },
+  "NDCG": {
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+    "retrieved": "2026-10-20",
+    "note": "线性相关性增益除以理想DCG；本任务只选一个方法，因此为所选方法效用/最大效用。同相关性得同分。"
+  },
+  "STRUCTURED_USE_CASES": {
+    "url": "https://github.com/Open-MBEE/structured-use-cases",
+    "snapshot_commit": "7170fcbb918386fc9e62eaf3703a1c1948689841",
+    "local_snapshot": "出题数据集/新增来源/structured-use-cases_7170fcbb",
+    "retrieved": "2026-11-10",
+    "license": "Apache-2.0",
+    "license_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "status": "已固定本地快照，待用于新题筛选",
+    "scope": "结构化用例、基本/备选/异常场景、前置/后置条件和有序步骤",
+    "suitable_methods": [
+      "OOSEM",
+      "SYSMOD",
+      "Arcadia",
+      "OPM"
+    ],
+    "note": "仅作为新增来源纳入。训练集与测试集必须使用同一提交快照。具体案例使用前需逐文件确认工程背景和内容粒度。"
+  }
+}
