@@ -1,0 +1,1282 @@
+{
+  "R001": {
+    "phase": "finetuned",
+    "id": "T3V5-089"
+  },
+  "R002": {
+    "phase": "baseline",
+    "id": "T3V5-043"
+  },
+  "R003": {
+    "phase": "finetuned",
+    "id": "T3V5-032"
+  },
+  "R004": {
+    "phase": "finetuned",
+    "id": "T3V5-090"
+  },
+  "R005": {
+    "phase": "finetuned",
+    "id": "T3V5-076"
+  },
+  "R006": {
+    "phase": "finetuned",
+    "id": "T3V5-150"
+  },
+  "R007": {
+    "phase": "finetuned",
+    "id": "T3V5-175"
+  },
+  "R008": {
+    "phase": "baseline",
+    "id": "T3V5-175"
+  },
+  "R009": {
+    "phase": "finetuned",
+    "id": "T3V5-014"
+  },
+  "R010": {
+    "phase": "finetuned",
+    "id": "T3V5-117"
+  },
+  "R011": {
+    "phase": "finetuned",
+    "id": "T3V5-095"
+  },
+  "R012": {
+    "phase": "baseline",
+    "id": "T3V5-165"
+  },
+  "R013": {
+    "phase": "baseline",
+    "id": "T3V5-067"
+  },
+  "R014": {
+    "phase": "finetuned",
+    "id": "T3V5-140"
+  },
+  "R015": {
+    "phase": "finetuned",
+    "id": "T3V5-156"
+  },
+  "R016": {
+    "phase": "baseline",
+    "id": "T3V5-011"
+  },
+  "R017": {
+    "phase": "finetuned",
+    "id": "T3V5-019"
+  },
+  "R018": {
+    "phase": "finetuned",
+    "id": "T3V5-062"
+  },
+  "R019": {
+    "phase": "finetuned",
+    "id": "T3V5-172"
+  },
+  "R020": {
+    "phase": "baseline",
+    "id": "T3V5-095"
+  },
+  "R021": {
+    "phase": "finetuned",
+    "id": "T3V5-189"
+  },
+  "R022": {
+    "phase": "finetuned",
+    "id": "T3V5-052"
+  },
+  "R023": {
+    "phase": "baseline",
+    "id": "T3V5-118"
+  },
+  "R024": {
+    "phase": "baseline",
+    "id": "T3V5-031"
+  },
+  "R025": {
+    "phase": "baseline",
+    "id": "T3V5-063"
+  },
+  "R026": {
+    "phase": "baseline",
+    "id": "T3V5-065"
+  },
+  "R027": {
+    "phase": "baseline",
+    "id": "T3V5-047"
+  },
+  "R028": {
+    "phase": "baseline",
+    "id": "T3V5-088"
+  },
+  "R029": {
+    "phase": "finetuned",
+    "id": "T3V5-198"
+  },
+  "R030": {
+    "phase": "baseline",
+    "id": "T3V5-196"
+  },
+  "R031": {
+    "phase": "baseline",
+    "id": "T3V5-024"
+  },
+  "R032": {
+    "phase": "baseline",
+    "id": "T3V5-190"
+  },
+  "R033": {
+    "phase": "finetuned",
+    "id": "T3V5-196"
+  },
+  "R034": {
+    "phase": "finetuned",
+    "id": "T3V5-091"
+  },
+  "R035": {
+    "phase": "finetuned",
+    "id": "T3V5-144"
+  },
+  "R036": {
+    "phase": "finetuned",
+    "id": "T3V5-007"
+  },
+  "R037": {
+    "phase": "baseline",
+    "id": "T3V5-161"
+  },
+  "R038": {
+    "phase": "finetuned",
+    "id": "T3V5-088"
+  },
+  "R039": {
+    "phase": "finetuned",
+    "id": "T3V5-063"
+  },
+  "R040": {
+    "phase": "finetuned",
+    "id": "T3V5-054"
+  },
+  "R041": {
+    "phase": "baseline",
+    "id": "T3V5-170"
+  },
+  "R042": {
+    "phase": "baseline",
+    "id": "T3V5-086"
+  },
+  "R043": {
+    "phase": "baseline",
+    "id": "T3V5-094"
+  },
+  "R044": {
+    "phase": "baseline",
+    "id": "T3V5-008"
+  },
+  "R045": {
+    "phase": "finetuned",
+    "id": "T3V5-038"
+  },
+  "R046": {
+    "phase": "finetuned",
+    "id": "T3V5-010"
+  },
+  "R047": {
+    "phase": "baseline",
+    "id": "T3V5-191"
+  },
+  "R048": {
+    "phase": "baseline",
+    "id": "T3V5-026"
+  },
+  "R049": {
+    "phase": "finetuned",
+    "id": "T3V5-085"
+  },
+  "R050": {
+    "phase": "finetuned",
+    "id": "T3V5-182"
+  },
+  "R051": {
+    "phase": "finetuned",
+    "id": "T3V5-S02"
+  },
+  "R052": {
+    "phase": "finetuned",
+    "id": "T3V5-S01"
+  },
+  "R053": {
+    "phase": "finetuned",
+    "id": "T3V5-195"
+  },
+  "R054": {
+    "phase": "finetuned",
+    "id": "T3V5-185"
+  },
+  "R055": {
+    "phase": "baseline",
+    "id": "T3V5-069"
+  },
+  "R056": {
+    "phase": "baseline",
+    "id": "T3V5-054"
+  },
+  "R057": {
+    "phase": "baseline",
+    "id": "T3V5-167"
+  },
+  "R058": {
+    "phase": "finetuned",
+    "id": "T3V5-008"
+  },
+  "R059": {
+    "phase": "finetuned",
+    "id": "T3V5-154"
+  },
+  "R060": {
+    "phase": "baseline",
+    "id": "T3V5-020"
+  },
+  "R061": {
+    "phase": "finetuned",
+    "id": "T3V5-068"
+  },
+  "R062": {
+    "phase": "baseline",
+    "id": "T3V5-006"
+  },
+  "R063": {
+    "phase": "baseline",
+    "id": "T3V5-075"
+  },
+  "R064": {
+    "phase": "baseline",
+    "id": "T3V5-178"
+  },
+  "R065": {
+    "phase": "baseline",
+    "id": "T3V5-077"
+  },
+  "R066": {
+    "phase": "finetuned",
+    "id": "T3V5-173"
+  },
+  "R067": {
+    "phase": "finetuned",
+    "id": "T3V5-078"
+  },
+  "R068": {
+    "phase": "finetuned",
+    "id": "T3V5-112"
+  },
+  "R069": {
+    "phase": "finetuned",
+    "id": "T3V5-092"
+  },
+  "R070": {
+    "phase": "baseline",
+    "id": "T3V5-S02"
+  },
+  "R071": {
+    "phase": "finetuned",
+    "id": "T3V5-168"
+  },
+  "R072": {
+    "phase": "finetuned",
+    "id": "T3V5-164"
+  },
+  "R073": {
+    "phase": "finetuned",
+    "id": "T3V5-149"
+  },
+  "R074": {
+    "phase": "baseline",
+    "id": "T3V5-109"
+  },
+  "R075": {
+    "phase": "baseline",
+    "id": "T3V5-140"
+  },
+  "R076": {
+    "phase": "baseline",
+    "id": "T3V5-143"
+  },
+  "R077": {
+    "phase": "finetuned",
+    "id": "T3V5-046"
+  },
+  "R078": {
+    "phase": "finetuned",
+    "id": "T3V5-093"
+  },
+  "R079": {
+    "phase": "finetuned",
+    "id": "T3V5-174"
+  },
+  "R080": {
+    "phase": "baseline",
+    "id": "T3V5-158"
+  },
+  "R081": {
+    "phase": "finetuned",
+    "id": "T3V5-186"
+  },
+  "R082": {
+    "phase": "baseline",
+    "id": "T3V5-180"
+  },
+  "R083": {
+    "phase": "baseline",
+    "id": "T3V5-085"
+  },
+  "R084": {
+    "phase": "baseline",
+    "id": "T3V5-014"
+  },
+  "R085": {
+    "phase": "finetuned",
+    "id": "T3V5-115"
+  },
+  "R086": {
+    "phase": "finetuned",
+    "id": "T3V5-042"
+  },
+  "R087": {
+    "phase": "baseline",
+    "id": "T3V5-113"
+  },
+  "R088": {
+    "phase": "finetuned",
+    "id": "T3V5-111"
+  },
+  "R089": {
+    "phase": "finetuned",
+    "id": "T3V5-024"
+  },
+  "R090": {
+    "phase": "baseline",
+    "id": "T3V5-087"
+  },
+  "R091": {
+    "phase": "baseline",
+    "id": "T3V5-030"
+  },
+  "R092": {
+    "phase": "finetuned",
+    "id": "T3V5-155"
+  },
+  "R093": {
+    "phase": "finetuned",
+    "id": "T3V5-153"
+  },
+  "R094": {
+    "phase": "finetuned",
+    "id": "T3V5-031"
+  },
+  "R095": {
+    "phase": "finetuned",
+    "id": "T3V5-096"
+  },
+  "R096": {
+    "phase": "baseline",
+    "id": "T3V5-033"
+  },
+  "R097": {
+    "phase": "finetuned",
+    "id": "T3V5-116"
+  },
+  "R098": {
+    "phase": "finetuned",
+    "id": "T3V5-176"
+  },
+  "R099": {
+    "phase": "finetuned",
+    "id": "T3V5-015"
+  },
+  "R100": {
+    "phase": "finetuned",
+    "id": "T3V5-006"
+  },
+  "R101": {
+    "phase": "baseline",
+    "id": "T3V5-019"
+  },
+  "R102": {
+    "phase": "baseline",
+    "id": "T3V5-104"
+  },
+  "R103": {
+    "phase": "finetuned",
+    "id": "T3V5-041"
+  },
+  "R104": {
+    "phase": "finetuned",
+    "id": "T3V5-048"
+  },
+  "R105": {
+    "phase": "finetuned",
+    "id": "T3V5-162"
+  },
+  "R106": {
+    "phase": "finetuned",
+    "id": "T3V5-097"
+  },
+  "R107": {
+    "phase": "baseline",
+    "id": "T3V5-051"
+  },
+  "R108": {
+    "phase": "baseline",
+    "id": "T3V5-039"
+  },
+  "R109": {
+    "phase": "finetuned",
+    "id": "T3V5-159"
+  },
+  "R110": {
+    "phase": "finetuned",
+    "id": "T3V5-050"
+  },
+  "R111": {
+    "phase": "baseline",
+    "id": "T3V5-009"
+  },
+  "R112": {
+    "phase": "baseline",
+    "id": "T3V5-199"
+  },
+  "R113": {
+    "phase": "baseline",
+    "id": "T3V5-188"
+  },
+  "R114": {
+    "phase": "baseline",
+    "id": "T3V5-147"
+  },
+  "R115": {
+    "phase": "baseline",
+    "id": "T3V5-092"
+  },
+  "R116": {
+    "phase": "finetuned",
+    "id": "T3V5-005"
+  },
+  "R117": {
+    "phase": "finetuned",
+    "id": "T3V5-083"
+  },
+  "R118": {
+    "phase": "baseline",
+    "id": "T3V5-027"
+  },
+  "R119": {
+    "phase": "finetuned",
+    "id": "T3V5-143"
+  },
+  "R120": {
+    "phase": "baseline",
+    "id": "T3V5-074"
+  },
+  "R121": {
+    "phase": "baseline",
+    "id": "T3V5-052"
+  },
+  "R122": {
+    "phase": "finetuned",
+    "id": "T3V5-178"
+  },
+  "R123": {
+    "phase": "finetuned",
+    "id": "T3V5-192"
+  },
+  "R124": {
+    "phase": "baseline",
+    "id": "T3V5-103"
+  },
+  "R125": {
+    "phase": "finetuned",
+    "id": "T3V5-066"
+  },
+  "R126": {
+    "phase": "finetuned",
+    "id": "T3V5-033"
+  },
+  "R127": {
+    "phase": "finetuned",
+    "id": "T3V5-071"
+  },
+  "R128": {
+    "phase": "baseline",
+    "id": "T3V5-S01"
+  },
+  "R129": {
+    "phase": "baseline",
+    "id": "T3V5-015"
+  },
+  "R130": {
+    "phase": "finetuned",
+    "id": "T3V5-113"
+  },
+  "R131": {
+    "phase": "finetuned",
+    "id": "T3V5-103"
+  },
+  "R132": {
+    "phase": "finetuned",
+    "id": "T3V5-104"
+  },
+  "R133": {
+    "phase": "baseline",
+    "id": "T3V5-046"
+  },
+  "R134": {
+    "phase": "baseline",
+    "id": "T3V5-056"
+  },
+  "R135": {
+    "phase": "finetuned",
+    "id": "T3V5-029"
+  },
+  "R136": {
+    "phase": "finetuned",
+    "id": "T3V5-145"
+  },
+  "R137": {
+    "phase": "baseline",
+    "id": "T3V5-055"
+  },
+  "R138": {
+    "phase": "finetuned",
+    "id": "T3V5-146"
+  },
+  "R139": {
+    "phase": "baseline",
+    "id": "T3V5-078"
+  },
+  "R140": {
+    "phase": "baseline",
+    "id": "T3V5-004"
+  },
+  "R141": {
+    "phase": "baseline",
+    "id": "T3V5-156"
+  },
+  "R142": {
+    "phase": "baseline",
+    "id": "T3V5-189"
+  },
+  "R143": {
+    "phase": "baseline",
+    "id": "T3V5-195"
+  },
+  "R144": {
+    "phase": "finetuned",
+    "id": "T3V5-163"
+  },
+  "R145": {
+    "phase": "finetuned",
+    "id": "T3V5-152"
+  },
+  "R146": {
+    "phase": "finetuned",
+    "id": "T3V5-021"
+  },
+  "R147": {
+    "phase": "baseline",
+    "id": "T3V5-023"
+  },
+  "R148": {
+    "phase": "baseline",
+    "id": "T3V5-153"
+  },
+  "R149": {
+    "phase": "finetuned",
+    "id": "T3V5-039"
+  },
+  "R150": {
+    "phase": "baseline",
+    "id": "T3V5-025"
+  },
+  "R151": {
+    "phase": "baseline",
+    "id": "T3V5-157"
+  },
+  "R152": {
+    "phase": "baseline",
+    "id": "T3V5-066"
+  },
+  "R153": {
+    "phase": "finetuned",
+    "id": "T3V5-069"
+  },
+  "R154": {
+    "phase": "baseline",
+    "id": "T3V5-068"
+  },
+  "R155": {
+    "phase": "baseline",
+    "id": "T3V5-172"
+  },
+  "R156": {
+    "phase": "baseline",
+    "id": "T3V5-117"
+  },
+  "R157": {
+    "phase": "baseline",
+    "id": "T3V5-093"
+  },
+  "R158": {
+    "phase": "finetuned",
+    "id": "T3V5-158"
+  },
+  "R159": {
+    "phase": "baseline",
+    "id": "T3V5-108"
+  },
+  "R160": {
+    "phase": "baseline",
+    "id": "T3V5-174"
+  },
+  "R161": {
+    "phase": "finetuned",
+    "id": "T3V5-180"
+  },
+  "R162": {
+    "phase": "baseline",
+    "id": "T3V5-097"
+  },
+  "R163": {
+    "phase": "finetuned",
+    "id": "T3V5-181"
+  },
+  "R164": {
+    "phase": "finetuned",
+    "id": "T3V5-108"
+  },
+  "R165": {
+    "phase": "baseline",
+    "id": "T3V5-192"
+  },
+  "R166": {
+    "phase": "baseline",
+    "id": "T3V5-072"
+  },
+  "R167": {
+    "phase": "finetuned",
+    "id": "T3V5-157"
+  },
+  "R168": {
+    "phase": "baseline",
+    "id": "T3V5-022"
+  },
+  "R169": {
+    "phase": "finetuned",
+    "id": "T3V5-064"
+  },
+  "R170": {
+    "phase": "finetuned",
+    "id": "T3V5-053"
+  },
+  "R171": {
+    "phase": "baseline",
+    "id": "T3V5-148"
+  },
+  "R172": {
+    "phase": "baseline",
+    "id": "T3V5-084"
+  },
+  "R173": {
+    "phase": "finetuned",
+    "id": "T3V5-047"
+  },
+  "R174": {
+    "phase": "finetuned",
+    "id": "T3V5-170"
+  },
+  "R175": {
+    "phase": "baseline",
+    "id": "T3V5-044"
+  },
+  "R176": {
+    "phase": "finetuned",
+    "id": "T3V5-110"
+  },
+  "R177": {
+    "phase": "finetuned",
+    "id": "T3V5-056"
+  },
+  "R178": {
+    "phase": "baseline",
+    "id": "T3V5-073"
+  },
+  "R179": {
+    "phase": "baseline",
+    "id": "T3V5-071"
+  },
+  "R180": {
+    "phase": "finetuned",
+    "id": "T3V5-179"
+  },
+  "R181": {
+    "phase": "baseline",
+    "id": "T3V5-194"
+  },
+  "R182": {
+    "phase": "baseline",
+    "id": "T3V5-187"
+  },
+  "R183": {
+    "phase": "baseline",
+    "id": "T3V5-090"
+  },
+  "R184": {
+    "phase": "baseline",
+    "id": "T3V5-146"
+  },
+  "R185": {
+    "phase": "finetuned",
+    "id": "T3V5-190"
+  },
+  "R186": {
+    "phase": "finetuned",
+    "id": "T3V5-114"
+  },
+  "R187": {
+    "phase": "baseline",
+    "id": "T3V5-152"
+  },
+  "R188": {
+    "phase": "finetuned",
+    "id": "T3V5-107"
+  },
+  "R189": {
+    "phase": "finetuned",
+    "id": "T3V5-105"
+  },
+  "R190": {
+    "phase": "finetuned",
+    "id": "T3V5-045"
+  },
+  "R191": {
+    "phase": "baseline",
+    "id": "T3V5-115"
+  },
+  "R192": {
+    "phase": "finetuned",
+    "id": "T3V5-067"
+  },
+  "R193": {
+    "phase": "baseline",
+    "id": "T3V5-182"
+  },
+  "R194": {
+    "phase": "baseline",
+    "id": "T3V5-028"
+  },
+  "R195": {
+    "phase": "baseline",
+    "id": "T3V5-171"
+  },
+  "R196": {
+    "phase": "finetuned",
+    "id": "T3V5-086"
+  },
+  "R197": {
+    "phase": "finetuned",
+    "id": "T3V5-139"
+  },
+  "R198": {
+    "phase": "baseline",
+    "id": "T3V5-186"
+  },
+  "R199": {
+    "phase": "baseline",
+    "id": "T3V5-160"
+  },
+  "R200": {
+    "phase": "finetuned",
+    "id": "T3V5-073"
+  },
+  "R201": {
+    "phase": "finetuned",
+    "id": "T3V5-051"
+  },
+  "R202": {
+    "phase": "baseline",
+    "id": "T3V5-010"
+  },
+  "R203": {
+    "phase": "finetuned",
+    "id": "T3V5-177"
+  },
+  "R204": {
+    "phase": "baseline",
+    "id": "T3V5-096"
+  },
+  "R205": {
+    "phase": "baseline",
+    "id": "T3V5-098"
+  },
+  "R206": {
+    "phase": "finetuned",
+    "id": "T3V5-004"
+  },
+  "R207": {
+    "phase": "finetuned",
+    "id": "T3V5-141"
+  },
+  "R208": {
+    "phase": "baseline",
+    "id": "T3V5-163"
+  },
+  "R209": {
+    "phase": "finetuned",
+    "id": "T3V5-167"
+  },
+  "R210": {
+    "phase": "baseline",
+    "id": "T3V5-105"
+  },
+  "R211": {
+    "phase": "finetuned",
+    "id": "T3V5-028"
+  },
+  "R212": {
+    "phase": "baseline",
+    "id": "T3V5-049"
+  },
+  "R213": {
+    "phase": "finetuned",
+    "id": "T3V5-106"
+  },
+  "R214": {
+    "phase": "finetuned",
+    "id": "T3V5-084"
+  },
+  "R215": {
+    "phase": "finetuned",
+    "id": "T3V5-065"
+  },
+  "R216": {
+    "phase": "baseline",
+    "id": "T3V5-164"
+  },
+  "R217": {
+    "phase": "baseline",
+    "id": "T3V5-181"
+  },
+  "R218": {
+    "phase": "finetuned",
+    "id": "T3V5-044"
+  },
+  "R219": {
+    "phase": "baseline",
+    "id": "T3V5-007"
+  },
+  "R220": {
+    "phase": "finetuned",
+    "id": "T3V5-194"
+  },
+  "R221": {
+    "phase": "baseline",
+    "id": "T3V5-149"
+  },
+  "R222": {
+    "phase": "baseline",
+    "id": "T3V5-155"
+  },
+  "R223": {
+    "phase": "baseline",
+    "id": "T3V5-005"
+  },
+  "R224": {
+    "phase": "baseline",
+    "id": "T3V5-032"
+  },
+  "R225": {
+    "phase": "baseline",
+    "id": "T3V5-018"
+  },
+  "R226": {
+    "phase": "baseline",
+    "id": "T3V5-197"
+  },
+  "R227": {
+    "phase": "baseline",
+    "id": "T3V5-179"
+  },
+  "R228": {
+    "phase": "finetuned",
+    "id": "T3V5-016"
+  },
+  "R229": {
+    "phase": "finetuned",
+    "id": "T3V5-017"
+  },
+  "R230": {
+    "phase": "baseline",
+    "id": "T3V5-184"
+  },
+  "R231": {
+    "phase": "baseline",
+    "id": "T3V5-050"
+  },
+  "R232": {
+    "phase": "baseline",
+    "id": "T3V5-057"
+  },
+  "R233": {
+    "phase": "baseline",
+    "id": "T3V5-042"
+  },
+  "R234": {
+    "phase": "finetuned",
+    "id": "T3V5-160"
+  },
+  "R235": {
+    "phase": "baseline",
+    "id": "T3V5-139"
+  },
+  "R236": {
+    "phase": "baseline",
+    "id": "T3V5-062"
+  },
+  "R237": {
+    "phase": "finetuned",
+    "id": "T3V5-022"
+  },
+  "R238": {
+    "phase": "baseline",
+    "id": "T3V5-141"
+  },
+  "R239": {
+    "phase": "finetuned",
+    "id": "T3V5-161"
+  },
+  "R240": {
+    "phase": "finetuned",
+    "id": "T3V5-023"
+  },
+  "R241": {
+    "phase": "finetuned",
+    "id": "T3V5-009"
+  },
+  "R242": {
+    "phase": "finetuned",
+    "id": "T3V5-184"
+  },
+  "R243": {
+    "phase": "baseline",
+    "id": "T3V5-145"
+  },
+  "R244": {
+    "phase": "finetuned",
+    "id": "T3V5-025"
+  },
+  "R245": {
+    "phase": "baseline",
+    "id": "T3V5-151"
+  },
+  "R246": {
+    "phase": "baseline",
+    "id": "T3V5-142"
+  },
+  "R247": {
+    "phase": "finetuned",
+    "id": "T3V5-074"
+  },
+  "R248": {
+    "phase": "finetuned",
+    "id": "T3V5-040"
+  },
+  "R249": {
+    "phase": "baseline",
+    "id": "T3V5-107"
+  },
+  "R250": {
+    "phase": "finetuned",
+    "id": "T3V5-094"
+  },
+  "R251": {
+    "phase": "finetuned",
+    "id": "T3V5-169"
+  },
+  "R252": {
+    "phase": "baseline",
+    "id": "T3V5-198"
+  },
+  "R253": {
+    "phase": "baseline",
+    "id": "T3V5-183"
+  },
+  "R254": {
+    "phase": "finetuned",
+    "id": "T3V5-197"
+  },
+  "R255": {
+    "phase": "baseline",
+    "id": "T3V5-029"
+  },
+  "R256": {
+    "phase": "finetuned",
+    "id": "T3V5-118"
+  },
+  "R257": {
+    "phase": "finetuned",
+    "id": "T3V5-049"
+  },
+  "R258": {
+    "phase": "baseline",
+    "id": "T3V5-016"
+  },
+  "R259": {
+    "phase": "finetuned",
+    "id": "T3V5-165"
+  },
+  "R260": {
+    "phase": "finetuned",
+    "id": "T3V5-187"
+  },
+  "R261": {
+    "phase": "finetuned",
+    "id": "T3V5-098"
+  },
+  "R262": {
+    "phase": "baseline",
+    "id": "T3V5-168"
+  },
+  "R263": {
+    "phase": "finetuned",
+    "id": "T3V5-011"
+  },
+  "R264": {
+    "phase": "finetuned",
+    "id": "T3V5-142"
+  },
+  "R265": {
+    "phase": "baseline",
+    "id": "T3V5-106"
+  },
+  "R266": {
+    "phase": "finetuned",
+    "id": "T3V5-018"
+  },
+  "R267": {
+    "phase": "finetuned",
+    "id": "T3V5-193"
+  },
+  "R268": {
+    "phase": "finetuned",
+    "id": "T3V5-055"
+  },
+  "R269": {
+    "phase": "finetuned",
+    "id": "T3V5-151"
+  },
+  "R270": {
+    "phase": "finetuned",
+    "id": "T3V5-043"
+  },
+  "R271": {
+    "phase": "baseline",
+    "id": "T3V5-176"
+  },
+  "R272": {
+    "phase": "baseline",
+    "id": "T3V5-185"
+  },
+  "R273": {
+    "phase": "baseline",
+    "id": "T3V5-089"
+  },
+  "R274": {
+    "phase": "baseline",
+    "id": "T3V5-064"
+  },
+  "R275": {
+    "phase": "baseline",
+    "id": "T3V5-017"
+  },
+  "R276": {
+    "phase": "finetuned",
+    "id": "T3V5-072"
+  },
+  "R277": {
+    "phase": "baseline",
+    "id": "T3V5-091"
+  },
+  "R278": {
+    "phase": "baseline",
+    "id": "T3V5-159"
+  },
+  "R279": {
+    "phase": "baseline",
+    "id": "T3V5-116"
+  },
+  "R280": {
+    "phase": "finetuned",
+    "id": "T3V5-166"
+  },
+  "R281": {
+    "phase": "finetuned",
+    "id": "T3V5-075"
+  },
+  "R282": {
+    "phase": "finetuned",
+    "id": "T3V5-057"
+  },
+  "R283": {
+    "phase": "baseline",
+    "id": "T3V5-070"
+  },
+  "R284": {
+    "phase": "baseline",
+    "id": "T3V5-150"
+  },
+  "R285": {
+    "phase": "finetuned",
+    "id": "T3V5-148"
+  },
+  "R286": {
+    "phase": "finetuned",
+    "id": "T3V5-188"
+  },
+  "R287": {
+    "phase": "baseline",
+    "id": "T3V5-053"
+  },
+  "R288": {
+    "phase": "baseline",
+    "id": "T3V5-173"
+  },
+  "R289": {
+    "phase": "baseline",
+    "id": "T3V5-048"
+  },
+  "R290": {
+    "phase": "baseline",
+    "id": "T3V5-169"
+  },
+  "R291": {
+    "phase": "baseline",
+    "id": "T3V5-144"
+  },
+  "R292": {
+    "phase": "finetuned",
+    "id": "T3V5-030"
+  },
+  "R293": {
+    "phase": "baseline",
+    "id": "T3V5-038"
+  },
+  "R294": {
+    "phase": "finetuned",
+    "id": "T3V5-026"
+  },
+  "R295": {
+    "phase": "baseline",
+    "id": "T3V5-154"
+  },
+  "R296": {
+    "phase": "baseline",
+    "id": "T3V5-110"
+  },
+  "R297": {
+    "phase": "finetuned",
+    "id": "T3V5-077"
+  },
+  "R298": {
+    "phase": "finetuned",
+    "id": "T3V5-147"
+  },
+  "R299": {
+    "phase": "baseline",
+    "id": "T3V5-114"
+  },
+  "R300": {
+    "phase": "finetuned",
+    "id": "T3V5-183"
+  },
+  "R301": {
+    "phase": "baseline",
+    "id": "T3V5-162"
+  },
+  "R302": {
+    "phase": "finetuned",
+    "id": "T3V5-199"
+  },
+  "R303": {
+    "phase": "baseline",
+    "id": "T3V5-083"
+  },
+  "R304": {
+    "phase": "baseline",
+    "id": "T3V5-193"
+  },
+  "R305": {
+    "phase": "finetuned",
+    "id": "T3V5-171"
+  },
+  "R306": {
+    "phase": "baseline",
+    "id": "T3V5-040"
+  },
+  "R307": {
+    "phase": "finetuned",
+    "id": "T3V5-191"
+  },
+  "R308": {
+    "phase": "finetuned",
+    "id": "T3V5-070"
+  },
+  "R309": {
+    "phase": "finetuned",
+    "id": "T3V5-027"
+  },
+  "R310": {
+    "phase": "baseline",
+    "id": "T3V5-177"
+  },
+  "R311": {
+    "phase": "finetuned",
+    "id": "T3V5-109"
+  },
+  "R312": {
+    "phase": "baseline",
+    "id": "T3V5-166"
+  },
+  "R313": {
+    "phase": "baseline",
+    "id": "T3V5-076"
+  },
+  "R314": {
+    "phase": "baseline",
+    "id": "T3V5-111"
+  },
+  "R315": {
+    "phase": "baseline",
+    "id": "T3V5-021"
+  },
+  "R316": {
+    "phase": "baseline",
+    "id": "T3V5-045"
+  },
+  "R317": {
+    "phase": "baseline",
+    "id": "T3V5-112"
+  },
+  "R318": {
+    "phase": "baseline",
+    "id": "T3V5-041"
+  },
+  "R319": {
+    "phase": "finetuned",
+    "id": "T3V5-087"
+  },
+  "R320": {
+    "phase": "finetuned",
+    "id": "T3V5-020"
+  }
+}

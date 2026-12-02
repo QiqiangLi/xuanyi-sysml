@@ -23,24 +23,20 @@
 | [pipeline.py](experiment/pipeline.py) | 顺序执行训练和双模型推理 |
 | [aggregate_semantic.py](experiment/aggregate_semantic.py) | 根据已有的逐题语义标注汇总原始评分 |
 
-### 运行方式
-
-在 Linux 上准备本地 Qwen3.5-27B 模型、支持 CUDA 的 PyTorch、Transformers、PEFT 和 bitsandbytes。原流水线要求单张可见 GPU，启动时至少有 22 GiB 空闲显存。
-
-将训练文件 `train_v21.json` 和测试输入 `eval_tests_v51.json` 放在 `experiment/` 下。训练文件是包含 `messages` 的样本列表；测试文件含 `version` 和 `tests`，每道测试题仅含 `id` 和 `prompt`。从仓库根目录运行：
+在本分支根目录运行以下命令即可用 CPU 复算 200 题的原始成绩，只需 Python 3 标准库：
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 MODEL_PATH=/path/to/Qwen3.5-27B python experiment/pipeline.py
+python experiment/aggregate_semantic.py --reference experiment/scoring/reference.json --review-dir experiment/scoring
 ```
 
-适配器写入 `experiment/training/adapter-final/`，两组回答写入 `experiment/results/`。单独运行训练或推理时，可用对应脚本的 `--help` 查看参数。
+终端输出基模和适配器的逐题平均分（四舍五入为 51.49% 和 81.03%）。每题的匹配与得分写入 `experiment/scoring/semantic_initial_scores.json`。[评分输入及两组原答](experiment/scoring/assessed_rows.json)按题号和模型分组。
 
-要复算冻结版本的原始成绩，使用交付包中的参考答案及已有标注：
+本分支也附有 [1,000 条训练样本](experiment/train_v21.json)、[200 道测试输入](experiment/eval_tests_v51.json)和[冻结的 LoRA 适配器](experiment/frozen-adapter)。在 Linux 上准备本地 Qwen3.5-27B 基模，指定其目录后，即可用归档适配器再次生成基模和适配器的回答：
 
 ```bash
-python experiment/aggregate_semantic.py --reference /path/to/测试集_v5.1_内部.json --review-dir /path/to/work/sysml-v21
+CUDA_VISIBLE_DEVICES=0 python experiment/eval_task3_v51.py --model /path/to/Qwen3.5-27B --tests experiment/eval_tests_v51.json --adapter experiment/frozen-adapter --out experiment/replay-results
 ```
 
-评分目录需要包含 `semantic_review_queue.json`、`semantic_annotations.json`、`review_key.json` 和 `assessed_rows.json`。汇总结果写入该目录下的 `semantic_initial_scores.json`。本分支提供脚本，运行所需数据、标注与模型权重需另行准备。
+如需从训练集重新生成适配器，运行 `CUDA_VISIBLE_DEVICES=0 MODEL_PATH=/path/to/Qwen3.5-27B python experiment/pipeline.py`。原流水线在单张可见 GPU 上运行，启动时至少需要 22 GiB 空闲显存；训练记录中的版本为 PyTorch 2.6.0、Transformers 5.17.0、PEFT 0.21.2、bitsandbytes 0.50.2。输出目录须尚未创建。新生成回答需要重新做语义标注，CPU 命令复算的是冻结回答。
 
 [返回项目主页](https://github.com/QiqiangLi/xuanyi-sysml/tree/main)

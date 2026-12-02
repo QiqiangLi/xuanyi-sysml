@@ -1,0 +1,805 @@
+{
+  "version": "task3-v5.1",
+  "tests": [
+    {
+      "id": "T3V5-S01",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n给Apollo指令服务舱增加一个只读的电力余量显示，显示现有供给与消耗之差。已知它由commandModule和serviceModule组成，两者都有powerLoad，serviceModule有powerGenerated。请保持项目原有汇总口径，不重新估算设备功耗。"
+    },
+    {
+      "id": "T3V5-S02",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n要给任务系统里的运载火箭与飞船连接画一张接口信息流图，方向以运载火箭一侧为准。现有摘录：\n```sysml\ninterface lvToPayload : LVPayloadInterface connect\n    launchVehicle.instrumentUnit.payloadInterfacePort to spacecraft.spacecraftLMAdapter.launchVehicleInterfacePort;\n```\n请规划建模前还需要了解的信息。"
+    },
+    {
+      "id": "T3V5-S03",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n请把下面的指令服务舱功率汇总关系整理成一张两行表，左列是汇总属性，右列是表达式，保持原有名称。\n```sysml\npart def ApolloCommandServiceModule :> HardwareComponent, PowerConsumer, PowerProvider {\n    part commandModule : ApolloCommandModule;\n    part serviceModule : ApolloServiceModule;\n    attribute :>> powerGenerated = serviceModule.powerGenerated;\n    attribute :>> powerLoad = commandModule.powerLoad + serviceModule.powerLoad;\n}\n```"
+    },
+    {
+      "id": "T3V5-004",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n厨房计时器准备换电池。维修面板要对所有直接接在原电池输出上的用电端标记“需要重新接电”，间接供电的设备不标。已知整机由pcb、battery、buzzer、housing组成。"
+    },
+    {
+      "id": "T3V5-005",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n厨房计时器PCB准备重画板内布线图，按钮输入、显示更新和蜂鸣器控制都必须保持原来的作用。当前只拿到mcu、display、buttons、buzzerDriver四个板内部件的清单。"
+    },
+    {
+      "id": "T3V5-006",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n为厨房计时器增加暂停后的恢复按钮说明。点击恢复应回到原来允许继续计时的状态，不改变复位等其他操作；当前只知道状态有idle、running、paused、expired。"
+    },
+    {
+      "id": "T3V5-007",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n无人机飞控的sensorIn入口准备加故障隔离面板，每个直接接入该入口的信号源显示一行。已有清单列出imu、barometer和gnss，面板不得把未接入的设备也列进去。"
+    },
+    {
+      "id": "T3V5-008",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n飞控升级将改变motorCmd的输出实现，需要为现有接收该输出的推进单元逐个安排联调，未连接的设备不受本次变更影响。当前仅有推进系统的部件清单。"
+    },
+    {
+      "id": "T3V5-009",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n路口控制器换型后，主路和支路必须继续由原来的通道控制。请准备可供接线人员使用的复接方案；当前材料只列出了控制器及两组SignalHead。"
+    },
+    {
+      "id": "T3V5-010",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n厨房计时器蜂鸣器拆装后需要恢复原供电，不能直接改接电池。已知buzzer在板外，板上有buzzerDriver；本次不更换元件或改变电气参数。"
+    },
+    {
+      "id": "T3V5-011",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n给四旋翼的Propulsion组件加维护列表，每个实际建模的推进单元出现且只出现一行，行标识沿用原实例，不按“四旋翼”字样猜名称。"
+    },
+    {
+      "id": "T3V5-012",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n请把现有计时器状态切换整理成两行操作说明，材料如下：\n```sysml\ntransition to_paused first running accept StopPressed then paused;\ntransition to_running_resume first paused accept StartPressed then running;\n```"
+    },
+    {
+      "id": "T3V5-013",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n请把现有路口主路、支路信号灯连线整理为两行表，材料如下：\n```sysml\nconnect controller.mainLampOut to mainStreetSignals.cmd;\nconnect controller.sideLampOut to sideStreetSignals.cmd;\n```"
+    },
+    {
+      "id": "T3V5-014",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n固件中的hazardQueue准备增加丢事件计数，所有现有写入方都应接入计数入口，读取方不改。当前只知道队列最终供safetySupervisor使用。"
+    },
+    {
+      "id": "T3V5-015",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n把hazardQueue换成新的队列容器，要求容器配置与模型现有策略一致。本次只做模型层配置迁移，不实现队列算法；现有资料只说明它传递危险事件。"
+    },
+    {
+      "id": "T3V5-016",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n将mapUpdateQueue迁入新的固件容器，迁移后仍采用原来的消息保留策略。本次只恢复已建模配置，不验证运行时算法；当前只知道它承载地图更新。"
+    },
+    {
+      "id": "T3V5-017",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n导航到应用服务的地图消息链准备增加只读延迟探针，探针不能改动原来的传递对象和方向。当前只知道该链经过mapUpdateQueue。"
+    },
+    {
+      "id": "T3V5-018",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n电源管理任务的遥测消息将加版本号，需要通知所有直接接收原消息的任务同步适配。当前仅知powerManager会发遥测，其他消息保持不变。"
+    },
+    {
+      "id": "T3V5-019",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n执行器诊断消息增加字段，现有直接消费者都要安排兼容测试；不扩大到它们的后续消费者。当前只知道actuatorControl发布diagnosticOut。"
+    },
+    {
+      "id": "T3V5-020",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n固件准备迁移到另一个执行平台。平台的调度配置必须保持行为节奏兼容，不重新设计任务调度；当前材料仅列出执行平台实例scheduler。"
+    },
+    {
+      "id": "T3V5-021",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n固件监控面板新增“FW-001是否满足”标志，标志应反映原模型对安全监督器的判定，不允许另选阈值或更改达标含义。当前只有需求编号及其所属规格。"
+    },
+    {
+      "id": "T3V5-022",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n扫地机BMS保护输出准备增加隔离继电器，需要给所有会直接断电的下游端点配置维护提示；不追踪二级负载。当前仅知输出名bms.protectedOutput。"
+    },
+    {
+      "id": "T3V5-023",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n逻辑电源与传感器电源检修后要重新接回模块边界，两路不能互换。当前知道它们分别由logicRegulator和sensorRegulator供电，外接设备保持不变。"
+    },
+    {
+      "id": "T3V5-024",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n电源模块增加一行静态功耗显示，必须与当前模型算出的模块功耗完全一致，不能将全部部件功耗简单相加。已知模块包括charger、bms、logicRegulator和sensorRegulator。"
+    },
+    {
+      "id": "T3V5-025",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n电源模块的质量预算页面需与现有模块模型同步，不能漏计或重复计算任何既有组成。当前仅有电池、充电器、BMS和两路稳压器的清单。"
+    },
+    {
+      "id": "T3V5-026",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n给传感器电源支路增加预算超限提示，提示组件直接采用原sensorRailBudget的全部已建模预算项；提示逻辑和数值显示模板已提供，本次不做功率重新估算。"
+    },
+    {
+      "id": "T3V5-027",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n路口正常运行的状态指示灯需要一个独立的离线演示脚本，按照现有模型逐相位推进并在一圈结束后从原入口继续；脚本不能读取运行模型的实时状态。当前只知道有 phaseA、phaseB、phaseC、phaseD，不能假定名称排序就是执行顺序。"
+    },
+    {
+      "id": "T3V5-028",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n路口操作台增加正常运行与闪烁模式的切换帮助，用户应按已有控制器行为操作，不增设新命令。当前只知道顶层有normal和flash两种模式。"
+    },
+    {
+      "id": "T3V5-029",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n为无人机ExecutePatrol增加只读进度条，进度节点对应现有子动作，不拆分或新增飞行算法。当前只知道该动作按路线巡检并返回状态。"
+    },
+    {
+      "id": "T3V5-030",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n云台操作界面增加ControlGimbal进度条，已有控件仍提交panAngle、tiltAngle和mode，进度条只能观察现有处理过程，不能重排行为。"
+    },
+    {
+      "id": "T3V5-031",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n返航模式结束时，界面应根据已有触发条件分别引导操作者进入模型允许的下一状态，不把所有结果一律显示为着陆。当前只知道有rtl、landing和gpsHold。"
+    },
+    {
+      "id": "T3V5-032",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n厨房计时器的界面验证单要与项目已有的倒计时显示需求保持一致；当前只知道计时器有 Display 部件。"
+    },
+    {
+      "id": "T3V5-033",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n给按钮响应验证单补充判定门槛，沿用现有项目要求；当前材料只知道计时器接收按钮事件。"
+    },
+    {
+      "id": "T3V5-034",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n按现有两条状态迁移写操作手册：\n```sysml\ntransition to_flash first normal accept FlashCommand then flash;\ntransition to_normal first flash accept NormalCommand then normal;\n```"
+    },
+    {
+      "id": "T3V5-035",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n把下面两条返航状态变化写成表格，保留事件名：\n```sysml\ntransition rtl_to_landing first rtl accept LandingCommanded then landing;\ntransition rtl_recover_to_gpshold first rtl accept Recovered then gpsHold;\n```"
+    },
+    {
+      "id": "T3V5-036",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n电源审查文档要按下面两条连接补一张端口对应表：\n```sysml\nconnect logicRegulator.output to logicRail;\nconnect sensorRegulator.output to sensorRail;\n```"
+    },
+    {
+      "id": "T3V5-037",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n固件接口说明中有这两条流，请将它们写成一张发送方与接收方表：\n```sysml\nflow powerManager.run.telemetryOut to missionController.run.telemetryIn;\nflow powerManager.run.telemetryOut to safetySupervisor.run.telemetryIn;\n```"
+    },
+    {
+      "id": "T3V5-038",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n扫地机更换车轮减速箱后，要恢复从动力输出到轮子的原机械传动。电机、减速箱、车轮都属于DriveTrainIntegration，本次只恢复接合关系，器件参数已另行核定。"
+    },
+    {
+      "id": "T3V5-039",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n驱动模块加诊断面板，需要显示轮子离地与里程计信号离开该模块时的接口标签。当前仅有encoder和lift两个内部部件的清单，外部处理逻辑不改。"
+    },
+    {
+      "id": "T3V5-040",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n车轮驱动组件更换后要重建模块质量显示，显示计算沿用DriveTrainIntegration原来的参与项和算法。已知内部有电机、减速箱、车轮、编码器及离地开关。"
+    },
+    {
+      "id": "T3V5-041",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n现有驱动设计要与更换后的减速箱对比，在记录中保留 DriveTrainIntegration 当前建模的传动比。已知这是一套行星减速箱。"
+    },
+    {
+      "id": "T3V5-042",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清洁头power入口准备加一个隔离开关，需要给模块内会直接失去供电的端点生成提示，间接负载另行处理。当前只知道模块公开power端口。"
+    },
+    {
+      "id": "T3V5-043",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清洁头控制板检修后，要将现有brushCommand与vacuumCommand恢复到原来负责处理它们的驱动入口，不能交叉接线，不新增协议。"
+    },
+    {
+      "id": "T3V5-044",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n为清洁头现有两路驱动输出制作直通测试夹具，夹具线缆应原样替代驱动器至电机间的既有电气连接。当前只知道有brushDriver和vacuumDriver。"
+    },
+    {
+      "id": "T3V5-045",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n为清洁头做机械维护图，维修人员应能从现有brushMotor沿传动装置找到它实际带动的刷子。保留原brushTransmission，不引入额外电机。"
+    },
+    {
+      "id": "T3V5-046",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清洁头故障接口加来源标签，标签只覆盖实际接入模块fault端口的直接驱动器故障，不凭部件名推断故障源。当前只有模块边界端口表。"
+    },
+    {
+      "id": "T3V5-047",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清洁头增加一行与现有powerDraw保持一致的预算显示，不用额定功率重新估算。当前只知道模块有刷电机和吸尘电机。"
+    },
+    {
+      "id": "T3V5-048",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n任务准备阶段增加演示进度条，一个原有操作对应一个节点，演示不改变执行过程。当前只知道PrepareForMissionPhase位于发射阶段之前。"
+    },
+    {
+      "id": "T3V5-049",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n发射阶段操作台增加只读“当前步骤/下一步骤”提示，节点必须来自LaunchPhase原有行为，不能根据历史航天知识补步骤。"
+    },
+    {
+      "id": "T3V5-050",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n地月转移巡航演示加一项逐步播放功能，逐步推进已有TransLunarCoastPhase，不扩充真实任务细节。当前没有该阶段内部操作材料。"
+    },
+    {
+      "id": "T3V5-051",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n月球动力下降演示增加同步字幕，字幕按PoweredDescentPhase每个已有操作触发，不自行拆解制导算法。当前只知道阶段名称。"
+    },
+    {
+      "id": "T3V5-052",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n月面作业演示要给每个已有操作安排一张卡片，按模型推进展示，不增加源模型外的活动。当前材料只有LunarSurfaceOperationsPhase名称。"
+    },
+    {
+      "id": "T3V5-053",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n月面上升与交会演示要加入只读阶段导航，使操作者能按模型逐个进入已有操作。当前仅知入口LunarAscentRendezvousPhase。"
+    },
+    {
+      "id": "T3V5-054",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n为ReentryLandingPhase制作演示步骤栏，保留模型已有行为推进关系，不引用史料扩展动作。当前只有阶段入口名称。"
+    },
+    {
+      "id": "T3V5-055",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n登月舱上下级分离前要给现有级间连接增加接口说明，说明应能用于恢复原连接。当前只知道ApolloLunarModule由上升级和下降级组成。"
+    },
+    {
+      "id": "T3V5-056",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n航天服背包拆装后，需要用一张接口图恢复压力服与背包原有连接；不设计新的供给协议。当前仅知道两个组成实例psa和plss。"
+    },
+    {
+      "id": "T3V5-057",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n飞船对接端增加只读接口观察面板，每个已声明交换项占一行，观察方向以原DockingPort声明为准，不引入新交换内容。"
+    },
+    {
+      "id": "T3V5-058",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n请把以下两条现有驱动机械连接整理成端点表：\n```sysml\nconnect motor.mechanicalOutput to gearbox.rotationalInput;\nconnect gearbox.rotationalOutput to wheel.axle;\n```"
+    },
+    {
+      "id": "T3V5-059",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n请根据下面代码整理清洁头故障输出的两条连接：\n```sysml\nconnect brushDriver.fault to fault;\nconnect vacuumDriver.fault to fault;\n```"
+    },
+    {
+      "id": "T3V5-060",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n请把下面的对接端口流项按名称、方向、类型整理成表：\n```sysml\ninout item loads : StructuralLoad;\ninout item power : ElectricalPower;\ninout item data : TelemetryData;\n```"
+    },
+    {
+      "id": "T3V5-061",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n将以下发射阶段动作按顺序列入演示卡：\n```sysml\nthen action performPreLaunchCountdown : PerformPreLaunchCountdown;\nthen action executeLaunchSequence : ExecuteLaunchSequence;\nthen action monitorAscentTrajectory : MonitorAscentTrajectory;\n```"
+    },
+    {
+      "id": "T3V5-062",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清洁机器人“一次完成全屋清洁”的用户目标拟变更，需求管理工具要自动列出需要重新评审的现有系统需求，不按常识新建需求。当前只有该用户目标文字。"
+    },
+    {
+      "id": "T3V5-063",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n家庭安全使用目标发生修改，请生成影响范围目录，覆盖模型里由这一用户目标直接派生的全部系统需求；当前只有用户需求描述，没有追踪关系。"
+    },
+    {
+      "id": "T3V5-064",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n用户提高了无人值守回充的期望，需要将原追踪链中的直接下游系统需求加入复核清单，不新增性能要求。当前仅知机器人应自行回充并在次日准备就绪。"
+    },
+    {
+      "id": "T3V5-065",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n家庭导航用户目标改版，要沿原派生关系建立系统需求复核清单。当前材料只说机器人应知道位置及已经清扫的区域。"
+    },
+    {
+      "id": "T3V5-066",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n手机端反馈的用户目标改版，需要将原来直接承接该目标的系统需求加入影响评审，不按业务经验扩大范围。当前只知道用户希望看到进度、运行状态与停止原因。"
+    },
+    {
+      "id": "T3V5-067",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n安全停止系统指标拟调整，需要按照当前需求分配通知真正承接这一指标的模块，而不是通知全部模块。当前只有系统总时限要求。"
+    },
+    {
+      "id": "T3V5-068",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n整机质量目标拟收紧，预算负责人希望只召集原分配关系中承担质量指标的模块。当前有整机上限，但没有分配表。"
+    },
+    {
+      "id": "T3V5-069",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n整机高度限额将变更，需要将原分配链上的模块高度要求列入同步变更，不自行将额度分配给其他模块。当前只知道高度包含顶部结构。"
+    },
+    {
+      "id": "T3V5-070",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n单次清扫面积目标拟上调，能源团队需要定位现有模型中承接这一系统指标的模块需求，不先假定一定是某个电池参数。"
+    },
+    {
+      "id": "T3V5-071",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n充电完成时间要求拟收紧，需要按现有需求分配把变更送到负责承接的模块要求。当前只知道机器人采用充电座，没有分配资料。"
+    },
+    {
+      "id": "T3V5-072",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n安全停止预算页面增加“已分配/剩余”显示，显示必须复用模型已有分项和总计，不另拟预算。系统总上限作为已知输入提供，当前没有预算分解表。"
+    },
+    {
+      "id": "T3V5-073",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n质量评审页面要显示模型已有各模块预算及分配总量，所有显示只读，不允许用平均分配代替现有口径。当前只有整机上限，没有预算表。"
+    },
+    {
+      "id": "T3V5-074",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n高度预算看板要增加现有分项占比和分配总量显示，计算应复用模型，不重新制定分项。当前只知道底座与顶部都受整机高度要求约束。"
+    },
+    {
+      "id": "T3V5-075",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清扫任务验收界面要用项目现有目标值核验单次面积和覆盖率，当前材料只说明需要检查这两个指标。"
+    },
+    {
+      "id": "T3V5-076",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n定位方案改变后需要比较项目目前允许的定位误差，当前材料只说明系统要求定位。"
+    },
+    {
+      "id": "T3V5-077",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n机器人外壳调整前需要核对项目现有的整机高度约束；现有材料只说明要能进入家具下方。"
+    },
+    {
+      "id": "T3V5-078",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n充电策略优化前，团队先对照当前系统已建模的充电完成时间上限。当前材料只说明设备可以自主回充。"
+    },
+    {
+      "id": "T3V5-079",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n已知底座高度预算为 57 mm、顶部高度预算为 38 mm，allocatedHeight 为两者之和。请整理已有高度预算分配关系。"
+    },
+    {
+      "id": "T3V5-080",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n已有清扫面积目标 80 m²、可达区域覆盖率目标 90%。请将两项已给目标整理为表格。"
+    },
+    {
+      "id": "T3V5-081",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n现有追踪记录写明整体高度派生到底座模块高度与顶部模块高度。请将这两项整理成需求追踪表。"
+    },
+    {
+      "id": "T3V5-082",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n当前模型将 maxLocalizationError 定为 150 mm。请将这一项已有要求整理成规格卡。"
+    },
+    {
+      "id": "T3V5-083",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单客服页面增加成功订单的状态导航，每次用既有事件推进到下一节点，不按通常电商流程新增状态。当前只有OrderLifecycleStateMachine入口，知道订单会从创建走向完成。"
+    },
+    {
+      "id": "T3V5-084",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单失败提示要准确说明模型允许从什么状态、因什么事件进入失败，不能对所有阶段一律显示支付失败。当前仅知道有paymentPending、paid和failed。"
+    },
+    {
+      "id": "T3V5-085",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n结账页面增加只读进度条，采用CheckoutPipeline已有子动作推进，不重新设计交易流程。当前仅有cartId输入和checkoutStatus输出的声明。"
+    },
+    {
+      "id": "T3V5-086",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n公开网关迁移后，要使前台访问结账及目录服务仍能沿用现有通道，不能绕过原网关。当前仅有storefront、apiGateway、checkoutService和catalogService的清单。"
+    },
+    {
+      "id": "T3V5-087",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n结账服务拆分前，需要为所有直接接收它输出的已建模依赖安排接口回归，不扩大到间接依赖。当前只知道checkoutService负责提交订单。"
+    },
+    {
+      "id": "T3V5-088",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单事件主题更换输出接口，需要给现有直接订阅端逐个建立迁移工单，不能仅凭服务职责猜接收方。当前只知道主题实例ordersEventsTopic。"
+    },
+    {
+      "id": "T3V5-089",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n支付模块更换部署环境后，须恢复其现有持久化与外部支付调用，端点约定保持不变。当前只有paymentsService和paymentProvider两个实例的名称。"
+    },
+    {
+      "id": "T3V5-090",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n库存服务准备迁移，复接方案必须保留它原来的持久化和事件交互，不新增主题。当前知道数据库和ordersEventsTopic存在，没有连接材料。"
+    },
+    {
+      "id": "T3V5-091",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n通知服务更换邮件适配器，要让既有发送流程继续使用模型原来的外部邮件出口，不能另建提供方。当前只知道notificationService负责通知。"
+    },
+    {
+      "id": "T3V5-092",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单事件主题迁移到新平台，需要恢复OrdersEventsTopic所有已建模实例配置，不采用平台默认值。本题只迁移模型中已有配置，不新增运行参数。"
+    },
+    {
+      "id": "T3V5-093",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单库迁移需要沿用OrdersDatabase已建模的身份与实现配置，避免部署模板把它当成另一种数据库。本次仅迁移模型已有字段，SqlDatabase类型已知。"
+    },
+    {
+      "id": "T3V5-094",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n为现有外部支付提供方生成一张接入登记卡，使维护者能按原系统身份找到模型中的接入口。本次不查询公网凭据或另选服务商。"
+    },
+    {
+      "id": "T3V5-095",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n结账性能回归增加一个自动验收标志，必须与现有CheckoutLatencyReq的达标含义完全一致，不把平均时延替代原统计指标。当前只有服务存在时延需求这一信息。"
+    },
+    {
+      "id": "T3V5-096",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n结账服务可用性仪表盘要显示是否达到现有项目目标，不能自行选择统计窗口或套用通用SLA。当前只知道项目已有CheckoutAvailabilityReq。"
+    },
+    {
+      "id": "T3V5-097",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单重放演练需要将模型现有EventDurabilityReq转成保留时间检查，不能用消息平台的默认期限。当前只知道订单主题需支持重放。"
+    },
+    {
+      "id": "T3V5-098",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n支付成功后，用户页面应按现有订单状态机逐步展示后续正常履约，直到完成，不额外设计失败分支。当前仅给出起始状态paid和终点completed。"
+    },
+    {
+      "id": "T3V5-099",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n把下面两条订单失败迁移整理为一张起点、事件和终点表：\n```sysml\ntransition fail_payment first paymentPending accept PaymentDeclined then failed;\ntransition fail_inventory first paid accept InventoryRejected then failed;\n```"
+    },
+    {
+      "id": "T3V5-100",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n请根据以下连接，整理订单事件主题的两个接收端：\n```sysml\nconnect ordersEventsTopic.topicEgress to inventoryService.orderEventsIn;\nconnect ordersEventsTopic.topicEgress to notificationService.orderEventsIn;\n```"
+    },
+    {
+      "id": "T3V5-101",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n模型文档规定结账路径的端到端延迟 p95 低于 300 ms。请整理成一行验收指标。"
+    },
+    {
+      "id": "T3V5-102",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n已有顺序为 validateCart → authorizePayment → reserveInventory → publishOrderCreated → completeCheckout。请将其整理为步骤表。"
+    },
+    {
+      "id": "T3V5-103",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n无人机云台操作台需要自动生成与现有GimbalCommandPort兼容的输入控件，不重新定义指令协议。当前仅有端口类型名，控件生成器会直接采用查到的声明。"
+    },
+    {
+      "id": "T3V5-104",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n相机更换适配器后，要保留CameraControlPort原有的命令与返回内容，避免把回传数据做成输入控件。当前只有相机和云台共用此类型的信息。"
+    },
+    {
+      "id": "T3V5-105",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n地面站增加无人机遥测显示页，每行对应TelemetryPort声明的一项遥测，采用原数据类型，不按飞行常识补指标。当前只有端口类型名。"
+    },
+    {
+      "id": "T3V5-106",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n为现有无人机传感器输出生成一个类型适配层，转换器覆盖SensorDataPort已有内容，不添加传感量。当前只知道输出使用该端口类型。"
+    },
+    {
+      "id": "T3V5-107",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n无人机载荷系统升级后，需恢复飞控、云台、相机和通信模块原有的载荷信号链，接口不重构。当前只有四个部件的清单。"
+    },
+    {
+      "id": "T3V5-108",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n推进12V支路增设断路探针，需要为所有直接受该支路供电的推进单元生成断电提示；当前知道输出regulated12V和四个推进单元存在。"
+    },
+    {
+      "id": "T3V5-109",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n无人机电池拆装后需要恢复原电池到配电组件的接线，不改下游分配。当前仅有battery和distribution两个部件名称。"
+    },
+    {
+      "id": "T3V5-110",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n计时器换输入板后，新板驱动要产生原软件端口能接收的全部按钮事件，不增加或合并按键语义。当前只知道软件接口类型ButtonInputPort。"
+    },
+    {
+      "id": "T3V5-111",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n为计时器新电源适配件生成模型配置，配置应完整复用BatteryOutlet已声明的电气契约与默认限额，不查询器件市场参数。"
+    },
+    {
+      "id": "T3V5-112",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n计时器蜂鸣器驱动替换后，需生成一份与原BuzzerCommandPort兼容的控制适配配置；本次直接复用原声明，不新设音效功能。"
+    },
+    {
+      "id": "T3V5-113",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n给路口检测器加只读事件记录，记录模板覆盖DetectorOutputPort原有输出内容并保留原数据类型，不根据设备名称增加数据。"
+    },
+    {
+      "id": "T3V5-114",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n路口正常运行的phaseA画面要与当前状态模型对应，画面只有主路和支路两个灯组，不能采用交通常识推测灯色。"
+    },
+    {
+      "id": "T3V5-115",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n路口监控画面进入phaseC时，需要按模型同步显示主路与支路状态，不改变相位行为，也不重新设计灯色方案。"
+    },
+    {
+      "id": "T3V5-116",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n航天服背包接口增加观察面板，面板只呈现EVAUmbilicalPort已声明的交换内容，观察者站在资源供应方一侧，不新增测量量。"
+    },
+    {
+      "id": "T3V5-117",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n逃逸系统接口准备更换，指令舱侧的兼容配置应完整保留LaunchEscapeSystemPort原有契约，不将载荷交换误作控制输入。"
+    },
+    {
+      "id": "T3V5-118",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n给SaturnV增加级次导航树，每项仍代表原模型中的一级，展示顺序沿用模型，不凭真实火箭知识推断实例名称。"
+    },
+    {
+      "id": "T3V5-119",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n云台端口声明已有 in panAngle、in tiltAngle，类型均为 AngularMeasureValue；in mode 的类型为 String。请整理成输入字段表。"
+    },
+    {
+      "id": "T3V5-120",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n检测器的模型端口有 out vehiclePresent : Boolean 和 out pedestrianCall : Boolean。请整理为输出表。"
+    },
+    {
+      "id": "T3V5-121",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n已有航天服端口声明 out lifeSupport : LifeSupportFlows、out power : ElectricalPower、inout commsAndData : TelemetryData，请整理为三行表。"
+    },
+    {
+      "id": "T3V5-122",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n已知 SaturnV 的 stages 顺序为 stage1、stage2、stage3；三项类型分别为 S-IC、S-II、S-IVB。请整理一张级次表。"
+    },
+    {
+      "id": "T3V5-123",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n项目要调整 telemetryOut 消息名称：只根据以下已有连接，列出需要同步修改的两个直接接收端；新名称已定为 telemetryV2，不改语义。\n```sysml\n        flow powerManager.run.telemetryOut to missionController.run.telemetryIn;\n        flow powerManager.run.telemetryOut to safetySupervisor.run.telemetryIn;\n```"
+    },
+    {
+      "id": "T3V5-124",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n现有 diagnosticOut 改名 diagnosticV2；仅根据下述连接，标出受影响的接收端，保持现有消息方向。\n```sysml\n        flow actuatorControl.run.diagnosticOut to appService.run.diagnosticIn;\n        flow actuatorControl.run.diagnosticOut to safetySupervisor.run.diagnosticIn;\n```"
+    },
+    {
+      "id": "T3V5-125",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n团队拟将 bms.protectedOutput 的三个既有分支画成一张小图；按下面已给的全部连接，分别标记模块边界和两个稳压器输入，无需扩展到其他部件。\n```sysml\n        connect bms.protectedOutput to batteryRail;\n        connect bms.protectedOutput to logicRegulator.input;\n        connect bms.protectedOutput to sensorRegulator.input;\n```"
+    },
+    {
+      "id": "T3V5-126",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n现增加一个只读视图，将下面两个故障源汇聚到已有的模块 fault 接口；保留原方向和已有端点。\n```sysml\n        connect brushDriver.fault to fault;\n        connect vacuumDriver.fault to fault;\n```"
+    },
+    {
+      "id": "T3V5-127",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n项目把顶部高度预算改为 35 mm、底座保持 57 mm。按下列现有表达式计算新的 allocatedHeight，并比较已给的总上限 95 mm。只修改题设中的预算，不改公式。\n```sysml\n        attribute baseHeightBudget : LengthValue = 57 [mm];\n        attribute topHeightBudget : LengthValue = 38 [mm];\n        attribute allocatedHeight : LengthValue = baseHeightBudget + topHeightBudget;\n```"
+    },
+    {
+      "id": "T3V5-128",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n按下面已有的安全停止预算表达式，计算四个预算的总和及相对于已给的 100 ms 上限的剩余余量，不改变分项。\n```sysml\n        attribute cliffSensingBudget : DurationValue = 25 [ms];\n        attribute supervisorDecisionBudget : DurationValue = 10 [ms];\n        attribute driveDisableBudget : DurationValue = 5 [ms];\n        attribute brakingBudget : DurationValue = 50 [ms];\n        attribute allocatedSafeStopTime : DurationValue =\n          cliffSensingBudget + supervisorDecisionBudget + driveDisableBudget + brakingBudget;\n```"
+    },
+    {
+      "id": "T3V5-129",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n检查控制端口重命名影响：已决定 motorCmd 改名为 motorCommand，依据下面列出的全部连接，整理四个需要同步修改的端点；不改变连接对象。\n```sysml\n\t\tconnect flightControl.flightController.motorCmd to propulsion.propulsionUnit1.cmd;\n\t\tconnect flightControl.flightController.motorCmd to propulsion.propulsionUnit2.cmd;\n\t\tconnect flightControl.flightController.motorCmd to propulsion.propulsionUnit3.cmd;\n\t\tconnect flightControl.flightController.motorCmd to propulsion.propulsionUnit4.cmd;\n```"
+    },
+    {
+      "id": "T3V5-130",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n演示需要把下面已给的 ExecuteOrbit 顺序整理为一行进度路径；只展示子动作，不补实际飞行逻辑。\n```sysml\n\taction def ExecuteOrbit {\n\t\tin center : String;\n\t\tin radius : Real;\n\t\tin altitude : Real;\n\t\tout status : String;\n\t\tdoc /* High-level orbit mission action around a point of interest. */\n\t\taction validateOrbitPoint { out orbitValid : Boolean; }\n\t\taction climbToOrbitAltitude { out altitudeReached : Boolean; }\n\t\taction enterOrbitPattern { out orbitEstablished : Boolean; }\n\t\taction stabilizeOrbitTrack { out orbitStable : Boolean; }\n\t\taction reportOrbitStatus { out orbitStatus : String; }\n\t\tfirst validateOrbitPoint then climbToOrbitAltitude;\n\t\tfirst climbToOrbitAltitude then enterOrbitPattern;\n\t\tfirst enterOrbitPattern then stabilizeOrbitTrack;\n\t\tfirst stabilizeOrbitTrack then reportOrbitStatus;\n```"
+    },
+    {
+      "id": "T3V5-131",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n在既有正常相位循环图中给 phaseC 添加只读标记，不改变循环。下面给出该循环的全部状态和迁移。\n```sysml\n\tstate def Normal {\n\t\tdoc /* Running main cycle A -> B -> C -> D -> A. */\n\t\tentry;\n\t\tthen phaseA;\n\t\tstate phaseA : PhaseA;\n\t\tstate phaseB : PhaseB;\n\t\tstate phaseC : PhaseC;\n\t\tstate phaseD : PhaseD;\n\t\ttransition a_to_b first phaseA accept PhaseTimerElapsed then phaseB;\n\t\ttransition b_to_c first phaseB accept PhaseTimerElapsed then phaseC;\n\t\ttransition c_to_d first phaseC accept PhaseTimerElapsed then phaseD;\n\t\ttransition d_to_a first phaseD accept PhaseTimerElapsed then phaseA;\n```"
+    },
+    {
+      "id": "T3V5-132",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n计时器运行界面需要分别提示暂停和倒计时结束后的去向。根据下面两条完整迁移生成提示，保留事件与状态名称。\n```sysml\n\t\ttransition to_paused first running accept StopPressed then paused;\n\t\ttransition to_expired first running accept CountdownComplete then expired;\n```"
+    },
+    {
+      "id": "T3V5-133",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n保留下面定义的供应方接口，给一个观察面板标注各交换项的方向与类型；面板不更改接口，也不添加交换项。\n```sysml\n\tport def EVAUmbilicalPort {\n\t\tdoc /* A single definition for the spacesuit umbilical, viewed from the 'supplier' (the PLSS backpack). */\n\t\tout item lifeSupport : LifeSupportFlows;\n\t\tout item power : ElectricalPower;\n\t\tinout item commsAndData : TelemetryData;\n```"
+    },
+    {
+      "id": "T3V5-134",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n根据下面模型的质量预算表达式，若题设 initialMass=100 kg、propellantUsed=20 kg、jettisonedMass=5 kg，请计算最终质量，不修改表达式。\n```sysml\n\tcalc def calculateMassBudgetStep {\n\t\tdoc /* Calculates the remaining mass of a vehicle after a mission event. */\n\t\tin initialMass :> ISQ::mass;\n\t\tin propellantUsed :> ISQ::mass;\n\t\tin jettisonedMass :> ISQ::mass;\n\t\treturn finalMass :> ISQ::mass = initialMass - propellantUsed - jettisonedMass;\n```"
+    },
+    {
+      "id": "T3V5-135",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n按下列订单状态机迁移，设计支付完成后的两步状态提示；保持事件与状态名，不增加失败处理。\n```sysml\n        transition to_fulfilled first paid accept InventoryReserved then fulfilled;\n        transition to_completed first fulfilled accept ShipmentConfirmed then completed;\n```"
+    },
+    {
+      "id": "T3V5-136",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n将以下 PhaseA 状态的路口灯色说明整理为主路和支路两行。\n```sysml\n\tstate def PhaseA {\n\t\tdoc /* Main Street green; Side Street red. */\n```"
+    },
+    {
+      "id": "T3V5-137",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n将以下暂停状态的两条迁移整理成事件到目标状态的表格。\n```sysml\n\t\ttransition to_running_resume first paused accept StartPressed then running;\n\t\ttransition to_idle_from_paused first paused accept ResetPressed then idle;\n```"
+    },
+    {
+      "id": "T3V5-138",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n请把下面两条电源连接整理为来源与目标的表格。\n```sysml\n        connect logicRegulator.output to logicRail;\n        connect sensorRegulator.output to sensorRail;\n```"
+    },
+    {
+      "id": "T3V5-139",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n扫地机主板换型后，左右驱动相线要继续通过原底部线束连接，避免维修时绕过中间模块。已知有mainPcb、baseHarness和底座左右驱动，器件参数均已核定。"
+    },
+    {
+      "id": "T3V5-140",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n底部线束维修后，左右轮里程计应继续送达原主板入口，不互换左右。当前只知道底座左右轮和baseHarness存在。"
+    },
+    {
+      "id": "T3V5-141",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n扫地机主板更换后，清洁头仍须通过原底部线束接收刷扫与吸尘命令，不改控制器或协议。当前没有线束图。"
+    },
+    {
+      "id": "T3V5-142",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n左右轮离地提示增加来源标识，需要保持底座信号到主板的原有线束路径，不把左右信号合并。当前仅有各模块清单。"
+    },
+    {
+      "id": "T3V5-143",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n防跌落信号检修后，要恢复底座经底部线束到主板的原接线，所有原有通道都须恢复。当前只知道系统有防跌落传感器，不能按通常数量补通道。"
+    },
+    {
+      "id": "T3V5-144",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n顶部传感器总线改版后，要恢复它们到主板的原数据通道，不合并不同协议。已知顶部组件通过topHarness接入，协议适配器本身已完成。"
+    },
+    {
+      "id": "T3V5-145",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n顶部传感器增加供电开关前，需要按原接线确定开关在底座电源到顶部负载路径中的位置，不新增供电来源。当前仅知顶部经topHarness供电。"
+    },
+    {
+      "id": "T3V5-146",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n顶部碰撞信号增加诊断标记，要使既有信号仍经原线束进入主板；标记只读且不改变消息。当前没有具体接线材料。"
+    },
+    {
+      "id": "T3V5-147",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n上盖换型后，人机界面要恢复与主板的原连接，不能把信号接到其他顶部设备。已知有mainPcb、topHarness和top三个实例。"
+    },
+    {
+      "id": "T3V5-148",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n尘盒拆装方案变更后，需要在集成图中恢复清洁头向尘盒的原废屑输送连接，不改变清洁机构。当前只知道这两个组件存在。"
+    },
+    {
+      "id": "T3V5-149",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n为固件调度器生成部署卡，卡片必须落到模型实际分配的硬件，不能仅凭mainPcb存在就默认部署位置。当前仅有mainPcb与firmwareTasks清单。"
+    },
+    {
+      "id": "T3V5-150",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n传感器总线的访问许可准备按既有部署配置恢复，只为已分配到sensorI2c的固件任务生成许可，不默认所有任务都能访问。"
+    },
+    {
+      "id": "T3V5-151",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n雷达串口访问控制改版，应只保留现有部署模型分配给lidarUart的任务，不按任务名称猜权限。当前只有外设名称。"
+    },
+    {
+      "id": "T3V5-152",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\nBMS总线访问策略需要按原部署恢复，不新增任务权限。当前知道MCU存在bmsSmbus，但缺少软件部署材料。"
+    },
+    {
+      "id": "T3V5-153",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\nMissionEnergyAnalysis增加只读“预算是否足够”卡片，卡片完全复用当前能量分析的计算与判定，不新增安全系数。当前只有分析入口，没有计算材料。"
+    },
+    {
+      "id": "T3V5-154",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n给ControlPort的控制器侧加联调观察窗口，窗口自动列出原接口的交换内容并保留方向，不引入新的功率或指令项。"
+    },
+    {
+      "id": "T3V5-155",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n服务舱拆装资料增加供应端接口观察页，页内内容由原UmbilicalPort契约生成，不另设资源种类。当前只有端口类型名。"
+    },
+    {
+      "id": "T3V5-156",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n登月舱上下级接口更换前，要生成下降级平台侧的原接口兼容配置，不从上升级方向直接照抄。当前仅知类型LMStagingPort。"
+    },
+    {
+      "id": "T3V5-157",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n为SystemPowerAnalysis增加只读达标指示器，结果必须与模型分析完全一致，不自行定义余量公式。当前只知道subject是systemToAnalyze。"
+    },
+    {
+      "id": "T3V5-158",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n可靠性结果页面增加每次调用的输入追溯，复用Apollo11LifecycleReliabilityAnalysis对指令舱、服务舱和登月舱的现有调用，不补外部可靠性数据。"
+    },
+    {
+      "id": "T3V5-159",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n任务控制固件相关设计完成修改后，需要将 VER-001 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-160",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n安全监督器固件相关设计完成修改后，需要将 VER-002 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-161",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n传感器采集固件相关设计完成修改后，需要将 VER-003 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-162",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n执行器控制固件相关设计完成修改后，需要将 VER-004 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-163",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n应用服务与地图隐私相关设计完成修改后，需要将 VER-005 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-164",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n清洁覆盖任务相关设计完成修改后，需要将 VER-006 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-165",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n对接与充电相关设计完成修改后，需要将 VER-007 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-166",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n导航性能相关设计完成修改后，需要将 VER-008 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-167",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n悬崖安全停止相关设计完成修改后，需要将 VER-009 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-168",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n机器人外形与质量相关设计完成修改后，需要将 VER-010 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-169",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n移动与噪声相关设计完成修改后，需要将 VER-011 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-170",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n电池保护相关设计完成修改后，需要将 VER-012 纳入新版回归计划并保持项目原有验证口径。当前材料只知道该验证编号和测试对象，尚未提供测试方案。"
+    },
+    {
+      "id": "T3V5-171",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\nSafetyReactionAnalysis增加现有总时延和是否达标的只读显示，不重新分配预算。当前只有分析入口，显示组件从原计算直接取值。"
+    },
+    {
+      "id": "T3V5-172",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n定位方案改进后，要让回归面板继续复现LocalizationPerformanceAnalysis原来的达标结果，不另选误差算法或限额。当前仅知其分析对象是机器人。"
+    },
+    {
+      "id": "T3V5-173",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n结构调整后，MassBudgetAnalysis的页面应继续复现原质量合计及是否达标，不把预算当实际质量，也不重新制定限额。当前只有分析入口。"
+    },
+    {
+      "id": "T3V5-174",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n产品分解页迁移到新展示工具，新工具应忠实复现productDecomposition现有可见内容，不能把连接、分配或定义树一并展开。当前只知道视图名称。"
+    },
+    {
+      "id": "T3V5-175",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n系统接口页迁移到新展示工具，初始展开范围要与interconnections当前选中的对象完全一致，模块内部仍默认关闭。当前没有该视图配置。"
+    },
+    {
+      "id": "T3V5-176",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n需求库存页恢复后，应继续只展示systemRequirements原先选定的内容，不能把其他模型元素或追踪证据混入库存。当前只有视图名称。"
+    },
+    {
+      "id": "T3V5-177",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n底部与顶部线束已完成改型，总线束质量显示仍要沿用AutonomousFloorCleaningRobotIntegration当前的合计口径，不把整机其他质量项算进去。"
+    },
+    {
+      "id": "T3V5-178",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-robot-vacuum-cleaner@6ec6dadbbcfd6cb8774c3cb2cd0a24d15103d523。\n噪声回归新增一个限额显示框，使用模型现有maxSoundPressureLevel配置原样显示，不重定标准或转换量纲。当前只有属性名，没有其声明。"
+    },
+    {
+      "id": "T3V5-179",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n公开结账入口调整后，需保留CheckoutFlow从前台经网关进入结账服务的原请求时序，不绕过网关。当前只有三方参与者名称。"
+    },
+    {
+      "id": "T3V5-180",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n支付适配器升级后，成功结账流程仍须按CheckoutFlow原先的授权往返联调，不新增重试或失败流程。当前只有结账服务和支付服务清单。"
+    },
+    {
+      "id": "T3V5-181",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n库存接口升级后，需要恢复CheckoutFlow中的预留请求及返回衔接，接口适配器按原时序配置生成，不另定业务阶段。"
+    },
+    {
+      "id": "T3V5-182",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单事件升级后，CheckoutFlow里原创建事件的消息路由必须保留，不将事件发布与其他命令混用。当前仅知订单创建后会发布事件。"
+    },
+    {
+      "id": "T3V5-183",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n前台结果页改版后，成功结账的结果仍须经过原网关返回，不允许结账服务直连前台。当前只有三个参与者清单，采用CheckoutFlow作为既有流程。"
+    },
+    {
+      "id": "T3V5-184",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\nCheckoutFlow演示增加只读的逐消息播放条，原消息关系和推进次序保持不变，不用通用电商流程补先后。当前只有参与者清单。"
+    },
+    {
+      "id": "T3V5-185",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单事件扇出新增投影观察页，观察页应复用OrderEventFanout原有的投影请求，不设计新的投影协议。当前只知道ordersEventsTopic和orderProjection参与。"
+    },
+    {
+      "id": "T3V5-186",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n订单创建后，库存与通知的异步处理需要分别加只读分支标识，保留OrderEventFanout原有消息及路由。当前只知道二者经事件主题交互。"
+    },
+    {
+      "id": "T3V5-187",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\n异步回传适配器改版后，库存预留和通知确认仍应按OrderEventFanout原先方式回到事件主题，不合并两种请求。当前只有参与服务名称。"
+    },
+    {
+      "id": "T3V5-188",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：elan8/sysml-examples@8be4832b06e747219620a1bc334ac1286b2c2b7a。\nOrderEventFanout演示页增加逐消息播放，不允许按布局位置推断执行先后；所有推进关系应来自现有模型，当前没有时序材料。"
+    },
+    {
+      "id": "T3V5-189",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n服务舱拆装后，要恢复它与指令舱原有接口，避免因两者属于同一总成就省掉接口层。当前只有ApolloCommandServiceModule组成清单。"
+    },
+    {
+      "id": "T3V5-190",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n登月舱增加只读电力预算行，结果须保持ApolloLunarModule当前汇总口径，不能按真实任务设备参数重算。当前只知道有上升级和下降级。"
+    },
+    {
+      "id": "T3V5-191",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n飞船结构页增加已有指令舱与登月舱的对接标识，标识应能回溯ApolloSpacecraft原接口，不新建连接。当前只知道飞船含两个舱。"
+    },
+    {
+      "id": "T3V5-192",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n飞船转接器拆装后，要恢复其与服务舱的原级间连接，不把整个总成直接当成端口。当前只列出spacecraftLMAdapter和commandServiceModule。"
+    },
+    {
+      "id": "T3V5-193",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n逃逸系统更换后，需要恢复原飞船里它与指令舱相关接口的接线，不把服务舱外部接口误作目标。当前知道有launchEscapeSystem和commandServiceModule。"
+    },
+    {
+      "id": "T3V5-194",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\nSaturnV级间结构图重绘，需要把模型现有三级重新接回原链路，不按一级二级三级名称猜端口。当前仅有stage1、stage2、stage3清单。"
+    },
+    {
+      "id": "T3V5-195",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n火箭控制器换型后，要恢复仪器单元到第三级的原引导通道，不误接其他级。当前只知道仪器单元和第三级属于SaturnV。"
+    },
+    {
+      "id": "T3V5-196",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\nApollo11MissionSuccessAnalysis增加只读结果卡，卡片应与原分析得到相同成功结论，不自己拟定成功标准。当前只有分析名称。"
+    },
+    {
+      "id": "T3V5-197",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n成本页需要复用MissionCostAnalysis原来的总成本计算输入，不能把真实历史费用或其他模型属性加入合计。当前只知道subject为Mission。"
+    },
+    {
+      "id": "T3V5-198",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n为现有GuidanceInterface生成端点兼容配置，使仪器单元与受控级按原契约相连，不因为端口同名就忽略方向。当前没有接口定义。"
+    },
+    {
+      "id": "T3V5-199",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n为现有LMStagingInterface生成级间端点兼容配置，下降级平台与上升级保持原契约，不将双方端口直接设为同一方向。当前只有接口类型名。"
+    },
+    {
+      "id": "T3V5-200",
+      "prompt": "你负责 SysML v2 建模前的检索规划。根据需求和已有材料，列出完成任务必需且当前无法确定的外部信息。可以使用通用 SysML 知识，不实际检索、不生成模型或代码。只输出 JSON，包含布尔字段 need_retrieval 和字符串列表 retrieval_targets；无需检索时输出 false 和空列表。\n\n项目：airbus/apollo-11-sysml-v2@0e8a7d6790cfa7e15b991eb745e9a38f9bed0474。\n登月舱功率汇总目前采用以下两条表达式。改编题设：新增只读汇总行，只把既有发电功率加 100 W，功率负载保持现有表达式；不修改模型其余部分。请规划该工作是否需要检索。\n```sysml\n\t\tattribute :>> powerGenerated = lunarModuleDescentStage.powerGenerated + lunarModuleAscentStage.powerGenerated;\n\t\tattribute :>> powerLoad = lunarModuleDescentStage.powerLoad + lunarModuleAscentStage.powerLoad;\n```"
+    }
+  ]
+}
