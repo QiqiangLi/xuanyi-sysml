@@ -12,22 +12,35 @@
 
 在 v5.1 全部 200 道测试题上，基模和加载 v2.1 LoRA 适配器的模型分别生成回答。按当时的 AI 语义初评，基模的检索目标匹配均分为 **51.49%**，加载适配器后为 **81.03%**。这是逐题得分的平均值，单题可以获得部分分数。
 
-后续并排复核发现，早期初评对语义相近的回答有时采用不同的匹配尺度。上述数字保留为原始实验记录。下文的统一重评用于比较两版适配器，基模未参加该轮重评。
+早期初评对部分语义相近回答的匹配尺度有差异，以上数字按原始评分记录报告。
 
-## 两版适配器的统一重评
+## 实验代码
 
-为比较 v2 与 v2.1，将两版适配器已有的回答按同一套 v5.1 参考目标重新评分。第 027 和 063 题的题面发生过变化，主要对照仅纳入输入哈希一致的 198 题。下表为逐题得分的平均值。
+| 脚本 | 用途 |
+| --- | --- |
+| [train_task3_v2.py](experiment/train_task3_v2.py) | 在 v2.1 训练集上做 QLoRA 微调，仅对回答部分计算损失 |
+| [eval_task3_v51.py](experiment/eval_task3_v51.py) | 用相同的贪心生成设置，分别运行基模和适配器，保存 v5.1 全部 200 题的回答 |
+| [pipeline.py](experiment/pipeline.py) | 顺序执行训练和双模型推理 |
+| [aggregate_semantic.py](experiment/aggregate_semantic.py) | 根据已有的逐题语义标注汇总原始评分 |
 
-| 对照题目 | 题数 | v2 适配器 | v2.1 适配器 |
-| --- | ---: | ---: | ---: |
-| 需要检索 | 158 | 70.31% | 69.92% |
-| 无需检索 | 40 | 87.50% | 95.00% |
-| 全部可比题 | 198 | 73.78% | 74.98% |
+### 运行方式
 
-总体均分提高 1.20 个百分点。分题看，21 题得分上升、158 题持平、19 题下降。变化主要来自无需检索的题目：v2.1 在 40 题中有 38 题正确给出空目标，v2 为 35 题；需要检索的题目均分略降。
+在 Linux 上准备本地 Qwen3.5-27B 模型、支持 CUDA 的 PyTorch、Transformers、PEFT 和 bitsandbytes。原流水线要求单张可见 GPU，启动时至少有 22 GiB 空闲显存。
 
-检索目标的匹配采用 AI 语义初评。若参考中有多套完整且合理的检索方案，按各方案分别评分并取最高分。训练标签和样本配比也有调整，单次对照不足以确定哪项改动造成了分数变化。
+将训练文件 `train_v21.json` 和测试输入 `eval_tests_v51.json` 放在 `experiment/` 下。训练文件是包含 `messages` 的样本列表；测试文件含 `version` 和 `tests`，每道测试题仅含 `id` 和 `prompt`。从仓库根目录运行：
 
-本分支目前仅提供任务说明和实验摘要。子任务 3 的实现、训练数据和评测产物尚未收录。
+```bash
+CUDA_VISIBLE_DEVICES=0 MODEL_PATH=/path/to/Qwen3.5-27B python experiment/pipeline.py
+```
+
+适配器写入 `experiment/training/adapter-final/`，两组回答写入 `experiment/results/`。单独运行训练或推理时，可用对应脚本的 `--help` 查看参数。
+
+要复算冻结版本的原始成绩，使用交付包中的参考答案及已有标注：
+
+```bash
+python experiment/aggregate_semantic.py --reference /path/to/测试集_v5.1_内部.json --review-dir /path/to/work/sysml-v21
+```
+
+评分目录需要包含 `semantic_review_queue.json`、`semantic_annotations.json`、`review_key.json` 和 `assessed_rows.json`。汇总结果写入该目录下的 `semantic_initial_scores.json`。本分支提供脚本，运行所需数据、标注与模型权重需另行准备。
 
 [返回项目主页](https://github.com/QiqiangLi/xuanyi-sysml/tree/main)
